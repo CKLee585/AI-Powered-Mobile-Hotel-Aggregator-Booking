@@ -14,7 +14,8 @@ app = FastAPI(
     version="0.1.0",
     description=(
         "Credential-safe orchestration boundary for the herewego Flutter "
-        "decision-support prototype. Week 3 runs with controlled mock data."
+        "decision-support prototype, including Google Cloud Vision image "
+        "analysis and controlled hotel data."
     ),
     docs_url=settings.docs_url,
     redoc_url=settings.redoc_url,
@@ -23,6 +24,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=settings.cors_origin_regex,
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "X-Request-ID"],

@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -12,12 +12,29 @@ class Settings(BaseSettings):
     app_name: str = "herewego API"
     environment: Literal["development", "test", "production"] = "development"
     data_mode: Literal["mock", "live"] = "mock"
+    places_mode: Literal["mock", "google"] = "mock"
     database_path: Path = (
         Path(__file__).resolve().parents[1] / "data" / "herewego.db"
     )
     allowed_origins: str = "http://localhost,http://127.0.0.1"
-    google_vision_api_key: SecretStr | None = None
     google_places_api_key: SecretStr | None = None
+    google_places_endpoint: str = (
+        "https://places.googleapis.com/v1/places:searchText"
+    )
+    google_places_region_code: str = Field(default="MY", min_length=2, max_length=2)
+    google_places_language_code: str = Field(default="en", min_length=2, max_length=8)
+    google_places_timeout_seconds: float = Field(default=4.0, gt=0, le=15)
+    local_search_confidence_threshold: float = Field(
+        default=0.88,
+        ge=0.75,
+        le=0.99,
+    )
+    google_cloud_vision_timeout_seconds: float = Field(default=15.0, gt=0, le=30)
+    google_cloud_vision_max_image_bytes: int = Field(
+        default=6 * 1024 * 1024,
+        ge=1024,
+        le=10 * 1024 * 1024,
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -33,6 +50,12 @@ class Settings(BaseSettings):
             for origin in self.allowed_origins.split(",")
             if origin.strip()
         ]
+
+    @property
+    def cors_origin_regex(self) -> str | None:
+        if self.environment == "production":
+            return None
+        return r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
 
     @property
     def docs_url(self) -> str | None:

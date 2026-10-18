@@ -1,0 +1,36 @@
+.DS_Store
+**/.DS_Store
+
+# Python-generated files and local credentials
+**/__pycache__/
+**/.pytest_cache/
+**/*.py[cod]
+**/*.egg-info/
+backend/.venv/
+**/.env
+**/.env.*
+!**/.env.example
+**/*service-account*.json
+**/*google-credentials*.json
+**/*credentials*.json
+**/application_default_credentials.json
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.key
+
+# Android signing credentials and local Google configuration
+**/*.jks
+**/*.keystore
+**/key.properties
+**/google-services.json
+
+# Flutter-generated files
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/build/
+
+# Test coverage output
+**/.coverage
+**/htmlcov/

@@ -66,6 +66,34 @@ CREATE TABLE cleaning_runs (
     offer_duplicates_removed INTEGER NOT NULL
 );
 
+-- Live Google Places discoveries are kept separate from the curated evaluation
+-- fixtures so adding a user-searched hotel cannot change the controlled dataset.
+CREATE TABLE discovered_hotels (
+    hotel_id TEXT PRIMARY KEY,
+    source_name TEXT NOT NULL,
+    external_place_id TEXT NOT NULL,
+    canonical_name TEXT NOT NULL,
+    normalized_name TEXT NOT NULL,
+    formatted_address TEXT NOT NULL,
+    rating REAL NOT NULL CHECK (rating BETWEEN 0 AND 5),
+    first_seen_at TEXT NOT NULL,
+    last_seen_at TEXT NOT NULL,
+    UNIQUE (source_name, external_place_id)
+);
+
+CREATE TABLE place_search_cache (
+    normalized_query TEXT NOT NULL,
+    hotel_id TEXT NOT NULL,
+    result_rank INTEGER NOT NULL CHECK (result_rank > 0),
+    query_relevance REAL NOT NULL CHECK (query_relevance BETWEEN 0 AND 1),
+    cached_at TEXT NOT NULL,
+    PRIMARY KEY (normalized_query, hotel_id),
+    UNIQUE (normalized_query, result_rank)
+);
+
 CREATE INDEX idx_hotels_city ON hotels(city);
 CREATE INDEX idx_hotel_aliases_normalized ON hotel_aliases(normalized_alias);
 CREATE INDEX idx_provider_offers_hotel ON provider_offers(hotel_id);
+CREATE INDEX idx_discovered_hotels_name ON discovered_hotels(normalized_name);
+CREATE INDEX idx_place_search_cache_query
+ON place_search_cache(normalized_query, result_rank);

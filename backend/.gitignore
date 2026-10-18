@@ -1,5 +1,15 @@
 .DS_Store
 .env
+.env.*
+!.env.example
+*service-account*.json
+*google-credentials*.json
+*credentials*.json
+application_default_credentials.json
+*.pem
+*.p12
+*.pfx
+*.key
 .pytest_cache/
 .venv/
 __pycache__/

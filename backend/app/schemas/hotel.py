@@ -81,6 +81,20 @@ class CandidateRequest(StrictModel):
         return value
 
 
+class ImageSearchRequest(StrictModel):
+    source: CandidateSource
+    filename: str = Field(min_length=1, max_length=200)
+    image_base64: str = Field(min_length=4, max_length=8_500_000)
+    limit: int = Field(default=3, ge=1, le=3)
+
+    @field_validator("filename")
+    @classmethod
+    def filename_must_not_be_a_device_path(cls, value: str) -> str:
+        if "/" in value or "\\" in value or value in {".", ".."}:
+            raise ValueError("filename must not contain a device path")
+        return value
+
+
 class HotelRecord(StrictModel):
     id: str = Field(pattern=r"^[a-z0-9-]+$")
     name: str = Field(min_length=2, max_length=160)
@@ -103,6 +117,12 @@ class CandidateSearchResponse(StrictModel):
     mode: str
     request_type: str
     ranking_version: str
+    result_source: str = "local_catalog"
+    place_source: str = "not_used"
+    place_candidates_considered: int = Field(default=0, ge=0)
+    persisted_place_candidates: int = Field(default=0, ge=0)
+    recognition_source: str = "not_used"
+    detected_clues: list[str] = Field(default_factory=list)
     candidates: list[HotelCandidate]
 
 

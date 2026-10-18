@@ -1,0 +1,23 @@
+{
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.dart_tool": true,
+    "**/.gradle": true,
+    "**/.pytest_cache": true,
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    "**/build": true,
+    "**/Pods": true,
+    "backend/.venv": true
+  },
+  "search.exclude": {
+    "**/.dart_tool": true,
+    "**/.gradle": true,
+    "**/.pytest_cache": true,
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    "**/build": true,
+    "**/Pods": true,
+    "backend/.venv": true
+  }
+}

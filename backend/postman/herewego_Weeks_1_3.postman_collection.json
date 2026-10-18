@@ -43,6 +43,20 @@
       }
     },
     {
+      "name": "Google Cloud Vision Image Search",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"camera\",\n  \"filename\": \"hotel-signboard.jpg\",\n  \"image_base64\": \"{{hotelImageBase64}}\",\n  \"limit\": 3\n}"
+        },
+        "url": "{{baseUrl}}/api/v1/search/image"
+      }
+    },
+    {
       "name": "Visual Candidates",
       "request": {
         "method": "POST",
