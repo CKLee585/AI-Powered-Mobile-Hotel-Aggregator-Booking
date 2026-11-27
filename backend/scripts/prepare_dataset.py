@@ -18,6 +18,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = BACKEND_ROOT / "app" / "data"
 RAW_DIR = DATA_DIR / "raw"
 HOTEL_SOURCE = RAW_DIR / "hotels_raw.csv"
+MALAYSIA_HOTEL_SOURCE = RAW_DIR / "malaysia_hotels_100.csv"
 OFFER_SOURCE = RAW_DIR / "provider_offers_raw.csv"
 SCHEMA_PATH = DATA_DIR / "schema.sql"
 DATABASE_PATH = DATA_DIR / "herewego.db"
@@ -230,6 +231,48 @@ def prepare_offers(
     return offers, rejected_rows, duplicate_rows
 
 
+def read_existing_discovery_cache() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Keep user-discovered hotel identities when the curated DB is rebuilt."""
+    if not DATABASE_PATH.is_file():
+        return [], []
+
+    connection = sqlite3.connect(DATABASE_PATH)
+    connection.row_factory = sqlite3.Row
+    try:
+        table_names = {
+            row["name"]
+            for row in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type = 'table'"
+            )
+        }
+        if not {"discovered_hotels", "place_search_cache"}.issubset(table_names):
+            return [], []
+        discovered = [
+            dict(row)
+            for row in connection.execute(
+                """
+                SELECT hotel_id, source_name, external_place_id, canonical_name,
+                       normalized_name, formatted_address, rating,
+                       first_seen_at, last_seen_at
+                FROM discovered_hotels
+                """
+            )
+        ]
+        cached = [
+            dict(row)
+            for row in connection.execute(
+                """
+                SELECT normalized_query, hotel_id, result_rank,
+                       query_relevance, cached_at
+                FROM place_search_cache
+                """
+            )
+        ]
+        return discovered, cached
+    finally:
+        connection.close()
+
+
 def build_database(
     hotels: list[dict[str, Any]],
     aliases: list[dict[str, str]],
@@ -237,6 +280,7 @@ def build_database(
     offers: list[dict[str, Any]],
     report: dict[str, Any],
 ) -> None:
+    existing_discoveries, existing_cache = read_existing_discovery_cache()
     temporary_path = DATABASE_PATH.with_suffix(".db.tmp")
     temporary_path.unlink(missing_ok=True)
     connection = sqlite3.connect(temporary_path)
@@ -285,6 +329,63 @@ def build_database(
                 """,
                 offers,
             )
+
+            curated_by_name = {
+                hotel["normalized_name"]: hotel["hotel_id"] for hotel in hotels
+            }
+            hotel_id_remap: dict[str, str] = {}
+            preserved_discoveries: list[dict[str, Any]] = []
+            for discovery in existing_discoveries:
+                curated_hotel_id = curated_by_name.get(discovery["normalized_name"])
+                if curated_hotel_id is not None:
+                    hotel_id_remap[discovery["hotel_id"]] = curated_hotel_id
+                    continue
+                hotel_id_remap[discovery["hotel_id"]] = discovery["hotel_id"]
+                preserved_discoveries.append(discovery)
+
+            connection.executemany(
+                """
+                INSERT INTO discovered_hotels (
+                    hotel_id, source_name, external_place_id, canonical_name,
+                    normalized_name, formatted_address, rating,
+                    first_seen_at, last_seen_at
+                ) VALUES (
+                    :hotel_id, :source_name, :external_place_id, :canonical_name,
+                    :normalized_name, :formatted_address, :rating,
+                    :first_seen_at, :last_seen_at
+                )
+                """,
+                preserved_discoveries,
+            )
+
+            valid_hotel_ids = {
+                hotel["hotel_id"] for hotel in hotels
+            } | {
+                discovery["hotel_id"] for discovery in preserved_discoveries
+            }
+            preserved_cache: list[dict[str, Any]] = []
+            for cached_row in existing_cache:
+                remapped_hotel_id = hotel_id_remap.get(
+                    cached_row["hotel_id"], cached_row["hotel_id"]
+                )
+                if remapped_hotel_id not in valid_hotel_ids:
+                    continue
+                preserved_cache.append(
+                    {**cached_row, "hotel_id": remapped_hotel_id}
+                )
+
+            connection.executemany(
+                """
+                INSERT OR IGNORE INTO place_search_cache (
+                    normalized_query, hotel_id, result_rank,
+                    query_relevance, cached_at
+                ) VALUES (
+                    :normalized_query, :hotel_id, :result_rank,
+                    :query_relevance, :cached_at
+                )
+                """,
+                preserved_cache,
+            )
             connection.execute(
                 """
                 INSERT INTO cleaning_runs (
@@ -304,6 +405,11 @@ def build_database(
                     report["provider_offers"]["duplicates_removed"],
                 ),
             )
+
+            report["local_search_storage"] = {
+                "preserved_discovered_hotels": len(preserved_discoveries),
+                "preserved_cached_rows": len(preserved_cache),
+            }
 
         integrity_result = connection.execute("PRAGMA integrity_check").fetchone()[0]
         foreign_key_errors = connection.execute("PRAGMA foreign_key_check").fetchall()
@@ -356,7 +462,14 @@ def write_json_fixture(
 
 
 def main() -> None:
-    hotel_source = pd.read_csv(HOTEL_SOURCE, dtype=str, keep_default_na=False)
+    hotel_sources = [HOTEL_SOURCE, MALAYSIA_HOTEL_SOURCE]
+    hotel_source = pd.concat(
+        [
+            pd.read_csv(source, dtype=str, keep_default_na=False)
+            for source in hotel_sources
+        ],
+        ignore_index=True,
+    )
     offer_source = pd.read_csv(OFFER_SOURCE, dtype=str, keep_default_na=False)
 
     hotels, aliases, tags, rejected_hotels = prepare_hotels(hotel_source)
@@ -368,7 +481,9 @@ def main() -> None:
     report = {
         "run_at": run_at,
         "sources": {
-            "hotels": str(HOTEL_SOURCE.relative_to(BACKEND_ROOT)),
+            "hotels": [
+                str(source.relative_to(BACKEND_ROOT)) for source in hotel_sources
+            ],
             "provider_offers": str(OFFER_SOURCE.relative_to(BACKEND_ROOT)),
         },
         "hotels": {

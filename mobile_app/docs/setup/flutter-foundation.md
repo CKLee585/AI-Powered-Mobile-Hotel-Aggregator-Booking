@@ -103,7 +103,7 @@ flutter run
 ## Camera-search boundary
 
 The Android build captures or selects an image and sends it to FastAPI. The
-backend invokes Google Cloud Vision with text, landmark, and logo detection,
+backend invokes Google Cloud Vision with text, landmark, logo, and Web Detection,
 then compares the returned evidence with the prototype catalogue. Application
 Default Credentials stay on the backend. Image search therefore requires a
 running API, network access, an enabled Vision API, and valid Google Cloud

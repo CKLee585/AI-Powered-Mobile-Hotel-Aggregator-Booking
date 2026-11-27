@@ -1,5 +1,38 @@
 [
   {
+    "id": "osm-node-2445473960",
+    "name": "360 Xpress Citycenter",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "360 xpress citycenter kuching",
+      "360 xpress citycenter malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2419955974",
+    "name": "8 Days Boutique Hotel",
+    "address": "25-27, Jalan Impian Emas 5/2, Taman Impian Emas, 81300, Johor Bahru, Johor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "8 days boutique hotel johor bahru",
+      "8 days boutique hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2787449912",
+    "name": "Abby By The River",
+    "address": "55 & 57, Jalan Sultan Iskandar, 30000, Ipoh, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "abby by the river ipoh",
+      "abby by the river malaysia"
+    ]
+  },
+  {
     "id": "aloft-kl",
     "name": "Aloft Kuala Lumpur Sentral",
     "address": "Jalan Stesen Sentral, Kuala Lumpur Sentral, Kuala Lumpur",
@@ -13,6 +46,336 @@
       "aloft kl",
       "aloft sentral",
       "budget kl sentral"
+    ]
+  },
+  {
+    "id": "osm-node-1701046656",
+    "name": "Arang Inn Hotel",
+    "address": "Jalan Raja Aman Shah, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "arang inn hotel malaysia",
+      "arang inn hotel port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-2486256331",
+    "name": "Asia City hotel",
+    "address": "1 - 3, Jalan Kampung Air 2, 88000, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "asia city hotel kota kinabalu",
+      "asia city hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2098778225",
+    "name": "Batang Ai Longhouse Resort, Managed by Hilton",
+    "address": "Hotel location near Sri Aman, Sri Aman, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "batang ai longhouse resort managed by hilton malaysia",
+      "batang ai longhouse resort managed by hilton sri aman"
+    ]
+  },
+  {
+    "id": "osm-node-2125623080",
+    "name": "Bayview Beach Resort",
+    "address": "Hotel location near Batu Ferringhi, Batu Ferringhi, Penang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "bayview beach resort batu ferringhi",
+      "bayview beach resort malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1633424575",
+    "name": "Bestview Hotel",
+    "address": "Hotel location near Petaling Jaya, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "bestview hotel malaysia",
+      "bestview hotel petaling jaya"
+    ]
+  },
+  {
+    "id": "osm-node-2402982876",
+    "name": "BlueBell Hotel",
+    "address": "25, Jalan Impian Emas 5/6, 81300, Johor Bahru, Johor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "bluebell hotel johor bahru",
+      "bluebell hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1327998442",
+    "name": "Bon Ton Resort",
+    "address": "Hotel location near Langkawi, Langkawi, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "bon ton resort langkawi",
+      "bon ton resort malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2006520307",
+    "name": "Borneo Highlands Resort",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "borneo highlands resort kuching",
+      "borneo highlands resort malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2096399217",
+    "name": "Borneo Rainforest Lodge",
+    "address": "Hotel location near Lahad Datu, Lahad Datu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "borneo rainforest lodge lahad datu",
+      "borneo rainforest lodge malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-497185970",
+    "name": "Bubu Long Beach Resort",
+    "address": "Hotel location near Perhentian Islands, Perhentian Islands, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "bubu long beach resort malaysia",
+      "bubu long beach resort perhentian islands"
+    ]
+  },
+  {
+    "id": "osm-node-2430693043",
+    "name": "CHAYA Hotel",
+    "address": "Jalan Tanjung Aru, 88803, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "chaya hotel kota kinabalu",
+      "chaya hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2392676534",
+    "name": "Camellia Budget Hotel",
+    "address": "Persiaran Camellia 3, Cameron Highlands, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "camellia budget hotel cameron highlands",
+      "camellia budget hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1746291484",
+    "name": "City Hotel",
+    "address": "Jalan Kuchai Lama, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "city hotel kuala lumpur",
+      "city hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2650534249",
+    "name": "Coral View Island Resort",
+    "address": "89-A, Depan Stesen Bas Kuala Besut, 22300, Kuala Besut, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "coral view island resort kuala besut",
+      "coral view island resort malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1598668612",
+    "name": "Corus Paradise Resort",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "corus paradise resort malaysia",
+      "corus paradise resort port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-1574199146",
+    "name": "Cozzi Hotel",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "cozzi hotel malaysia",
+      "cozzi hotel port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-1548385513",
+    "name": "Crystal Crown Hotel Petaling Jaya",
+    "address": "Hotel location near Petaling Jaya, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "crystal crown hotel petaling jaya malaysia",
+      "crystal crown hotel petaling jaya petaling jaya"
+    ]
+  },
+  {
+    "id": "osm-node-1822179465",
+    "name": "D'Coconut Lagoon Island Resort",
+    "address": "Hotel location near Perhentian Islands, Perhentian Islands, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "d coconut lagoon island resort malaysia",
+      "d coconut lagoon island resort perhentian islands"
+    ]
+  },
+  {
+    "id": "osm-node-1718802806",
+    "name": "Damai Puri Resort & Spa",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "damai puri resort spa kuching",
+      "damai puri resort spa malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2421375038",
+    "name": "De'Home Boutique Hotel",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "de home boutique hotel kuching",
+      "de home boutique hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2627001618",
+    "name": "Dragon & Phoenix Hotel",
+    "address": "23-25, Jalan Toh Pua Chah, Ipoh, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "dragon phoenix hotel ipoh",
+      "dragon phoenix hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2046950978",
+    "name": "Duta Hotel & Residence",
+    "address": "2A, Jalan Kasipillay, 51200, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "duta hotel residence kuala lumpur",
+      "duta hotel residence malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1803684830",
+    "name": "Eagle Bay Hotel",
+    "address": "Hotel location near Langkawi, Langkawi, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "eagle bay hotel langkawi",
+      "eagle bay hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1435125780",
+    "name": "Empire Hotel",
+    "address": "47500, Jalan SS 16/1, Subang Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "empire hotel malaysia",
+      "empire hotel subang jaya"
+    ]
+  },
+  {
+    "id": "osm-node-2746828581",
+    "name": "Fives Hotel",
+    "address": "45, Jalan Wong Ah Fook, 80000, Johor Bahru, Johor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "fives hotel johor bahru",
+      "fives hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1803684833",
+    "name": "Four Seasons Resort Langkawi",
+    "address": "Jalan Tanjung Rhu, 07000, Langkawi, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "four seasons resort langkawi langkawi",
+      "four seasons resort langkawi malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1561452844",
+    "name": "Fully Inn Hotel",
+    "address": "Hotel location near Gua Musang, Gua Musang, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "fully inn hotel gua musang",
+      "fully inn hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2682789876",
+    "name": "GM Holiday Permai Jaya",
+    "address": "No. 1 & 2, Jalan Permai Jaya, 32200, Lumut, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "gm holiday permai jaya lumut",
+      "gm holiday permai jaya malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2454068885",
+    "name": "GoldenHill",
+    "address": "Jalan Pinang, 88300, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "goldenhill kota kinabalu",
+      "goldenhill malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1645134570",
+    "name": "Goodhope Hotel",
+    "address": "Jalan SS 6/5, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "goodhope hotel malaysia",
+      "goodhope hotel petaling jaya"
     ]
   },
   {
@@ -33,6 +396,17 @@
     ]
   },
   {
+    "id": "osm-node-2125621281",
+    "name": "Hard Rock Hotel Penang",
+    "address": "Batu Ferringhi Beach, 11100, Batu Ferringhi, Penang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hard rock hotel penang batu ferringhi",
+      "hard rock hotel penang malaysia"
+    ]
+  },
+  {
     "id": "hilton-kl",
     "name": "Hilton Kuala Lumpur",
     "address": "Jalan Stesen Sentral, Kuala Lumpur Sentral, Kuala Lumpur",
@@ -46,6 +420,545 @@
       "hilton kl",
       "hilton sentral",
       "kl sentral hotel"
+    ]
+  },
+  {
+    "id": "osm-node-2106855829",
+    "name": "Holiday Inn Kuala Lumpur Glenmarie",
+    "address": "1, 40250, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "holiday inn kuala lumpur glenmarie malaysia",
+      "holiday inn kuala lumpur glenmarie petaling jaya"
+    ]
+  },
+  {
+    "id": "osm-node-1681212497",
+    "name": "Hotel Classic",
+    "address": "Jalan Besar, Kuantan, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel classic kuantan",
+      "hotel classic malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-417965590",
+    "name": "Hotel Mesra",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel mesra malaysia",
+      "hotel mesra port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-2074045763",
+    "name": "Hotel Pantai Ria",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel pantai ria malaysia",
+      "hotel pantai ria port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-2449096044",
+    "name": "Hotel Samudra",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel samudra kuching",
+      "hotel samudra malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2393752745",
+    "name": "Hotel Sepang",
+    "address": "Hotel location near Dengkil, Dengkil, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel sepang dengkil",
+      "hotel sepang malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2610750910",
+    "name": "Hotel Sri Garden",
+    "address": "96, Persiaran Jubli Emas, Alor Setar, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel sri garden alor setar",
+      "hotel sri garden malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1534141175",
+    "name": "Hotel Sri Sutra",
+    "address": "Jalan 52/4, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel sri sutra malaysia",
+      "hotel sri sutra petaling jaya"
+    ]
+  },
+  {
+    "id": "osm-node-2647325548",
+    "name": "Hotel Titiwangsa",
+    "address": "Hotel location near Cameron Highlands, Cameron Highlands, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel titiwangsa cameron highlands",
+      "hotel titiwangsa malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1607341409",
+    "name": "Hotel Uptown",
+    "address": "43000, Kajang, Putrajaya",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "hotel uptown kajang",
+      "hotel uptown malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1788346830",
+    "name": "Kesedar Inn",
+    "address": "Hotel location near Gua Musang, Gua Musang, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "kesedar inn gua musang",
+      "kesedar inn malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2124957462",
+    "name": "Kinabalu Daya",
+    "address": "Block 9, Jalan Pantai, 88000, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "kinabalu daya kota kinabalu",
+      "kinabalu daya malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2169290953",
+    "name": "Kingwood Hotel",
+    "address": "Hotel location near Mukah, Mukah, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "kingwood hotel malaysia",
+      "kingwood hotel mukah"
+    ]
+  },
+  {
+    "id": "osm-node-2074037337",
+    "name": "Kong Ming Budget Hotel",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "kong ming budget hotel malaysia",
+      "kong ming budget hotel port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-1635661887",
+    "name": "Le M\u00e9ridien Kuala Lumpur",
+    "address": "2, Jalan Stesen Sentral, 50470, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "le meridien kuala lumpur kuala lumpur",
+      "le meridien kuala lumpur malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-417965534",
+    "name": "Lido Hotel",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "lido hotel malaysia",
+      "lido hotel port dickson"
+    ]
+  },
+  {
+    "id": "osm-node-2461242749",
+    "name": "Lintas View Hotel",
+    "address": "Lorong Lintas Plaza 2, 88300, Kota Kinablau, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "lintas view hotel kota kinablau",
+      "lintas view hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2609399589",
+    "name": "MH Sentral Sungai Siput",
+    "address": "Lot 3543, 31100, Sungai Siput (U), Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "mh sentral sungai siput malaysia",
+      "mh sentral sungai siput sungai siput u"
+    ]
+  },
+  {
+    "id": "osm-node-1584228137",
+    "name": "Malawati Ria Hotel",
+    "address": "15, Kuala Selangor, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "malawati ria hotel kuala selangor",
+      "malawati ria hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1426490464",
+    "name": "Mayfair Hotel",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "mayfair hotel kuching",
+      "mayfair hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1724060357",
+    "name": "Mimpi Perhentian",
+    "address": "Hotel location near Perhentian Islands, Perhentian Islands, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "mimpi perhentian malaysia",
+      "mimpi perhentian perhentian islands"
+    ]
+  },
+  {
+    "id": "osm-node-2584916441",
+    "name": "Muara Inn",
+    "address": "76, Jalan Sulaiman, 86800, Mersing, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "muara inn malaysia",
+      "muara inn mersing"
+    ]
+  },
+  {
+    "id": "osm-node-2647234990",
+    "name": "NH Hotel",
+    "address": "Jalan Stesen, 35000, Tapah, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "nh hotel malaysia",
+      "nh hotel tapah"
+    ]
+  },
+  {
+    "id": "osm-node-2688305792",
+    "name": "Neela House",
+    "address": "U0124, Jalan Bunga Mawar, 87000, Labuan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "neela house labuan",
+      "neela house malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1784328411",
+    "name": "OYO 1026 Hotel Lutana",
+    "address": "Hotel location near Sandakan, Sandakan, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "oyo 1026 hotel lutana malaysia",
+      "oyo 1026 hotel lutana sandakan"
+    ]
+  },
+  {
+    "id": "osm-node-2647235055",
+    "name": "One One 08 Boutique Hotel",
+    "address": "Jalan Stesen, 35000, Tapah, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "one one 08 boutique hotel malaysia",
+      "one one 08 boutique hotel tapah"
+    ]
+  },
+  {
+    "id": "osm-node-1524694394",
+    "name": "PJ De Inn",
+    "address": "Lorong 8/1E, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "pj de inn malaysia",
+      "pj de inn petaling jaya"
+    ]
+  },
+  {
+    "id": "osm-node-2626894833",
+    "name": "Perak Riverside Resort",
+    "address": "Jalan Daeng Selili, Kuala Kangsar, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "perak riverside resort kuala kangsar",
+      "perak riverside resort malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-838084808",
+    "name": "Perhentian Island Resort",
+    "address": "Hotel location near Perhentian Islands, Perhentian Islands, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "perhentian island resort malaysia",
+      "perhentian island resort perhentian islands"
+    ]
+  },
+  {
+    "id": "osm-node-1801296858",
+    "name": "Permai Rainforest Resort",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "permai rainforest resort kuching",
+      "permai rainforest resort malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1806898389",
+    "name": "Prescott Hotel",
+    "address": "Hotel location near Kajang, Kajang, Putrajaya",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "prescott hotel kajang",
+      "prescott hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2425170472",
+    "name": "Pullman Kuching",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "pullman kuching kuching",
+      "pullman kuching malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2706193099",
+    "name": "Purnama Hotel",
+    "address": "Hotel location near Limbang, Limbang, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "purnama hotel limbang",
+      "purnama hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2746692720",
+    "name": "RH Hotel",
+    "address": "Hotel location near Sibu, Sibu, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "rh hotel malaysia",
+      "rh hotel sibu"
+    ]
+  },
+  {
+    "id": "osm-node-1231715034",
+    "name": "Renaissance Kuala Lumpur Hotel",
+    "address": "Jalan Ampang, 50450, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "renaissance kuala lumpur hotel kuala lumpur",
+      "renaissance kuala lumpur hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1770397776",
+    "name": "Royale Chulan Kuala Lumpur",
+    "address": "5, Jalan Conlay, 50450, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "royale chulan kuala lumpur kuala lumpur",
+      "royale chulan kuala lumpur malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1787921715",
+    "name": "Rumah Rehat Tapah (Closed)",
+    "address": "Jalan Bukit Rumah Rehat, 35000, Tapah, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "rumah rehat tapah closed malaysia",
+      "rumah rehat tapah closed tapah"
+    ]
+  },
+  {
+    "id": "osm-node-1925003141",
+    "name": "SGI Villas Club",
+    "address": "32200, Lumut, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "sgi villas club lumut",
+      "sgi villas club malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2264436179",
+    "name": "Sabah Hotel",
+    "address": "Jalan Utara, 90703, Sandakan, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "sabah hotel malaysia",
+      "sabah hotel sandakan"
+    ]
+  },
+  {
+    "id": "osm-node-1812003919",
+    "name": "Sani Hotel",
+    "address": "63, Jalan Putra, 50350, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "sani hotel kuala lumpur",
+      "sani hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1936235342",
+    "name": "Saujana Kuala Lumpur",
+    "address": "Hotel location near Petaling Jaya, Petaling Jaya, Selangor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "saujana kuala lumpur malaysia",
+      "saujana kuala lumpur petaling jaya"
+    ]
+  },
+  {
+    "id": "osm-node-1662270313",
+    "name": "Scuba Junkie Mabul Beach Resort",
+    "address": "Hotel location near Semporna, Semporna, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "scuba junkie mabul beach resort malaysia",
+      "scuba junkie mabul beach resort semporna"
+    ]
+  },
+  {
+    "id": "osm-node-534058896",
+    "name": "Seaview",
+    "address": "18A, Jalan Masjid Abidin, 20100, Kuala Terengganu, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "seaview kuala terengganu",
+      "seaview malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2636908359",
+    "name": "Seemsoon",
+    "address": "2, Regat Dato Mahmud, 31650, Ipoh, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "seemsoon ipoh",
+      "seemsoon malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2094338937",
+    "name": "Shangri La's Tanjung Aru Resort & Spa",
+    "address": "20, Jalan Aru, 88100, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "shangri la s tanjung aru resort spa kota kinabalu",
+      "shangri la s tanjung aru resort spa malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2021291518",
+    "name": "Shangri-La Hotel",
+    "address": "11, Jalan Sultan Ismail, 50250, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "shangri la hotel kuala lumpur",
+      "shangri la hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1662267922",
+    "name": "Sipadan",
+    "address": "Hotel location near Semporna, Semporna, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "sipadan malaysia",
+      "sipadan semporna"
+    ]
+  },
+  {
+    "id": "osm-node-2881137310",
+    "name": "Styles Hotel",
+    "address": "19, Lorong Hang Jebat, Melaka",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "styles hotel malaysia",
+      "styles hotel melaka"
+    ]
+  },
+  {
+    "id": "osm-node-2074051042",
+    "name": "Sunrise Village Resort",
+    "address": "Hotel location near Port Dickson, Port Dickson, Negeri Sembilan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "sunrise village resort malaysia",
+      "sunrise village resort port dickson"
     ]
   },
   {
@@ -68,6 +981,138 @@
     ]
   },
   {
+    "id": "osm-node-2115648701",
+    "name": "Sutera Sanctuary Lodge",
+    "address": "Hotel location near Kundasang, Kundasang, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "sutera sanctuary lodge kundasang",
+      "sutera sanctuary lodge malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-972351749",
+    "name": "Swan Garden",
+    "address": "Hotel location near Johor Bahru, Johor Bahru, Johor",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "swan garden johor bahru",
+      "swan garden malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1978822460",
+    "name": "Swiss Cottage Tioman",
+    "address": "Hotel location near Tioman Island, Tioman Island, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "swiss cottage tioman malaysia",
+      "swiss cottage tioman tioman island"
+    ]
+  },
+  {
+    "id": "osm-node-2404396145",
+    "name": "Tai Pan Hotel",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "tai pan hotel kuching",
+      "tai pan hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1718983876",
+    "name": "The Crown Borneo Hotel",
+    "address": "23, Jalan Pinang, 88300, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the crown borneo hotel kota kinabalu",
+      "the crown borneo hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1384060911",
+    "name": "The Danna",
+    "address": "Hotel location near Langkawi, Langkawi, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the danna langkawi",
+      "the danna malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1384082371",
+    "name": "The Datai",
+    "address": "Jalan Teluk Datai, 07000, Langkawi, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the datai langkawi",
+      "the datai malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2649602409",
+    "name": "The Haven Lakeside Residences",
+    "address": "Hotel location near Ipoh, Ipoh, Perak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the haven lakeside residences ipoh",
+      "the haven lakeside residences malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1613009459",
+    "name": "The Jesselton Hotel",
+    "address": "69, Jalan Gaya, 88000, Kota Kinabalu, Sabah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the jesselton hotel kota kinabalu",
+      "the jesselton hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2445479954",
+    "name": "The LimeTree Hotel",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the limetree hotel kuching",
+      "the limetree hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-1456699913",
+    "name": "The Smokehouse Hotel & Restaurant",
+    "address": "Hotel location near Cameron Highlands, Cameron Highlands, Pahang",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the smokehouse hotel restaurant cameron highlands",
+      "the smokehouse hotel restaurant malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2879770304",
+    "name": "The Sterling",
+    "address": "Hotel location near Melaka, Melaka",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "the sterling malaysia",
+      "the sterling melaka"
+    ]
+  },
+  {
     "id": "traders-kl",
     "name": "Traders Hotel Kuala Lumpur",
     "address": "Kuala Lumpur City Centre, Kuala Lumpur",
@@ -81,6 +1126,61 @@
       "klcc traders",
       "traders hotel klcc",
       "traders kl"
+    ]
+  },
+  {
+    "id": "osm-node-1154464420",
+    "name": "Tune Hotel",
+    "address": "Jalan Hamzah, 15050, Kota Bharu, Kelantan",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "tune hotel kota bharu",
+      "tune hotel malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2278077113",
+    "name": "Tune Hotel - Waterfront Kuching",
+    "address": "Hotel location near Kuching, Kuching, Sarawak",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "tune hotel waterfront kuching kuching",
+      "tune hotel waterfront kuching malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2358090879",
+    "name": "Valenza Hotel & Cafe",
+    "address": "Jalan Klang Lama, Kuala Lumpur",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "valenza hotel cafe kuala lumpur",
+      "valenza hotel cafe malaysia"
+    ]
+  },
+  {
+    "id": "osm-node-2650480189",
+    "name": "Watercolours Paradise Resort",
+    "address": "Hotel location near Perhentian Islands, Perhentian Islands, Terengganu",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "watercolours paradise resort malaysia",
+      "watercolours paradise resort perhentian islands"
+    ]
+  },
+  {
+    "id": "osm-node-1496009260",
+    "name": "Wings By Croske",
+    "address": "Jalan Lima, Padang Matsirat, Pantai Cenang, 07100, Langkawi, Kedah",
+    "rating": 0.0,
+    "tags": [],
+    "search_aliases": [
+      "wings by croske langkawi",
+      "wings by croske malaysia"
     ]
   }
 ]

@@ -1,0 +1,159 @@
+{
+  "dataset": "herewego Week 4 controlled candidate-ranking cases",
+  "version": "1.0",
+  "purpose": "Measure top-1 and top-3 retrieval on curated text and Cloud Vision clue cases before comparative platform testing.",
+  "catalog_extensions": [
+    {
+      "id": "evaluation-hilton-petaling-jaya",
+      "name": "Hilton Petaling Jaya",
+      "address": "Petaling Jaya, Selangor",
+      "rating": 4.5,
+      "tags": [],
+      "search_aliases": ["hilton pj"]
+    },
+    {
+      "id": "evaluation-hilton-shah-alam",
+      "name": "Hilton Shah Alam Glenmarie",
+      "address": "Shah Alam, Selangor",
+      "rating": 4.4,
+      "tags": [],
+      "search_aliases": ["hilton shah alam"]
+    }
+  ],
+  "text_cases": [
+    {
+      "id": "T01",
+      "query": "Sunway",
+      "required_tags": [],
+      "expected_hotel_id": "sunway-resort"
+    },
+    {
+      "id": "T02",
+      "query": "Sunwey Resor Hotel",
+      "required_tags": [],
+      "expected_hotel_id": "sunway-resort"
+    },
+    {
+      "id": "T03",
+      "query": "bandar sunway",
+      "required_tags": [],
+      "expected_hotel_id": "sunway-resort"
+    },
+    {
+      "id": "T04",
+      "query": "Grand Hyat KL",
+      "required_tags": [],
+      "expected_hotel_id": "grand-hyatt-kl"
+    },
+    {
+      "id": "T05",
+      "query": "Jalan Pinang",
+      "required_tags": [],
+      "expected_hotel_id": "grand-hyatt-kl"
+    },
+    {
+      "id": "T06",
+      "query": "klcc traders",
+      "required_tags": [],
+      "expected_hotel_id": "traders-kl"
+    },
+    {
+      "id": "T07",
+      "query": "Traders Hotel KLCC",
+      "required_tags": [],
+      "expected_hotel_id": "traders-kl"
+    },
+    {
+      "id": "T08",
+      "query": "Hilton Sentrl",
+      "required_tags": [],
+      "expected_hotel_id": "hilton-kl"
+    },
+    {
+      "id": "T09",
+      "query": "Hilton Kuala Lumpur",
+      "required_tags": [],
+      "expected_hotel_id": "hilton-kl"
+    },
+    {
+      "id": "T10",
+      "query": "Aloft Sentral",
+      "required_tags": [],
+      "expected_hotel_id": "aloft-kl"
+    },
+    {
+      "id": "T11",
+      "query": "budget kl sentral",
+      "required_tags": ["budget_friendly"],
+      "expected_hotel_id": "aloft-kl"
+    },
+    {
+      "id": "T12",
+      "query": "Grand Hyatt Kuala Lumpur",
+      "required_tags": ["safety_secure", "non_smoking"],
+      "expected_hotel_id": "grand-hyatt-kl"
+    }
+  ],
+  "visual_cases": [
+    {
+      "id": "V01",
+      "clues": ["ALOFT KUALA LUMPUR SENTRAL"],
+      "expected_hotel_id": "aloft-kl"
+    },
+    {
+      "id": "V02",
+      "clues": ["GRAND HYATT KUALA LUMPUR"],
+      "expected_hotel_id": "grand-hyatt-kl"
+    },
+    {
+      "id": "V03",
+      "clues": ["HILTON KUALA LUMPUR"],
+      "expected_hotel_id": "hilton-kl"
+    },
+    {
+      "id": "V04",
+      "clues": ["SUNWAY RESORT HOTEL"],
+      "expected_hotel_id": "sunway-resort"
+    },
+    {
+      "id": "V05",
+      "clues": ["TRADERS HOTEL KUALA LUMPUR"],
+      "expected_hotel_id": "traders-kl"
+    },
+    {
+      "id": "V06",
+      "clues": ["GRANO", "HYATT", "KUALA LUMPUR"],
+      "expected_hotel_id": "grand-hyatt-kl"
+    },
+    {
+      "id": "V07",
+      "clues": ["SUNWAY", "RES0RT", "HOTEL", "BANDAR SUNWAY"],
+      "expected_hotel_id": "sunway-resort"
+    },
+    {
+      "id": "V08",
+      "clues": ["TRADERS", "HOTFL", "KUALA LUMPUR"],
+      "expected_hotel_id": "traders-kl"
+    },
+    {
+      "id": "V09",
+      "clues": ["HILTON", "KUALA LUMPUR"],
+      "expected_hotel_id": "hilton-kl"
+    },
+    {
+      "id": "V10",
+      "clues": ["ALOFT", "KUALA LUMPUR", "SENTRAL"],
+      "expected_hotel_id": "aloft-kl"
+    },
+    {
+      "id": "V11",
+      "clues": ["SUNWAY RESORT", "PERSIARAN LAGOON"],
+      "expected_hotel_id": "sunway-resort"
+    },
+    {
+      "id": "V12",
+      "clues": ["GRAND HYATT", "JALAN PINANG"],
+      "expected_hotel_id": "grand-hyatt-kl"
+    }
+  ]
+}

@@ -9,8 +9,9 @@ from pathlib import Path
 from threading import RLock
 from typing import Iterator, Sequence
 
-from app.schemas import HotelRecord, ProviderOffer
+from app.schemas import HotelRecord
 from app.services.places import PlaceCandidate
+from rapidfuzz import fuzz
 
 
 @dataclass(frozen=True, slots=True)
@@ -42,33 +43,81 @@ class HotelCatalog:
     def find(self, hotel_id: str) -> HotelRecord | None:
         return next((hotel for hotel in self._hotels if hotel.id == hotel_id), None)
 
-    def offers_for(self, hotel_id: str) -> tuple[ProviderOffer, ...]:
+    def find_by_place_id(self, place_id: str) -> HotelRecord | None:
         with self._connect() as connection:
-            rows = connection.execute(
-                """
-                SELECT offer_id, hotel_id, provider, price_per_night, currency,
-                       fee_note, retrieved_at, external_url, is_mock
-                FROM provider_offers
-                WHERE hotel_id = ?
-                ORDER BY price_per_night ASC, provider ASC
-                """,
-                (hotel_id,),
-            ).fetchall()
+            row = connection.execute(
+                "SELECT hotel_id FROM discovered_hotels WHERE source_name = ? AND external_place_id = ?",
+                ("google_places", place_id),
+            ).fetchone()
+        return self.find(row["hotel_id"]) if row else None
 
-        return tuple(
-            ProviderOffer(
-                id=row["offer_id"],
-                hotel_id=row["hotel_id"],
-                provider=row["provider"],
-                price_per_night=row["price_per_night"],
-                currency=row["currency"],
-                fee_note=row["fee_note"],
-                retrieved_at=row["retrieved_at"],
-                external_url=row["external_url"],
-                is_mock=bool(row["is_mock"]),
+    def place_id_for(self, hotel_id: str) -> str | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT external_place_id FROM discovered_hotels WHERE source_name = ? AND hotel_id = ?",
+                ("google_places", hotel_id),
+            ).fetchone()
+            if row is None:
+                row = connection.execute(
+                    "SELECT external_place_id FROM hotel_place_ids WHERE hotel_id = ?",
+                    (hotel_id,),
+                ).fetchone()
+        return row["external_place_id"] if row else None
+
+    def remember_place_id(self, hotel_id: str, place_id: str) -> None:
+        """Retain the exempt identifier, not an expiring photo name or URL."""
+        if self.find(hotel_id) is None or not re.fullmatch(
+            r"[A-Za-z0-9_-]{1,255}", place_id
+        ):
+            return
+        with self._write_lock, self._connect(read_only=False) as connection:
+            connection.execute(
+                "INSERT OR REPLACE INTO hotel_place_ids (hotel_id, external_place_id) VALUES (?, ?)",
+                (hotel_id, place_id),
             )
-            for row in rows
-        )
+            connection.commit()
+
+    def find_named_property(self, query: str) -> HotelRecord | None:
+        """Only a unique property identity may trigger a partner rate lookup."""
+
+        def words(value: str) -> str:
+            return " ".join(
+                re.findall(r"[^\W_]+", unicodedata.normalize("NFKC", value).casefold())
+            )
+
+        name = words(query)
+        exact = [hotel for hotel in self.hotels if words(hotel.name) == name]
+        if exact:
+            return exact[0] if len(exact) == 1 else None
+
+        # Only accept a catalogue alias that is a short form of the actual name.
+        # Broad discovery aliases such as "Bandar Sunway" also match other hotels.
+        def short_name(value: str) -> str:
+            return " ".join(
+                word
+                for word in re.sub(r"\bkuala lumpur\b", "kl", value).split()
+                if word != "hotel"
+            )
+
+        short = short_name(name)
+        matches = []
+        for hotel in self.hotels:
+            canonical = short_name(words(hotel.name))
+            short_alias = short == canonical or (
+                len(short.split()) >= 2 and canonical.startswith(short + " ")
+            )
+            if short and short_alias and name in map(words, hotel.search_aliases):
+                matches.append(hotel)
+        return matches[0] if len(matches) == 1 else None
+
+    def coordinates_for(self, hotel_id: str) -> tuple[float, float] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT latitude, longitude FROM hotels WHERE hotel_id = ?", (hotel_id,)
+            ).fetchone()
+        if row and row["latitude"] is not None and row["longitude"] is not None:
+            return row["latitude"], row["longitude"]
+        return None
 
     def cached_search(
         self,
@@ -202,10 +251,23 @@ class HotelCatalog:
             return hotel_id
 
         curated_row = connection.execute(
-            "SELECT hotel_id FROM hotels WHERE normalized_name = ?",
+            "SELECT hotel_id, street_address, city, state FROM hotels WHERE normalized_name = ?",
             (normalized_name,),
         ).fetchone()
-        if curated_row is not None:
+        if (
+            curated_row is not None
+            and fuzz.token_set_ratio(
+                _normalize(
+                    _join_address(
+                        curated_row["street_address"],
+                        curated_row["city"],
+                        curated_row["state"],
+                    )
+                ),
+                _normalize(place.formatted_address),
+            )
+            >= 75
+        ):
             return str(curated_row["hotel_id"])
 
         hotel_id = _discovered_hotel_id(place)
@@ -339,6 +401,11 @@ class HotelCatalog:
                     UNIQUE (normalized_query, result_rank)
                 );
 
+                CREATE TABLE IF NOT EXISTS hotel_place_ids (
+                    hotel_id TEXT PRIMARY KEY,
+                    external_place_id TEXT NOT NULL
+                );
+
                 CREATE INDEX IF NOT EXISTS idx_discovered_hotels_name
                 ON discovered_hotels(normalized_name);
 
@@ -405,7 +472,5 @@ def _is_cacheable_hotel(place: PlaceCandidate) -> bool:
         and len(place.name.strip()) >= 2
         and len(place.formatted_address.strip()) >= 4
     )
-    has_lodging_type = not place.types or bool(
-        lodging_types.intersection(place.types)
-    )
+    has_lodging_type = not place.types or bool(lodging_types.intersection(place.types))
     return has_valid_identity and has_lodging_type

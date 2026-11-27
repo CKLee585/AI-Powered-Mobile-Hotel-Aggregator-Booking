@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../domain/hotel_candidate.dart';
 import '../domain/hotel_repository.dart';
+import '../domain/stay_filters.dart';
 
 class RemoteHotelRepository implements HotelRepository {
   RemoteHotelRepository({
@@ -18,15 +19,6 @@ class RemoteHotelRepository implements HotelRepository {
   final http.Client _client;
   final Duration requestTimeout;
 
-  static const _filterKeys = <String, String>{
-    'Clean rooms': 'clean_rooms',
-    'Quiet rooms': 'quiet_rooms',
-    'Family-friendly': 'family_friendly',
-    'Safety/Secure': 'safety_secure',
-    'Non-smoking': 'non_smoking',
-    'Budget-friendly': 'budget_friendly',
-  };
-
   @override
   Future<List<HotelCandidate>> searchHotels(
     String query, {
@@ -37,7 +29,7 @@ class RemoteHotelRepository implements HotelRepository {
       <String, Object>{
         'query': query,
         'required_tags': requiredTags
-            .map((tag) => _filterKeys[tag] ?? tag)
+            .map((tag) => stayFilterKeys[tag] ?? tag)
             .toList(growable: false),
         'limit': 3,
       },

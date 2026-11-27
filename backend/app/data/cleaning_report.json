@@ -1,15 +1,18 @@
 {
-  "run_at": "2026-10-14T13:14:00.883397+00:00",
+  "run_at": "2026-10-27T02:42:42.386932+00:00",
   "sources": {
-    "hotels": "app/data/raw/hotels_raw.csv",
+    "hotels": [
+      "app/data/raw/hotels_raw.csv",
+      "app/data/raw/malaysia_hotels_100.csv"
+    ],
     "provider_offers": "app/data/raw/provider_offers_raw.csv"
   },
   "hotels": {
-    "raw_rows": 6,
-    "canonical_rows": 5,
+    "raw_rows": 106,
+    "canonical_rows": 105,
     "duplicates_removed": 1,
     "rejected_rows": 0,
-    "aliases_created": 17,
+    "aliases_created": 217,
     "tags_created": 17
   },
   "provider_offers": {
@@ -17,5 +20,9 @@
     "clean_rows": 15,
     "duplicates_removed": 1,
     "rejected_rows": 0
+  },
+  "local_search_storage": {
+    "preserved_discovered_hotels": 13,
+    "preserved_cached_rows": 16
   }
 }

@@ -48,9 +48,11 @@ experiments.
 `GooglePlacesAdapter` implements Google Places Text Search (New) through the
 backend only. It sends a POST request with `textQuery`, a hotel type filter,
 language and region preferences. The field mask requests only the place ID,
-display name, formatted address, rating and types. Authentication uses either
-a restricted server-side API key or Application Default Credentials with a
-quota-project header. Neither credential is returned to Flutter or stored in
+display name, formatted address, rating, types, coordinates and photo metadata.
+For image search, a country inferred from Vision overrides the default Malaysia
+region, and landmark coordinates become a location bias. Authentication uses
+either a restricted server-side API key or Application Default Credentials with
+a quota-project header. Neither credential is returned to Flutter or stored in
 source code.
 
 Enable it only after enabling Places API (New) in a billing-enabled project:
@@ -79,6 +81,7 @@ The automated tests cover the following Week 3 cases:
 - strict combinations of stay-quality filters;
 - a top-three result contract;
 - Google request method, endpoint, field mask, type filter and secret placement.
+- a Hong Kong image context overriding the default Malaysian Places region;
 - an unknown hotel being persisted and reused without a second provider call;
 - API-key and OAuth/ADC authentication header paths.
 
@@ -92,3 +95,19 @@ python -m pytest
 No live Google call is made by the automated suite. The Google adapter is
 tested with an in-memory HTTP transport so results are fast, repeatable and do
 not consume API quota.
+
+## Week 4 continuation and measurement
+
+Week 4 keeps the Week 3 text-search algorithm and adds a disclosed evaluation
+fixture under `backend/evaluation/`. The case set covers canonical names,
+aliases, partial text, address clues, misspellings and required stay-quality
+tags. Run `python scripts/evaluate_candidate_ranking.py` from `backend/` to
+write the current top-1, top-3 and mean reciprocal rank results.
+
+The automated API tests use a temporary copy of the curated database with its
+discovery cache cleared. This prevents hotels learned during normal Google
+Places use from silently changing repeatable test outcomes. A separate
+same-brand distractor case checks the behavior that a growing catalogue needs.
+The controlled percentages are internal development evidence only; the final
+Objective 1 claim still requires an identical query set and correctness method
+for the prototype and all three selected comparison platforms.

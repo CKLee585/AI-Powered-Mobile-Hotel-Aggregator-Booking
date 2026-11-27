@@ -1,0 +1,1019 @@
+{
+  "title": "Week 5 Malaysia 100-hotel local search evaluation",
+  "purpose": "Verify that 100 Malaysian hotel names resolve from SQLite without calling Google Places, then repeat the same cases to prove stable local reuse.",
+  "hotel_count": 100,
+  "source": {
+    "provider": "OpenStreetMap contributors",
+    "licence": "ODbL 1.0",
+    "copyright_url": "https://www.openstreetmap.org/copyright",
+    "malaysia_relation_id": 2108121,
+    "osm_data_timestamp": "2026-10-27T02:35:04Z"
+  },
+  "region_counts": {
+    "Sarawak": 15,
+    "Peninsular Malaysia": 70,
+    "Sabah and Labuan": 15
+  },
+  "cases": [
+    {
+      "case_id": "MY-001",
+      "query": "360 Xpress Citycenter",
+      "expected_hotel_id": "osm-node-2445473960",
+      "expected_name": "360 Xpress Citycenter",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2445473960"
+    },
+    {
+      "case_id": "MY-002",
+      "query": "8 Days Boutique Hotel",
+      "expected_hotel_id": "osm-node-2419955974",
+      "expected_name": "8 Days Boutique Hotel",
+      "city": "Johor Bahru",
+      "state": "Johor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2419955974"
+    },
+    {
+      "case_id": "MY-003",
+      "query": "Abby By The River",
+      "expected_hotel_id": "osm-node-2787449912",
+      "expected_name": "Abby By The River",
+      "city": "Ipoh",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2787449912"
+    },
+    {
+      "case_id": "MY-004",
+      "query": "Arang Inn Hotel",
+      "expected_hotel_id": "osm-node-1701046656",
+      "expected_name": "Arang Inn Hotel",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1701046656"
+    },
+    {
+      "case_id": "MY-005",
+      "query": "Asia City hotel",
+      "expected_hotel_id": "osm-node-2486256331",
+      "expected_name": "Asia City hotel",
+      "city": "Kota Kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2486256331"
+    },
+    {
+      "case_id": "MY-006",
+      "query": "Batang Ai Longhouse Resort, Managed by Hilton",
+      "expected_hotel_id": "osm-node-2098778225",
+      "expected_name": "Batang Ai Longhouse Resort, Managed by Hilton",
+      "city": "Sri Aman",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2098778225"
+    },
+    {
+      "case_id": "MY-007",
+      "query": "Bayview Beach Resort",
+      "expected_hotel_id": "osm-node-2125623080",
+      "expected_name": "Bayview Beach Resort",
+      "city": "Batu Ferringhi",
+      "state": "Penang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2125623080"
+    },
+    {
+      "case_id": "MY-008",
+      "query": "Bestview Hotel",
+      "expected_hotel_id": "osm-node-1633424575",
+      "expected_name": "Bestview Hotel",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1633424575"
+    },
+    {
+      "case_id": "MY-009",
+      "query": "BlueBell Hotel",
+      "expected_hotel_id": "osm-node-2402982876",
+      "expected_name": "BlueBell Hotel",
+      "city": "Johor Bahru",
+      "state": "Johor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2402982876"
+    },
+    {
+      "case_id": "MY-010",
+      "query": "Bon Ton Resort",
+      "expected_hotel_id": "osm-node-1327998442",
+      "expected_name": "Bon Ton Resort",
+      "city": "Langkawi",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1327998442"
+    },
+    {
+      "case_id": "MY-011",
+      "query": "Borneo Highlands Resort",
+      "expected_hotel_id": "osm-node-2006520307",
+      "expected_name": "Borneo Highlands Resort",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2006520307"
+    },
+    {
+      "case_id": "MY-012",
+      "query": "Borneo Rainforest Lodge",
+      "expected_hotel_id": "osm-node-2096399217",
+      "expected_name": "Borneo Rainforest Lodge",
+      "city": "Lahad Datu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2096399217"
+    },
+    {
+      "case_id": "MY-013",
+      "query": "Bubu Long Beach Resort",
+      "expected_hotel_id": "osm-node-497185970",
+      "expected_name": "Bubu Long Beach Resort",
+      "city": "Perhentian Islands",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/497185970"
+    },
+    {
+      "case_id": "MY-014",
+      "query": "Camellia Budget Hotel",
+      "expected_hotel_id": "osm-node-2392676534",
+      "expected_name": "Camellia Budget Hotel",
+      "city": "Cameron Highlands",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2392676534"
+    },
+    {
+      "case_id": "MY-015",
+      "query": "CHAYA Hotel",
+      "expected_hotel_id": "osm-node-2430693043",
+      "expected_name": "CHAYA Hotel",
+      "city": "kota kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2430693043"
+    },
+    {
+      "case_id": "MY-016",
+      "query": "City Hotel",
+      "expected_hotel_id": "osm-node-1746291484",
+      "expected_name": "City Hotel",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1746291484"
+    },
+    {
+      "case_id": "MY-017",
+      "query": "Coral View Island Resort",
+      "expected_hotel_id": "osm-node-2650534249",
+      "expected_name": "Coral View Island Resort",
+      "city": "Kuala Besut",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2650534249"
+    },
+    {
+      "case_id": "MY-018",
+      "query": "Corus Paradise Resort",
+      "expected_hotel_id": "osm-node-1598668612",
+      "expected_name": "Corus Paradise Resort",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1598668612"
+    },
+    {
+      "case_id": "MY-019",
+      "query": "Cozzi Hotel",
+      "expected_hotel_id": "osm-node-1574199146",
+      "expected_name": "Cozzi Hotel",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1574199146"
+    },
+    {
+      "case_id": "MY-020",
+      "query": "Crystal Crown Hotel Petaling Jaya",
+      "expected_hotel_id": "osm-node-1548385513",
+      "expected_name": "Crystal Crown Hotel Petaling Jaya",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1548385513"
+    },
+    {
+      "case_id": "MY-021",
+      "query": "D'Coconut Lagoon Island Resort",
+      "expected_hotel_id": "osm-node-1822179465",
+      "expected_name": "D'Coconut Lagoon Island Resort",
+      "city": "Perhentian Islands",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1822179465"
+    },
+    {
+      "case_id": "MY-022",
+      "query": "Damai Puri Resort & Spa",
+      "expected_hotel_id": "osm-node-1718802806",
+      "expected_name": "Damai Puri Resort & Spa",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/1718802806"
+    },
+    {
+      "case_id": "MY-023",
+      "query": "De'Home Boutique Hotel",
+      "expected_hotel_id": "osm-node-2421375038",
+      "expected_name": "De'Home Boutique Hotel",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2421375038"
+    },
+    {
+      "case_id": "MY-024",
+      "query": "Dragon & Phoenix Hotel",
+      "expected_hotel_id": "osm-node-2627001618",
+      "expected_name": "Dragon & Phoenix Hotel",
+      "city": "Ipoh",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2627001618"
+    },
+    {
+      "case_id": "MY-025",
+      "query": "Duta Hotel & Residence",
+      "expected_hotel_id": "osm-node-2046950978",
+      "expected_name": "Duta Hotel & Residence",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2046950978"
+    },
+    {
+      "case_id": "MY-026",
+      "query": "Eagle Bay Hotel",
+      "expected_hotel_id": "osm-node-1803684830",
+      "expected_name": "Eagle Bay Hotel",
+      "city": "Langkawi",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1803684830"
+    },
+    {
+      "case_id": "MY-027",
+      "query": "Empire Hotel",
+      "expected_hotel_id": "osm-node-1435125780",
+      "expected_name": "Empire Hotel",
+      "city": "Subang Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1435125780"
+    },
+    {
+      "case_id": "MY-028",
+      "query": "Fives Hotel",
+      "expected_hotel_id": "osm-node-2746828581",
+      "expected_name": "Fives Hotel",
+      "city": "Johor Bahru",
+      "state": "Johor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2746828581"
+    },
+    {
+      "case_id": "MY-029",
+      "query": "Four Seasons Resort Langkawi",
+      "expected_hotel_id": "osm-node-1803684833",
+      "expected_name": "Four Seasons Resort Langkawi",
+      "city": "Langkawi",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1803684833"
+    },
+    {
+      "case_id": "MY-030",
+      "query": "Fully Inn Hotel",
+      "expected_hotel_id": "osm-node-1561452844",
+      "expected_name": "Fully Inn Hotel",
+      "city": "Gua Musang",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1561452844"
+    },
+    {
+      "case_id": "MY-031",
+      "query": "GM Holiday Permai Jaya",
+      "expected_hotel_id": "osm-node-2682789876",
+      "expected_name": "GM Holiday Permai Jaya",
+      "city": "Lumut",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2682789876"
+    },
+    {
+      "case_id": "MY-032",
+      "query": "GoldenHill",
+      "expected_hotel_id": "osm-node-2454068885",
+      "expected_name": "GoldenHill",
+      "city": "Kota Kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2454068885"
+    },
+    {
+      "case_id": "MY-033",
+      "query": "Goodhope Hotel",
+      "expected_hotel_id": "osm-node-1645134570",
+      "expected_name": "Goodhope Hotel",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1645134570"
+    },
+    {
+      "case_id": "MY-034",
+      "query": "Hard Rock Hotel Penang",
+      "expected_hotel_id": "osm-node-2125621281",
+      "expected_name": "Hard Rock Hotel Penang",
+      "city": "Batu Ferringhi",
+      "state": "Penang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2125621281"
+    },
+    {
+      "case_id": "MY-035",
+      "query": "Holiday Inn Kuala Lumpur Glenmarie",
+      "expected_hotel_id": "osm-node-2106855829",
+      "expected_name": "Holiday Inn Kuala Lumpur Glenmarie",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2106855829"
+    },
+    {
+      "case_id": "MY-036",
+      "query": "Hotel Classic",
+      "expected_hotel_id": "osm-node-1681212497",
+      "expected_name": "Hotel Classic",
+      "city": "Kuantan",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1681212497"
+    },
+    {
+      "case_id": "MY-037",
+      "query": "Hotel Mesra",
+      "expected_hotel_id": "osm-node-417965590",
+      "expected_name": "Hotel Mesra",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/417965590"
+    },
+    {
+      "case_id": "MY-038",
+      "query": "Hotel Pantai Ria",
+      "expected_hotel_id": "osm-node-2074045763",
+      "expected_name": "Hotel Pantai Ria",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2074045763"
+    },
+    {
+      "case_id": "MY-039",
+      "query": "Hotel Samudra",
+      "expected_hotel_id": "osm-node-2449096044",
+      "expected_name": "Hotel Samudra",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2449096044"
+    },
+    {
+      "case_id": "MY-040",
+      "query": "Hotel Sepang",
+      "expected_hotel_id": "osm-node-2393752745",
+      "expected_name": "Hotel Sepang",
+      "city": "Dengkil",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2393752745"
+    },
+    {
+      "case_id": "MY-041",
+      "query": "Hotel Sri Garden",
+      "expected_hotel_id": "osm-node-2610750910",
+      "expected_name": "Hotel Sri Garden",
+      "city": "Alor Setar",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2610750910"
+    },
+    {
+      "case_id": "MY-042",
+      "query": "Hotel Sri Sutra",
+      "expected_hotel_id": "osm-node-1534141175",
+      "expected_name": "Hotel Sri Sutra",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1534141175"
+    },
+    {
+      "case_id": "MY-043",
+      "query": "Hotel Titiwangsa",
+      "expected_hotel_id": "osm-node-2647325548",
+      "expected_name": "Hotel Titiwangsa",
+      "city": "Cameron Highlands",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2647325548"
+    },
+    {
+      "case_id": "MY-044",
+      "query": "Hotel Uptown",
+      "expected_hotel_id": "osm-node-1607341409",
+      "expected_name": "Hotel Uptown",
+      "city": "Kajang",
+      "state": "Putrajaya",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1607341409"
+    },
+    {
+      "case_id": "MY-045",
+      "query": "Kesedar Inn",
+      "expected_hotel_id": "osm-node-1788346830",
+      "expected_name": "Kesedar Inn",
+      "city": "Gua Musang",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1788346830"
+    },
+    {
+      "case_id": "MY-046",
+      "query": "Kinabalu Daya",
+      "expected_hotel_id": "osm-node-2124957462",
+      "expected_name": "Kinabalu Daya",
+      "city": "Kota Kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2124957462"
+    },
+    {
+      "case_id": "MY-047",
+      "query": "Kingwood Hotel",
+      "expected_hotel_id": "osm-node-2169290953",
+      "expected_name": "Kingwood Hotel",
+      "city": "Mukah",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2169290953"
+    },
+    {
+      "case_id": "MY-048",
+      "query": "Kong Ming Budget Hotel",
+      "expected_hotel_id": "osm-node-2074037337",
+      "expected_name": "Kong Ming Budget Hotel",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2074037337"
+    },
+    {
+      "case_id": "MY-049",
+      "query": "Le Méridien Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1635661887",
+      "expected_name": "Le Méridien Kuala Lumpur",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1635661887"
+    },
+    {
+      "case_id": "MY-050",
+      "query": "Lido Hotel",
+      "expected_hotel_id": "osm-node-417965534",
+      "expected_name": "Lido Hotel",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/417965534"
+    },
+    {
+      "case_id": "MY-051",
+      "query": "Lintas View Hotel",
+      "expected_hotel_id": "osm-node-2461242749",
+      "expected_name": "Lintas View Hotel",
+      "city": "Kota Kinablau",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2461242749"
+    },
+    {
+      "case_id": "MY-052",
+      "query": "Malawati Ria Hotel",
+      "expected_hotel_id": "osm-node-1584228137",
+      "expected_name": "Malawati Ria Hotel",
+      "city": "Kuala Selangor",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1584228137"
+    },
+    {
+      "case_id": "MY-053",
+      "query": "Mayfair Hotel",
+      "expected_hotel_id": "osm-node-1426490464",
+      "expected_name": "Mayfair Hotel",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/1426490464"
+    },
+    {
+      "case_id": "MY-054",
+      "query": "MH Sentral Sungai Siput",
+      "expected_hotel_id": "osm-node-2609399589",
+      "expected_name": "MH Sentral Sungai Siput",
+      "city": "Sungai Siput (U)",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2609399589"
+    },
+    {
+      "case_id": "MY-055",
+      "query": "Mimpi Perhentian",
+      "expected_hotel_id": "osm-node-1724060357",
+      "expected_name": "Mimpi Perhentian",
+      "city": "Perhentian Islands",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1724060357"
+    },
+    {
+      "case_id": "MY-056",
+      "query": "Muara Inn",
+      "expected_hotel_id": "osm-node-2584916441",
+      "expected_name": "Muara Inn",
+      "city": "Mersing",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2584916441"
+    },
+    {
+      "case_id": "MY-057",
+      "query": "Neela House",
+      "expected_hotel_id": "osm-node-2688305792",
+      "expected_name": "Neela House",
+      "city": "Labuan",
+      "state": "Labuan",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2688305792"
+    },
+    {
+      "case_id": "MY-058",
+      "query": "NH Hotel",
+      "expected_hotel_id": "osm-node-2647234990",
+      "expected_name": "NH Hotel",
+      "city": "Tapah",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2647234990"
+    },
+    {
+      "case_id": "MY-059",
+      "query": "One One 08 Boutique Hotel",
+      "expected_hotel_id": "osm-node-2647235055",
+      "expected_name": "One One 08 Boutique Hotel",
+      "city": "Tapah",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2647235055"
+    },
+    {
+      "case_id": "MY-060",
+      "query": "OYO 1026 Hotel Lutana",
+      "expected_hotel_id": "osm-node-1784328411",
+      "expected_name": "OYO 1026 Hotel Lutana",
+      "city": "Sandakan",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/1784328411"
+    },
+    {
+      "case_id": "MY-061",
+      "query": "Perak Riverside Resort",
+      "expected_hotel_id": "osm-node-2626894833",
+      "expected_name": "Perak Riverside Resort",
+      "city": "Kuala Kangsar",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2626894833"
+    },
+    {
+      "case_id": "MY-062",
+      "query": "Perhentian Island Resort",
+      "expected_hotel_id": "osm-node-838084808",
+      "expected_name": "Perhentian Island Resort",
+      "city": "Perhentian Islands",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/838084808"
+    },
+    {
+      "case_id": "MY-063",
+      "query": "Permai Rainforest Resort",
+      "expected_hotel_id": "osm-node-1801296858",
+      "expected_name": "Permai Rainforest Resort",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/1801296858"
+    },
+    {
+      "case_id": "MY-064",
+      "query": "PJ De Inn",
+      "expected_hotel_id": "osm-node-1524694394",
+      "expected_name": "PJ De Inn",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1524694394"
+    },
+    {
+      "case_id": "MY-065",
+      "query": "Prescott Hotel",
+      "expected_hotel_id": "osm-node-1806898389",
+      "expected_name": "Prescott Hotel",
+      "city": "Kajang",
+      "state": "Putrajaya",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1806898389"
+    },
+    {
+      "case_id": "MY-066",
+      "query": "Pullman Kuching",
+      "expected_hotel_id": "osm-node-2425170472",
+      "expected_name": "Pullman Kuching",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2425170472"
+    },
+    {
+      "case_id": "MY-067",
+      "query": "Purnama Hotel",
+      "expected_hotel_id": "osm-node-2706193099",
+      "expected_name": "Purnama Hotel",
+      "city": "Limbang",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2706193099"
+    },
+    {
+      "case_id": "MY-068",
+      "query": "Renaissance Kuala Lumpur Hotel",
+      "expected_hotel_id": "osm-node-1231715034",
+      "expected_name": "Renaissance Kuala Lumpur Hotel",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1231715034"
+    },
+    {
+      "case_id": "MY-069",
+      "query": "RH Hotel",
+      "expected_hotel_id": "osm-node-2746692720",
+      "expected_name": "RH Hotel",
+      "city": "Sibu",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2746692720"
+    },
+    {
+      "case_id": "MY-070",
+      "query": "Royale Chulan Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1770397776",
+      "expected_name": "Royale Chulan Kuala Lumpur",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1770397776"
+    },
+    {
+      "case_id": "MY-071",
+      "query": "Rumah Rehat Tapah (Closed)",
+      "expected_hotel_id": "osm-node-1787921715",
+      "expected_name": "Rumah Rehat Tapah (Closed)",
+      "city": "Tapah",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1787921715"
+    },
+    {
+      "case_id": "MY-072",
+      "query": "Sabah Hotel",
+      "expected_hotel_id": "osm-node-2264436179",
+      "expected_name": "Sabah Hotel",
+      "city": "Sandakan",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2264436179"
+    },
+    {
+      "case_id": "MY-073",
+      "query": "Sani Hotel",
+      "expected_hotel_id": "osm-node-1812003919",
+      "expected_name": "Sani Hotel",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1812003919"
+    },
+    {
+      "case_id": "MY-074",
+      "query": "Saujana Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1936235342",
+      "expected_name": "Saujana Kuala Lumpur",
+      "city": "Petaling Jaya",
+      "state": "Selangor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1936235342"
+    },
+    {
+      "case_id": "MY-075",
+      "query": "Scuba Junkie Mabul Beach Resort",
+      "expected_hotel_id": "osm-node-1662270313",
+      "expected_name": "Scuba Junkie Mabul Beach Resort",
+      "city": "Semporna",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/1662270313"
+    },
+    {
+      "case_id": "MY-076",
+      "query": "Seaview",
+      "expected_hotel_id": "osm-node-534058896",
+      "expected_name": "Seaview",
+      "city": "Kuala Terengganu",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/534058896"
+    },
+    {
+      "case_id": "MY-077",
+      "query": "Seemsoon",
+      "expected_hotel_id": "osm-node-2636908359",
+      "expected_name": "Seemsoon",
+      "city": "Ipoh",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2636908359"
+    },
+    {
+      "case_id": "MY-078",
+      "query": "SGI Villas Club",
+      "expected_hotel_id": "osm-node-1925003141",
+      "expected_name": "SGI Villas Club",
+      "city": "Lumut",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1925003141"
+    },
+    {
+      "case_id": "MY-079",
+      "query": "Shangri-La Hotel",
+      "expected_hotel_id": "osm-node-2021291518",
+      "expected_name": "Shangri-La Hotel",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2021291518"
+    },
+    {
+      "case_id": "MY-080",
+      "query": "Shangri La's Tanjung Aru Resort & Spa",
+      "expected_hotel_id": "osm-node-2094338937",
+      "expected_name": "Shangri La's Tanjung Aru Resort & Spa",
+      "city": "Kota Kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2094338937"
+    },
+    {
+      "case_id": "MY-081",
+      "query": "Sipadan",
+      "expected_hotel_id": "osm-node-1662267922",
+      "expected_name": "Sipadan",
+      "city": "Semporna",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/1662267922"
+    },
+    {
+      "case_id": "MY-082",
+      "query": "Styles Hotel",
+      "expected_hotel_id": "osm-node-2881137310",
+      "expected_name": "Styles Hotel",
+      "city": "Melaka",
+      "state": "Melaka",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2881137310"
+    },
+    {
+      "case_id": "MY-083",
+      "query": "Sunrise Village Resort",
+      "expected_hotel_id": "osm-node-2074051042",
+      "expected_name": "Sunrise Village Resort",
+      "city": "Port Dickson",
+      "state": "Negeri Sembilan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2074051042"
+    },
+    {
+      "case_id": "MY-084",
+      "query": "Sutera Sanctuary Lodge",
+      "expected_hotel_id": "osm-node-2115648701",
+      "expected_name": "Sutera Sanctuary Lodge",
+      "city": "Kundasang",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/2115648701"
+    },
+    {
+      "case_id": "MY-085",
+      "query": "Swan Garden",
+      "expected_hotel_id": "osm-node-972351749",
+      "expected_name": "Swan Garden",
+      "city": "Johor Bahru",
+      "state": "Johor",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/972351749"
+    },
+    {
+      "case_id": "MY-086",
+      "query": "Swiss Cottage Tioman",
+      "expected_hotel_id": "osm-node-1978822460",
+      "expected_name": "Swiss Cottage Tioman",
+      "city": "Tioman Island",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1978822460"
+    },
+    {
+      "case_id": "MY-087",
+      "query": "Tai Pan Hotel",
+      "expected_hotel_id": "osm-node-2404396145",
+      "expected_name": "Tai Pan Hotel",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2404396145"
+    },
+    {
+      "case_id": "MY-088",
+      "query": "The Crown Borneo Hotel",
+      "expected_hotel_id": "osm-node-1718983876",
+      "expected_name": "The Crown Borneo Hotel",
+      "city": "Kota Kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/1718983876"
+    },
+    {
+      "case_id": "MY-089",
+      "query": "The Danna",
+      "expected_hotel_id": "osm-node-1384060911",
+      "expected_name": "The Danna",
+      "city": "Langkawi",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1384060911"
+    },
+    {
+      "case_id": "MY-090",
+      "query": "The Datai",
+      "expected_hotel_id": "osm-node-1384082371",
+      "expected_name": "The Datai",
+      "city": "Langkawi",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1384082371"
+    },
+    {
+      "case_id": "MY-091",
+      "query": "The Haven Lakeside Residences",
+      "expected_hotel_id": "osm-node-2649602409",
+      "expected_name": "The Haven Lakeside Residences",
+      "city": "Ipoh",
+      "state": "Perak",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2649602409"
+    },
+    {
+      "case_id": "MY-092",
+      "query": "The Jesselton Hotel",
+      "expected_hotel_id": "osm-node-1613009459",
+      "expected_name": "The Jesselton Hotel",
+      "city": "Kota Kinabalu",
+      "state": "Sabah",
+      "region": "Sabah and Labuan",
+      "osm_url": "https://www.openstreetmap.org/node/1613009459"
+    },
+    {
+      "case_id": "MY-093",
+      "query": "The LimeTree Hotel",
+      "expected_hotel_id": "osm-node-2445479954",
+      "expected_name": "The LimeTree Hotel",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2445479954"
+    },
+    {
+      "case_id": "MY-094",
+      "query": "The Smokehouse Hotel & Restaurant",
+      "expected_hotel_id": "osm-node-1456699913",
+      "expected_name": "The Smokehouse Hotel & Restaurant",
+      "city": "Cameron Highlands",
+      "state": "Pahang",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1456699913"
+    },
+    {
+      "case_id": "MY-095",
+      "query": "The Sterling",
+      "expected_hotel_id": "osm-node-2879770304",
+      "expected_name": "The Sterling",
+      "city": "Melaka",
+      "state": "Melaka",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2879770304"
+    },
+    {
+      "case_id": "MY-096",
+      "query": "Tune Hotel",
+      "expected_hotel_id": "osm-node-1154464420",
+      "expected_name": "Tune Hotel",
+      "city": "Kota Bharu",
+      "state": "Kelantan",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1154464420"
+    },
+    {
+      "case_id": "MY-097",
+      "query": "Tune Hotel - Waterfront Kuching",
+      "expected_hotel_id": "osm-node-2278077113",
+      "expected_name": "Tune Hotel - Waterfront Kuching",
+      "city": "Kuching",
+      "state": "Sarawak",
+      "region": "Sarawak",
+      "osm_url": "https://www.openstreetmap.org/node/2278077113"
+    },
+    {
+      "case_id": "MY-098",
+      "query": "Valenza Hotel & Cafe",
+      "expected_hotel_id": "osm-node-2358090879",
+      "expected_name": "Valenza Hotel & Cafe",
+      "city": "Kuala Lumpur",
+      "state": "Kuala Lumpur",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2358090879"
+    },
+    {
+      "case_id": "MY-099",
+      "query": "Watercolours Paradise Resort",
+      "expected_hotel_id": "osm-node-2650480189",
+      "expected_name": "Watercolours Paradise Resort",
+      "city": "Perhentian Islands",
+      "state": "Terengganu",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/2650480189"
+    },
+    {
+      "case_id": "MY-100",
+      "query": "Wings By Croske",
+      "expected_hotel_id": "osm-node-1496009260",
+      "expected_name": "Wings By Croske",
+      "city": "Langkawi",
+      "state": "Kedah",
+      "region": "Peninsular Malaysia",
+      "osm_url": "https://www.openstreetmap.org/node/1496009260"
+    }
+  ]
+}

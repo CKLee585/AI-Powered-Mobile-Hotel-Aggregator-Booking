@@ -10,21 +10,27 @@ development and testing.
 
 ## Source-to-output process
 
-1. `app/data/raw/hotels_raw.csv` contains hotel names, aliases, addresses,
-   coordinates, ratings and stay-quality tags. It intentionally includes two
-   differently formatted Sunway Resort rows to exercise duplicate handling.
-2. `app/data/raw/provider_offers_raw.csv` contains mock Agoda, Booking.com and
+1. `app/data/raw/hotels_raw.csv` contains the original controlled hotel names,
+   aliases, addresses, coordinates, ratings and stay-quality tags. It
+   intentionally includes two differently formatted Sunway Resort rows to
+   exercise duplicate handling.
+2. `evaluation/fixtures/malaysia_hotels_osm_raw.json` retains the traceable
+   OpenStreetMap source data. `scripts/prepare_malaysia_hotel_fixture.py`
+   deterministically selects 100 unique hotels and writes
+   `app/data/raw/malaysia_hotels_100.csv` plus the evaluation cases.
+3. `app/data/raw/provider_offers_raw.csv` contains mock Agoda, Booking.com and
    Trip.com offers. It intentionally includes an older duplicate Agoda row.
-3. `scripts/prepare_dataset.py` uses Pandas to trim whitespace, standardize
-   display casing, normalize matching text, validate coordinates and ratings,
-   merge repeated hotel IDs, remove repeated provider rows and reject invalid
-   records.
-4. The script writes the normalized relations to `app/data/herewego.db`,
+4. `scripts/prepare_dataset.py` uses Pandas to combine both hotel CSV sources,
+   trim whitespace, standardize display casing, normalize matching text,
+   validate coordinates and ratings, merge repeated hotel IDs, remove repeated
+   provider rows and reject invalid records.
+5. The script writes the normalized relations to `app/data/herewego.db`,
    regenerates `app/data/hotels.json` from the same cleaned records and records
    row counts in `app/data/cleaning_report.json` and the `cleaning_runs` table.
-5. The script runs SQLite integrity and foreign-key checks before replacing the
-   previous database. A failed preparation therefore does not overwrite the
-   last valid fixture.
+6. Existing valid `discovered_hotels` and `place_search_cache` rows are migrated
+   into the rebuilt database. The script then runs SQLite integrity and
+   foreign-key checks before replacing the previous database. A failed
+   preparation therefore does not overwrite the last valid fixture.
 
 ## Rebuild the dataset
 
@@ -33,12 +39,15 @@ From `CP2/backend`:
 ```bash
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
+python scripts/prepare_malaysia_hotel_fixture.py
 python scripts/prepare_dataset.py
+python scripts/evaluate_malaysia_100_hotels.py
 pytest
 ```
 
 The preparation command is repeatable. Each run rebuilds the database from the
-two raw CSV files instead of modifying old rows in place.
+raw CSV files instead of modifying catalogue rows in place, while preserving
+valid runtime discovery-cache rows.
 
 ## Inspect with DB Browser for SQLite
 
@@ -73,8 +82,9 @@ ORDER BY h.canonical_name;
 ```
 
 The expected results are `ok` for `integrity_check`, no rows for
-`foreign_key_check`, no duplicate rows, five canonical hotels and three mock
-provider offers for each hotel.
+`foreign_key_check`, no duplicate rows, 105 canonical hotels, and three mock
+provider offers for each of the five original controlled hotels. The 100
+OpenStreetMap test hotels do not claim live prices, ratings, or licensed photos.
 
 ## Table responsibilities
 

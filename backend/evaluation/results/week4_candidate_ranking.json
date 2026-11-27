@@ -1,0 +1,768 @@
+{
+  "dataset": "herewego Week 4 controlled candidate-ranking cases",
+  "dataset_version": "1.0",
+  "ranking_version": "week4-rapidfuzz-vision-v4",
+  "scope": "Controlled local readiness evidence only. This report does not claim the Objective 1 comparison against existing platforms.",
+  "comparison_to_existing_platforms": "not_evaluated_in_week_4",
+  "catalogue": {
+    "curated_hotels": 5,
+    "controlled_disambiguation_distractors": 2
+  },
+  "metrics": {
+    "text": {
+      "case_count": 12,
+      "top_1_hits": 12,
+      "top_1_accuracy": 1.0,
+      "top_3_hits": 12,
+      "top_3_accuracy": 1.0,
+      "mean_reciprocal_rank": 1.0
+    },
+    "visual_clues": {
+      "case_count": 12,
+      "top_1_hits": 12,
+      "top_1_accuracy": 1.0,
+      "top_3_hits": 12,
+      "top_3_accuracy": 1.0,
+      "mean_reciprocal_rank": 1.0
+    },
+    "combined": {
+      "case_count": 24,
+      "top_1_hits": 24,
+      "top_1_accuracy": 1.0,
+      "top_3_hits": 24,
+      "top_3_accuracy": 1.0,
+      "mean_reciprocal_rank": 1.0
+    }
+  },
+  "cases": {
+    "text": [
+      {
+        "case_id": "T01",
+        "input": "Sunway",
+        "required_tags": [],
+        "expected_hotel_id": "sunway-resort",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.95
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.6304
+          },
+          {
+            "rank": 3,
+            "hotel_id": "evaluation-hilton-petaling-jaya",
+            "name": "Hilton Petaling Jaya",
+            "match_confidence": 0.6304
+          }
+        ]
+      },
+      {
+        "case_id": "T02",
+        "input": "Sunwey Resor Hotel",
+        "required_tags": [],
+        "expected_hotel_id": "sunway-resort",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.89
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.7902
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.7191
+          }
+        ]
+      },
+      {
+        "case_id": "T03",
+        "input": "bandar sunway",
+        "required_tags": [],
+        "expected_hotel_id": "sunway-resort",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.99
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.6543
+          },
+          {
+            "rank": 3,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.6121
+          }
+        ]
+      },
+      {
+        "case_id": "T04",
+        "input": "Grand Hyat KL",
+        "required_tags": [],
+        "expected_hotel_id": "grand-hyatt-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.89
+          },
+          {
+            "rank": 2,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.7975
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.708
+          }
+        ]
+      },
+      {
+        "case_id": "T05",
+        "input": "Jalan Pinang",
+        "required_tags": [],
+        "expected_hotel_id": "grand-hyatt-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.84
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.7564
+          },
+          {
+            "rank": 3,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.7564
+          }
+        ]
+      },
+      {
+        "case_id": "T06",
+        "input": "klcc traders",
+        "required_tags": [],
+        "expected_hotel_id": "traders-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.99
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.7856
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.6747
+          }
+        ]
+      },
+      {
+        "case_id": "T07",
+        "input": "Traders Hotel KLCC",
+        "required_tags": [],
+        "expected_hotel_id": "traders-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.99
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.89
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.7718
+          }
+        ]
+      },
+      {
+        "case_id": "T08",
+        "input": "Hilton Sentrl",
+        "required_tags": [],
+        "expected_hotel_id": "hilton-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.89
+          },
+          {
+            "rank": 2,
+            "hotel_id": "evaluation-hilton-petaling-jaya",
+            "name": "Hilton Petaling Jaya",
+            "match_confidence": 0.8632
+          },
+          {
+            "rank": 3,
+            "hotel_id": "evaluation-hilton-shah-alam",
+            "name": "Hilton Shah Alam Glenmarie",
+            "match_confidence": 0.793
+          }
+        ]
+      },
+      {
+        "case_id": "T09",
+        "input": "Hilton Kuala Lumpur",
+        "required_tags": [],
+        "expected_hotel_id": "hilton-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.99
+          },
+          {
+            "rank": 2,
+            "hotel_id": "evaluation-hilton-petaling-jaya",
+            "name": "Hilton Petaling Jaya",
+            "match_confidence": 0.8632
+          },
+          {
+            "rank": 3,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.8467
+          }
+        ]
+      },
+      {
+        "case_id": "T10",
+        "input": "Aloft Sentral",
+        "required_tags": [],
+        "expected_hotel_id": "aloft-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.99
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.8166
+          },
+          {
+            "rank": 3,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.6747
+          }
+        ]
+      },
+      {
+        "case_id": "T11",
+        "input": "budget kl sentral",
+        "required_tags": [
+          "budget_friendly"
+        ],
+        "expected_hotel_id": "aloft-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.99
+          }
+        ]
+      },
+      {
+        "case_id": "T12",
+        "input": "Grand Hyatt Kuala Lumpur",
+        "required_tags": [
+          "safety_secure",
+          "non_smoking"
+        ],
+        "expected_hotel_id": "grand-hyatt-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.99
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.8467
+          },
+          {
+            "rank": 3,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.6543
+          }
+        ]
+      }
+    ],
+    "visual_clues": [
+      {
+        "case_id": "V01",
+        "input": [
+          "ALOFT KUALA LUMPUR SENTRAL"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "aloft-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V02",
+        "input": [
+          "GRAND HYATT KUALA LUMPUR"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "grand-hyatt-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V03",
+        "input": [
+          "HILTON KUALA LUMPUR"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "hilton-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "evaluation-hilton-petaling-jaya",
+            "name": "Hilton Petaling Jaya",
+            "match_confidence": 0.9415
+          },
+          {
+            "rank": 3,
+            "hotel_id": "evaluation-hilton-shah-alam",
+            "name": "Hilton Shah Alam Glenmarie",
+            "match_confidence": 0.7739
+          }
+        ]
+      },
+      {
+        "case_id": "V04",
+        "input": [
+          "SUNWAY RESORT HOTEL"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "sunway-resort",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.6429
+          }
+        ]
+      },
+      {
+        "case_id": "V05",
+        "input": [
+          "TRADERS HOTEL KUALA LUMPUR"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "traders-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V06",
+        "input": [
+          "GRANO",
+          "HYATT",
+          "KUALA LUMPUR"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "grand-hyatt-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V07",
+        "input": [
+          "SUNWAY",
+          "RES0RT",
+          "HOTEL",
+          "BANDAR SUNWAY"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "sunway-resort",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V08",
+        "input": [
+          "TRADERS",
+          "HOTFL",
+          "KUALA LUMPUR"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "traders-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "traders-kl",
+            "name": "Traders Hotel Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V09",
+        "input": [
+          "HILTON",
+          "KUALA LUMPUR"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "hilton-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "evaluation-hilton-petaling-jaya",
+            "name": "Hilton Petaling Jaya",
+            "match_confidence": 0.8866
+          },
+          {
+            "rank": 3,
+            "hotel_id": "evaluation-hilton-shah-alam",
+            "name": "Hilton Shah Alam Glenmarie",
+            "match_confidence": 0.8608
+          }
+        ]
+      },
+      {
+        "case_id": "V10",
+        "input": [
+          "ALOFT",
+          "KUALA LUMPUR",
+          "SENTRAL"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "aloft-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.68
+          }
+        ]
+      },
+      {
+        "case_id": "V11",
+        "input": [
+          "SUNWAY RESORT",
+          "PERSIARAN LAGOON"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "sunway-resort",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "sunway-resort",
+            "name": "Sunway Resort Hotel",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "evaluation-hilton-petaling-jaya",
+            "name": "Hilton Petaling Jaya",
+            "match_confidence": 0.5967
+          },
+          {
+            "rank": 3,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.5712
+          }
+        ]
+      },
+      {
+        "case_id": "V12",
+        "input": [
+          "GRAND HYATT",
+          "JALAN PINANG"
+        ],
+        "required_tags": [],
+        "expected_hotel_id": "grand-hyatt-kl",
+        "expected_rank": 1,
+        "top_1_correct": true,
+        "top_3_correct": true,
+        "ranked_candidates": [
+          {
+            "rank": 1,
+            "hotel_id": "grand-hyatt-kl",
+            "name": "Grand Hyatt Kuala Lumpur",
+            "match_confidence": 0.96
+          },
+          {
+            "rank": 2,
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
+            "match_confidence": 0.68
+          },
+          {
+            "rank": 3,
+            "hotel_id": "aloft-kl",
+            "name": "Aloft Kuala Lumpur Sentral",
+            "match_confidence": 0.68
+          }
+        ]
+      }
+    ]
+  }
+}

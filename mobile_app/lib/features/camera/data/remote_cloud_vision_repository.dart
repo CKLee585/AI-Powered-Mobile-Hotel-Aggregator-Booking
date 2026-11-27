@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../search/domain/hotel_candidate.dart';
@@ -37,6 +37,11 @@ class RemoteCloudVisionRepository implements VisualSearchRepository {
     }
 
     try {
+      // Encoding a multi-megabyte photo must not block Flutter's UI isolate.
+      final requestBody = await compute(
+        _encodeImageRequest,
+        (imageBytes, source.name, _safeFilename(filename)),
+      );
       final response = await _client
           .post(
             Uri.parse('$_baseUrl/api/v1/search/image'),
@@ -45,12 +50,7 @@ class RemoteCloudVisionRepository implements VisualSearchRepository {
               'X-Request-ID':
                   'flutter-vision-${DateTime.now().microsecondsSinceEpoch}',
             },
-            body: jsonEncode(<String, Object>{
-              'source': source.name,
-              'filename': _safeFilename(filename),
-              'image_base64': base64Encode(imageBytes),
-              'limit': 3,
-            }),
+            body: requestBody,
           )
           .timeout(requestTimeout);
 
@@ -84,9 +84,15 @@ class RemoteCloudVisionRepository implements VisualSearchRepository {
     final rawCandidates = payload['candidates'];
     final rawClues = payload['detected_clues'];
     final recognitionSource = payload['recognition_source'];
+    final detectedLocation = payload['detected_location'];
+    final detectedRegionCode = payload['detected_region_code'];
+    final locationEvidenceSource = payload['location_evidence_source'];
     if (rawCandidates is! List ||
         rawClues is! List ||
-        recognitionSource is! String) {
+        recognitionSource is! String ||
+        (detectedLocation != null && detectedLocation is! String) ||
+        (detectedRegionCode != null && detectedRegionCode is! String) ||
+        (locationEvidenceSource != null && locationEvidenceSource is! String)) {
       throw const FormatException('Cloud Vision response fields are missing.');
     }
 
@@ -107,6 +113,10 @@ class RemoteCloudVisionRepository implements VisualSearchRepository {
       candidates: candidates,
       detectedClues: clues,
       recognitionSource: recognitionSource,
+      detectedLocation: detectedLocation as String?,
+      detectedRegionCode: detectedRegionCode as String?,
+      locationEvidenceSource:
+          locationEvidenceSource as String? ?? 'not_detected',
     );
   }
 
@@ -116,6 +126,7 @@ class RemoteCloudVisionRepository implements VisualSearchRepository {
   }
 
   String _errorMessage(http.Response response) {
+    final detail = _responseDetail(response);
     if (response.statusCode == 400 || response.statusCode == 413) {
       return 'The image is not a supported JPEG, PNG, or WebP file, or it is too large.';
     }
@@ -123,11 +134,43 @@ class RemoteCloudVisionRepository implements VisualSearchRepository {
       return 'Google Cloud Vision could not identify one hotel clearly. Try a closer signboard photo or search by name.';
     }
     if (response.statusCode == 502) {
-      return 'Google Cloud Vision could not analyze the image right now. Please try again.';
+      return detail ??
+          'Google Cloud Vision is temporarily unavailable. Please retry in a moment.';
     }
     if (response.statusCode == 503) {
-      return 'Google Cloud Vision is not configured on the herewego backend.';
+      if (detail != null &&
+          (detail.contains('authentication') ||
+              detail.contains('Application Default Credentials'))) {
+        return 'Image scanning needs Google Cloud sign-in on the backend. Text search is still available.';
+      }
+      return detail ??
+          'Google Cloud Vision is not configured on the herewego backend.';
     }
-    return 'The image search could not be completed.';
+    return detail ?? 'The image search could not be completed.';
   }
+
+  String? _responseDetail(http.Response response) {
+    try {
+      final payload = jsonDecode(response.body);
+      if (payload is Map<String, dynamic>) {
+        final detail = payload['detail'];
+        if (detail is String && detail.trim().isNotEmpty) {
+          return detail.trim();
+        }
+      }
+    } on FormatException {
+      return null;
+    }
+    return null;
+  }
+}
+
+Uint8List _encodeImageRequest((Uint8List, String, String) input) {
+  final (bytes, source, filename) = input;
+  return Uint8List.fromList(utf8.encode(jsonEncode(<String, Object>{
+    'source': source,
+    'filename': filename,
+    'image_base64': base64Encode(bytes),
+    'limit': 3,
+  })));
 }

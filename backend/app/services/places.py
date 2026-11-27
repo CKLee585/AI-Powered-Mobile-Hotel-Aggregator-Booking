@@ -17,10 +17,29 @@ from google.auth.transport.requests import Request as GoogleAuthRequest
 from rapidfuzz import fuzz
 
 from app.schemas import HotelRecord
+from app.schemas.dashboard import PlaceDetails, PlaceReview, ReviewAuthor
 
 
 class PlaceSearchError(RuntimeError):
     """Raised when a configured place-search provider cannot return results."""
+
+
+@dataclass(frozen=True, slots=True)
+class PlacePhotoAttribution:
+    display_name: str
+    uri: str | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class PlacePhoto:
+    name: str
+    author_attributions: tuple[PlacePhotoAttribution, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class ResolvedPlacePhoto:
+    photo_uri: str
+    author_attributions: tuple[PlacePhotoAttribution, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -31,12 +50,42 @@ class PlaceCandidate:
     rating: float | None = None
     types: tuple[str, ...] = ()
     query_relevance: float = 1.0
+    photo: PlacePhoto | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class PlaceSearchContext:
+    region_code: str | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    radius_meters: float = 10_000
 
 
 class PlaceSearchAdapter(Protocol):
     source_name: str
 
-    async def search_text(self, query: str, limit: int) -> list[PlaceCandidate]: ...
+    async def get_details(self, place_id: str) -> PlaceDetails | None: ...
+
+    async def get_identity(self, place_id: str) -> PlaceDetails | None: ...
+
+    async def get_photo(self, place_id: str) -> PlacePhoto | None: ...
+
+    async def search_text(
+        self,
+        query: str,
+        limit: int,
+        *,
+        context: PlaceSearchContext | None = None,
+    ) -> list[PlaceCandidate]: ...
+
+    async def resolve_photo(
+        self,
+        photo: PlacePhoto,
+        *,
+        max_width: int,
+    ) -> ResolvedPlacePhoto | None: ...
 
 
 class AccessTokenProvider(Protocol):
@@ -76,6 +125,15 @@ class MockPlaceSearchAdapter:
 
     source_name = "mock_places"
 
+    async def get_details(self, place_id: str) -> PlaceDetails | None:
+        return None
+
+    async def get_identity(self, place_id: str) -> PlaceDetails | None:
+        return None
+
+    async def get_photo(self, place_id: str) -> PlacePhoto | None:
+        return None
+
     def __init__(self, hotels: Sequence[HotelRecord]) -> None:
         self._places = tuple(
             PlaceCandidate(
@@ -88,7 +146,13 @@ class MockPlaceSearchAdapter:
             for hotel in hotels
         )
 
-    async def search_text(self, query: str, limit: int) -> list[PlaceCandidate]:
+    async def search_text(
+        self,
+        query: str,
+        limit: int,
+        *,
+        context: PlaceSearchContext | None = None,
+    ) -> list[PlaceCandidate]:
         normalized_query = _normalize(query)
         ranked: list[PlaceCandidate] = []
 
@@ -123,6 +187,14 @@ class MockPlaceSearchAdapter:
         )
         return ranked[: max(1, min(limit, 20))]
 
+    async def resolve_photo(
+        self,
+        photo: PlacePhoto,
+        *,
+        max_width: int,
+    ) -> ResolvedPlacePhoto | None:
+        return None
+
 
 class GooglePlacesAdapter:
     """Server-side adapter for Google Places Text Search (New)."""
@@ -130,8 +202,120 @@ class GooglePlacesAdapter:
     source_name = "google_places"
     field_mask = (
         "places.id,places.displayName,places.formattedAddress,"
-        "places.rating,places.types"
+        "places.rating,places.types,places.photos,places.location"
     )
+    photo_media_base_url = "https://places.googleapis.com/v1"
+    details_field_mask = (
+        "id,displayName,formattedAddress,location,rating,userRatingCount,"
+        "googleMapsUri,businessStatus,reviews,attributions"
+    )
+
+    async def get_photo(self, place_id: str) -> PlacePhoto | None:
+        """Fetch fresh photo metadata for the exact property, without a name search."""
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,255}", place_id):
+            raise PlaceSearchError("Invalid Google place ID.")
+        try:
+            headers = await self._authorization_headers()
+            headers["X-Goog-FieldMask"] = "id,photos"
+            url = f"{self.photo_media_base_url}/places/{place_id}"
+            if self._client is not None:
+                response = await self._client.get(
+                    url, headers=headers, timeout=self._timeout_seconds
+                )
+            else:
+                async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
+                    response = await client.get(url, headers=headers)
+            if response.status_code == 404:
+                return None
+            payload = response.raise_for_status().json()
+            if payload.get("id") != place_id:
+                raise ValueError("Place identity mismatch")
+            photo = _read_first_photo(payload.get("photos"))
+            if photo and not photo.name.startswith(f"places/{place_id}/photos/"):
+                raise ValueError("Photo identity mismatch")
+            return photo
+        except (httpx.HTTPError, ValueError, AttributeError) as error:
+            raise PlaceSearchError(
+                "Google Places could not load this hotel's photo metadata."
+            ) from error
+
+    async def get_details(self, place_id: str) -> PlaceDetails | None:
+        return await self._get_details(place_id, self.details_field_mask)
+
+    async def get_identity(self, place_id: str) -> PlaceDetails | None:
+        return await self._get_details(
+            place_id, "id,displayName,formattedAddress,location,businessStatus"
+        )
+
+    async def _get_details(self, place_id: str, field_mask: str) -> PlaceDetails | None:
+        if not re.fullmatch(r"[A-Za-z0-9_-]{1,255}", place_id):
+            raise PlaceSearchError("Invalid Google place ID.")
+        try:
+            headers = await self._authorization_headers()
+            headers["X-Goog-FieldMask"] = field_mask
+            url = f"{self.photo_media_base_url}/places/{place_id}"
+            params = {"languageCode": self._language_code}
+            if self._client is not None:
+                response = await self._client.get(
+                    url, headers=headers, params=params, timeout=self._timeout_seconds
+                )
+            else:
+                async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
+                    response = await client.get(url, headers=headers, params=params)
+            if response.status_code == 404:
+                return None
+            raw = response.raise_for_status().json()
+            if raw["id"] != place_id:
+                raise ValueError("Place identity mismatch")
+            reviews = []
+            for row in raw.get("reviews", [])[:5]:
+                # Do not display a quote when its author attribution is missing.
+                author = row.get("authorAttribution", {})
+                if not author.get("displayName"):
+                    continue
+                text = row.get("text", {})
+                original = row.get("originalText", {})
+                reviews.append(
+                    PlaceReview(
+                        id=row["name"],
+                        text=text.get("text", ""),
+                        language_code=text.get("languageCode"),
+                        original_text=original.get("text"),
+                        original_language_code=original.get("languageCode"),
+                        rating=row.get("rating"),
+                        published_at=row.get("publishTime"),
+                        author=ReviewAuthor(
+                            display_name=author["displayName"],
+                            uri=author.get("uri"),
+                            photo_uri=author.get("photoUri"),
+                        ),
+                        google_maps_uri=row.get("googleMapsUri"),
+                    )
+                )
+            location = raw.get("location", {})
+            return PlaceDetails(
+                place_id=raw["id"],
+                name=raw["displayName"]["text"],
+                address=raw["formattedAddress"],
+                latitude=location.get("latitude"),
+                longitude=location.get("longitude"),
+                rating=raw.get("rating"),
+                user_rating_count=raw.get("userRatingCount"),
+                google_maps_uri=raw.get("googleMapsUri"),
+                business_status=raw.get("businessStatus"),
+                reviews=reviews,
+                attributions=raw.get("attributions", []),
+            )
+        except (
+            httpx.HTTPError,
+            ValueError,
+            KeyError,
+            TypeError,
+            AttributeError,
+        ) as error:
+            raise PlaceSearchError(
+                "Google Places details are temporarily unavailable."
+            ) from error
 
     def __init__(
         self,
@@ -154,7 +338,13 @@ class GooglePlacesAdapter:
             GoogleApplicationCredentialsTokenProvider()
         )
 
-    async def search_text(self, query: str, limit: int) -> list[PlaceCandidate]:
+    async def search_text(
+        self,
+        query: str,
+        limit: int,
+        *,
+        context: PlaceSearchContext | None = None,
+    ) -> list[PlaceCandidate]:
         page_size = max(1, min(limit, 20))
         payload = {
             "textQuery": query,
@@ -162,18 +352,33 @@ class GooglePlacesAdapter:
             "includedType": "hotel",
             "strictTypeFiltering": False,
             "languageCode": self._language_code,
-            "regionCode": self._region_code,
         }
+        effective_region_code = (
+            context.region_code if context is not None else self._region_code
+        )
+        if effective_region_code:
+            payload["regionCode"] = effective_region_code.upper()
+        if (
+            context is not None
+            and context.latitude is not None
+            and context.longitude is not None
+        ):
+            payload["locationBias"] = {
+                "circle": {
+                    "center": {
+                        "latitude": context.latitude,
+                        "longitude": context.longitude,
+                    },
+                    "radius": min(max(context.radius_meters, 0), 50_000),
+                }
+            }
         headers = {
             "Content-Type": "application/json",
             "X-Goog-FieldMask": self.field_mask,
         }
 
         try:
-            if self._api_key:
-                headers["X-Goog-Api-Key"] = self._api_key
-            else:
-                headers.update(await self._token_provider.get_headers())
+            headers.update(await self._authorization_headers())
             if self._client is not None:
                 response = await self._client.post(
                     self._endpoint,
@@ -181,9 +386,7 @@ class GooglePlacesAdapter:
                     headers=headers,
                 )
             else:
-                async with httpx.AsyncClient(
-                    timeout=self._timeout_seconds
-                ) as client:
+                async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
                     response = await client.post(
                         self._endpoint,
                         json=payload,
@@ -224,9 +427,19 @@ class GooglePlacesAdapter:
                 else ()
             )
             raw_rating = raw_place.get("rating")
-            rating = (
-                float(raw_rating)
-                if isinstance(raw_rating, (int, float))
+            rating = float(raw_rating) if isinstance(raw_rating, (int, float)) else None
+            photo = _read_first_photo(raw_place.get("photos"))
+            raw_location = raw_place.get("location", {})
+            latitude = (
+                float(raw_location["latitude"])
+                if isinstance(raw_location, dict)
+                and isinstance(raw_location.get("latitude"), (int, float))
+                else None
+            )
+            longitude = (
+                float(raw_location["longitude"])
+                if isinstance(raw_location, dict)
+                and isinstance(raw_location.get("longitude"), (int, float))
                 else None
             )
             candidates.append(
@@ -237,10 +450,99 @@ class GooglePlacesAdapter:
                     rating=rating,
                     types=types,
                     query_relevance=max(0.7, 1 - (index * 0.08)),
+                    photo=photo,
+                    latitude=latitude,
+                    longitude=longitude,
                 )
             )
 
         return candidates
+
+    async def resolve_photo(
+        self,
+        photo: PlacePhoto,
+        *,
+        max_width: int,
+    ) -> ResolvedPlacePhoto | None:
+        if not re.fullmatch(r"places/[^/]+/photos/[^/]+", photo.name):
+            raise PlaceSearchError("Google Places returned an invalid photo name.")
+
+        headers: dict[str, str] = {}
+        try:
+            headers.update(await self._authorization_headers())
+            url = f"{self.photo_media_base_url}/{photo.name}/media"
+            params = {
+                "maxWidthPx": max(64, min(max_width, 4800)),
+                "skipHttpRedirect": "true",
+            }
+            if self._client is not None:
+                response = await self._client.get(
+                    url,
+                    params=params,
+                    headers=headers,
+                )
+            else:
+                async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
+                    response = await client.get(
+                        url,
+                        params=params,
+                        headers=headers,
+                    )
+            response.raise_for_status()
+            response_payload = response.json()
+        except PlaceSearchError:
+            raise
+        except (httpx.HTTPError, ValueError) as error:
+            raise PlaceSearchError(
+                "Google Places could not return the hotel photo."
+            ) from error
+
+        photo_uri = response_payload.get("photoUri")
+        if not isinstance(photo_uri, str) or not photo_uri.startswith("https://"):
+            return None
+        return ResolvedPlacePhoto(
+            photo_uri=photo_uri,
+            author_attributions=photo.author_attributions,
+        )
+
+    async def _authorization_headers(self) -> dict[str, str]:
+        if self._api_key:
+            return {"X-Goog-Api-Key": self._api_key}
+        return await self._token_provider.get_headers()
+
+
+def _read_first_photo(raw_photos: object) -> PlacePhoto | None:
+    if not isinstance(raw_photos, list):
+        return None
+
+    for raw_photo in raw_photos:
+        if not isinstance(raw_photo, dict):
+            continue
+        photo_name = raw_photo.get("name")
+        if not isinstance(photo_name, str) or not photo_name:
+            continue
+
+        attributions: list[PlacePhotoAttribution] = []
+        raw_attributions = raw_photo.get("authorAttributions", [])
+        if isinstance(raw_attributions, list):
+            for raw_attribution in raw_attributions:
+                if not isinstance(raw_attribution, dict):
+                    continue
+                display_name = raw_attribution.get("displayName")
+                if not isinstance(display_name, str) or not display_name:
+                    continue
+                uri = raw_attribution.get("uri")
+                attributions.append(
+                    PlacePhotoAttribution(
+                        display_name=display_name,
+                        uri=uri if isinstance(uri, str) else None,
+                    )
+                )
+        return PlacePhoto(
+            name=photo_name,
+            author_attributions=tuple(attributions),
+        )
+    return None
 
 
 def _normalize(value: str) -> str:

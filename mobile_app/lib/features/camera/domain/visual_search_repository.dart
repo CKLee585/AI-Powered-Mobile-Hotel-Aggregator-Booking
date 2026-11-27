@@ -7,11 +7,17 @@ class VisualSearchResult {
     required this.candidates,
     required this.detectedClues,
     required this.recognitionSource,
+    this.detectedLocation,
+    this.detectedRegionCode,
+    this.locationEvidenceSource = 'not_detected',
   });
 
   final List<HotelCandidate> candidates;
   final List<String> detectedClues;
   final String recognitionSource;
+  final String? detectedLocation;
+  final String? detectedRegionCode;
+  final String locationEvidenceSource;
 }
 
 abstract interface class VisualSearchRepository {

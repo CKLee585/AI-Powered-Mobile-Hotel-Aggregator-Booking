@@ -1,0 +1,3860 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-27T02:35:04Z",
+    "timestamp_areas_base": "2026-10-26T21:04:16Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 304666144,
+  "lat": 2.5171062,
+  "lon": 102.8116786,
+  "tags": {
+    "name": "Rumah Rehat Kenamaan Segamat",
+    "name:ms": "Rumah Rehat Kenamaan Segamat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 315729960,
+  "lat": 5.2816241,
+  "lon": 115.2611336,
+  "tags": {
+    "name": "Tiara Labuan Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 316257109,
+  "lat": 2.7432822,
+  "lon": 101.4461462,
+  "tags": {
+    "is_in": "Morib, Banting, Selangor, Malaysia",
+    "name": "Hotel Sri Morib",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 316257134,
+  "lat": 2.7432760,
+  "lon": 101.4477549,
+  "tags": {
+    "is_in": "Morib, Banting, Selangor, Malaysia",
+    "name": "Impian Morib",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 316257140,
+  "lat": 2.7486194,
+  "lon": 101.4440564,
+  "tags": {
+    "is_in": "Morib, Banting, Selangor, Malaysia",
+    "name": "Banglo Suara Ombak",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 358487852,
+  "lat": 2.5033937,
+  "lon": 102.8243465,
+  "tags": {
+    "name": "Hotel Harmony",
+    "name:en": "Hotel Harmony",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 417965534,
+  "lat": 2.4495728,
+  "lon": 101.8563964,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:suburb": "Teluk Kemang",
+    "name": "Lido Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 417965590,
+  "lat": 2.4629100,
+  "lon": 101.8541134,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:place": "Teluk Kemang",
+    "name": "Hotel Mesra",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 451696207,
+  "lat": 2.1947155,
+  "lon": 102.2473284,
+  "tags": {
+    "name": "Heeren Inn",
+    "name:en": "Heeren Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 456659749,
+  "lat": 2.2070540,
+  "lon": 102.2453603,
+  "tags": {
+    "name": "Avillion Legacy Melaka",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 482898720,
+  "lat": 3.1588083,
+  "lon": 101.7000583,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:postcode": "50250",
+    "addr:street": "Jalan Sultan Ismail",
+    "brand": "Sheraton",
+    "brand:wikidata": "Q634831",
+    "brand:wikipedia": "en:Sheraton Hotels and Resorts",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Sheraton Imperial Kuala Lumpur Hotel",
+    "name:en": "Sheraton Imperial Kuala Lumpur Hotel",
+    "rooms": "398",
+    "stars": "5",
+    "tourism": "hotel",
+    "wikidata": "Q111515981"
+  }
+},
+{
+  "type": "node",
+  "id": 497185970,
+  "lat": 5.9210706,
+  "lon": 102.7222719,
+  "tags": {
+    "name": "Bubu Long Beach Resort",
+    "name:en": "Bubu Long Beach Resort",
+    "tourism": "hotel",
+    "website": "https://www.buburesort.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 534058896,
+  "lat": 5.3360616,
+  "lon": 103.1386886,
+  "tags": {
+    "addr:housenumber": "18A",
+    "addr:postcode": "20100",
+    "addr:street": "Jalan Masjid Abidin",
+    "internet_access": "wlan",
+    "name": "Seaview",
+    "name:en": "Seaview",
+    "opening_hours": "24/7",
+    "phone": "+6096221911",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 534648572,
+  "lat": 3.1512638,
+  "lon": 101.6961245,
+  "tags": {
+    "name": "Citin Masjid Jamek",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 560716701,
+  "lat": 2.7464707,
+  "lon": 101.7117538,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Sama-Sama Express KLIA Terminal 1",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 623398131,
+  "lat": 5.6136582,
+  "lon": 100.4834260,
+  "tags": {
+    "name": "Emerald Puteri Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 702721193,
+  "lat": 4.3851988,
+  "lon": 102.4007158,
+  "tags": {
+    "addr:housenumber": "77",
+    "name": "Mutiara Taman Negara Resort",
+    "tourism": "hotel",
+    "website": "http://www.tamannegararesort.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 769488914,
+  "lat": 4.3648441,
+  "lon": 102.3909679,
+  "tags": {
+    "name": "Travellers Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 828853535,
+  "lat": 6.1577952,
+  "lon": 102.2566240,
+  "tags": {
+    "name": "Pasir Belanda",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 838084808,
+  "lat": 5.9025651,
+  "lon": 102.7433793,
+  "tags": {
+    "email": "reservation@perhentianislandresort.net",
+    "fax": "+60 9 6911 110",
+    "name": "Perhentian Island Resort",
+    "name:en": "Perhentian Island Resort",
+    "phone": "+60 9 6911 111 / 112",
+    "tourism": "hotel",
+    "website": "https://www.perhentianislandresort.net/"
+  }
+},
+{
+  "type": "node",
+  "id": 843067385,
+  "lat": 5.9419646,
+  "lon": 102.4552133,
+  "tags": {
+    "name": "Villa Danialla Beach Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 919488304,
+  "lat": 4.8577304,
+  "lon": 100.7605056,
+  "tags": {
+    "name": "Sentosa Villa - At One With Nature",
+    "operator": "Sentosa Villa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 921975071,
+  "lat": 3.1451796,
+  "lon": 101.7076369,
+  "tags": {
+    "addr:housenumber": "16",
+    "addr:postcode": "50200",
+    "addr:street": "Jalan Alor",
+    "brand": "Ibis Styles",
+    "brand:wikidata": "Q3147425",
+    "name": "Ibis Styles Kuala Lumpur Bukit Bintang",
+    "name:en": "Ibis Styles Kuala Lumpur Bukit Bintang",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 945162649,
+  "lat": 3.1333068,
+  "lon": 101.6890339,
+  "tags": {
+    "brand": "MyHotel",
+    "check_date": "2025-11-17",
+    "name": "MyHotel",
+    "name:en": "MyHotel",
+    "stars": "3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 951073357,
+  "lat": 2.2309768,
+  "lon": 104.0608371,
+  "tags": {
+    "name": "Rimba Resort",
+    "name:en": "Rimba Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 951073395,
+  "lat": 2.2263376,
+  "lon": 104.0656787,
+  "tags": {
+    "name": "Sea Gypsy Resort",
+    "name:en": "Sea Gypsy Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 972351749,
+  "lat": 1.4945871,
+  "lon": 103.8747175,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Swan Garden",
+    "tourism": "hotel",
+    "website": "https://www.swangardenhotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 995503922,
+  "lat": 3.1352656,
+  "lon": 101.6857595,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:housenumber": "3",
+    "addr:postcode": "50470",
+    "addr:street": "Jalan Stesen Sentral",
+    "brand": "Hilton",
+    "brand:wikidata": "Q598884",
+    "check_date": "2026-03-11",
+    "contact:facebook": "https://www.facebook.com/hiltonkl",
+    "contact:fax": "+60-3-2264-2266",
+    "contact:instagram": "https://www.instagram.com/hiltonkualalumpur/",
+    "contact:linkedin": "https://www.linkedin.com/in/hilton-kuala-lumpur-and-hilton-malaysia-968555b2",
+    "contact:vk": "https://vk.com/hilton_kuala_lumpur",
+    "email": "kuala-lumpur@hilton.com",
+    "internet_access": "yes",
+    "name": "Hilton Kuala Lumpur",
+    "operator": "Hilton",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+60322642264",
+    "rooms": "512",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.hilton.com/en/hotels/kulhihi-hilton-kuala-lumpur/",
+    "wikidata": "Q3135691",
+    "wikimedia_commons": "Category:Hilton Kuala Lumpur",
+    "wikipedia": "en:Hilton Kuala Lumpur"
+  }
+},
+{
+  "type": "node",
+  "id": 1065145148,
+  "lat": 4.5972822,
+  "lon": 101.0863575,
+  "tags": {
+    "name": "Excelsior Hotel",
+    "name:en": "Excelsior Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1132824805,
+  "lat": 6.0127851,
+  "lon": 116.0487365,
+  "tags": {
+    "name": "Gayana Island Eco Resort",
+    "name:en": "Gayana Island Eco Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1154464420,
+  "lat": 6.1168779,
+  "lon": 102.2395753,
+  "tags": {
+    "addr:city": "Kota Bharu",
+    "addr:postcode": "15050",
+    "addr:street": "Jalan Hamzah",
+    "branch": "Kota Bharu City Centre",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "Tune Hotel",
+    "source": "https://openstreetcam.org/details/3730965/147",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.tunehotels.com/malaysia-hotels/kota-bharu-city-centre-kelantan/",
+    "wikidata": "Q111403992"
+  }
+},
+{
+  "type": "node",
+  "id": 1226010157,
+  "lat": 3.9375137,
+  "lon": 102.3624797,
+  "tags": {
+    "name": "Hotel Town Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1226062611,
+  "lat": 2.4329382,
+  "lon": 103.8342261,
+  "tags": {
+    "name": "Timotel Hotel",
+    "source:name": "https://www.mapillary.com/app/?pKey=490840315515636",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1231715034,
+  "lat": 3.1572150,
+  "lon": 101.7053840,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:postcode": "50450",
+    "addr:street": "Jalan Ampang",
+    "air_conditioning": "yes",
+    "brand": "Renaissance",
+    "brand:wikidata": "Q2143252",
+    "brand:wikipedia": "en:Renaissance Hotels",
+    "contact:instagram": "https://www.instagram.com/renaissancekualalumpur/",
+    "facebook": "https://www.facebook.com/RenaissanceKualaLumpur",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Renaissance Kuala Lumpur Hotel",
+    "name:en": "Renaissance Kuala Lumpur Hotel",
+    "phone": "+60327068088",
+    "rooms": "406",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/kulrn-renaissance-kuala-lumpur-hotel-and-convention-centre/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+    "wikidata": "Q7312425",
+    "wikimedia_commons": "Category:Renaissance Kuala Lumpur Hotel",
+    "wikipedia": "en:Renaissance Kuala Lumpur Hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1275802457,
+  "lat": 6.2925064,
+  "lon": 99.7255507,
+  "tags": {
+    "name": "Sandy Beach Resort",
+    "name:en": "Sandy Beach Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1277982331,
+  "lat": 3.2018550,
+  "lon": 101.6190878,
+  "tags": {
+    "name": "De Dragon Hotel",
+    "name:en": "De Dragon Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1280329741,
+  "lat": 6.3643185,
+  "lon": 99.6719030,
+  "tags": {
+    "name": "Mutiara Burau Bay",
+    "name:en": "Mutiara Burau Bay",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1326944906,
+  "lat": 3.1502588,
+  "lon": 101.7144661,
+  "tags": {
+    "addr:housenumber": "4",
+    "addr:postcode": "50450",
+    "addr:street": "Jalan Conlay",
+    "brand": "Pullman",
+    "brand:wikidata": "Q3410757",
+    "brand:wikipedia": "en:Pullman Hotels and Resorts",
+    "email": "enquiry@pullman-klcc.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Pullman",
+    "name:en": "Pullman",
+    "phone": "+60321708888",
+    "rooms": "448",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.princehotelkl.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1327998442,
+  "lat": 6.3097534,
+  "lon": 99.7231806,
+  "tags": {
+    "contact:email": "info@bontonresort.com.my",
+    "contact:fax": "+60 (0)4 955 4791",
+    "contact:phone": "+61 (0)4 955 3643/6787",
+    "contact:website": "www.bontonresort.com.my",
+    "name": "Bon Ton Resort",
+    "name:en": "Sajian Aki's",
+    "source": "survey",
+    "source:location": "gps",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1349429475,
+  "lat": 3.0592008,
+  "lon": 101.6733304,
+  "tags": {
+    "addr:housenumber": "2A",
+    "addr:postcode": "57000",
+    "addr:street": "Jalan Jalil Jaya 6",
+    "name": "Hotel 128",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1349431197,
+  "lat": 3.0683614,
+  "lon": 101.6900830,
+  "tags": {
+    "name": "Hotel Sri Petaling",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1384060911,
+  "lat": 6.3678172,
+  "lon": 99.6814526,
+  "tags": {
+    "contact:instagram": "https://www.instagram.com/the_danna_langkawi",
+    "email": "info@thedanna.com",
+    "facebook": "https://www.facebook.com/thedannalangkawi",
+    "name": "The Danna",
+    "name:en": "The Danna",
+    "phone": "+6049593288",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.thedanna.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1384060914,
+  "lat": 6.3666303,
+  "lon": 99.8635876,
+  "tags": {
+    "name": "Gunung Raya Golf Resort",
+    "name:en": "Gunung Raya Golf Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1384082371,
+  "lat": 6.4225705,
+  "lon": 99.6705140,
+  "tags": {
+    "addr:postcode": "07000",
+    "addr:street": "Jalan Teluk Datai",
+    "email": "reservations@dataihotels.com",
+    "facebook": "https://www.facebook.com/thedatailangkawi/",
+    "name": "The Datai",
+    "name:en": "The Datai",
+    "note": "Closed for renovation until July 2018",
+    "phone": "+60 4 9500 500",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.thedatai.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1426490464,
+  "lat": 1.5514482,
+  "lon": 110.3380987,
+  "tags": {
+    "name": "Mayfair Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1435125780,
+  "lat": 3.0822396,
+  "lon": 101.5834263,
+  "tags": {
+    "addr:city": "Subang Jaya",
+    "addr:housenumber": "47500",
+    "addr:street": "Jalan SS 16/1",
+    "brand": "Empire Hotel",
+    "contact:facebook": "empirehotelsubang",
+    "contact:instagram": "empirehotelsubang",
+    "contact:youtube": "https://www.youtube.com/channel/UCimnqAhp3iRvVNXpicToB_Q",
+    "email": "info@empirehotel.com.my",
+    "fax": "+603 5565 1288",
+    "name": "Empire Hotel",
+    "name:en": "Empire Hotel",
+    "phone": "+603 5565 1388",
+    "tourism": "hotel",
+    "website": "https://www.empirehotel.com.my/index.html"
+  }
+},
+{
+  "type": "node",
+  "id": 1444606414,
+  "lat": 3.1436954,
+  "lon": 101.6985575,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:housenumber": "62",
+    "addr:postcode": "50000",
+    "addr:street": "Jalan Sultan",
+    "internet_access": "wlan",
+    "name": "Floresta Hotel @ Chinatown",
+    "name:en": "Floresta Hotel @ Chinatown",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1456699913,
+  "lat": 4.4837400,
+  "lon": 101.3787997,
+  "tags": {
+    "addr:city": "Cameron Highlands",
+    "name": "The Smokehouse Hotel & Restaurant",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783187,
+  "lat": 2.8478495,
+  "lon": 104.1588631,
+  "tags": {
+    "name": "ABC Beach Chalets",
+    "name:en": "ABC Beach Chalets",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783196,
+  "lat": 2.8480525,
+  "lon": 104.1586365,
+  "tags": {
+    "name": "Bamboo Hill Chalets",
+    "name:en": "Bamboo Hill Chalets",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783208,
+  "lat": 2.8440970,
+  "lon": 104.1594306,
+  "tags": {
+    "name": "Johans Resort",
+    "name:en": "Johans Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783212,
+  "lat": 2.8391444,
+  "lon": 104.1602859,
+  "tags": {
+    "name": "Mawar Beach Chalets",
+    "name:en": "Mawar Beach Chalets",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783220,
+  "lat": 2.8371384,
+  "lon": 104.1602437,
+  "tags": {
+    "name": "Mokhtar",
+    "name:en": "Mokhtar",
+    "name:ms": "Mokhtar",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783222,
+  "lat": 2.8377215,
+  "lon": 104.1602147,
+  "tags": {
+    "name": "My Friends Place",
+    "name:en": "My Friends Place",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783224,
+  "lat": 2.8357169,
+  "lon": 104.1603402,
+  "tags": {
+    "name": "Nazri I",
+    "name:en": "Nazri I",
+    "name:ms": "Nazri I",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783226,
+  "lat": 2.8466976,
+  "lon": 104.1591641,
+  "tags": {
+    "name": "Nazri II",
+    "name:en": "Nazri II",
+    "name:ms": "Nazri II",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783233,
+  "lat": 2.8368225,
+  "lon": 104.1602589,
+  "tags": {
+    "name": "Seri Bungur Chalets",
+    "name:en": "Seri Bungur Chalets",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783235,
+  "lat": 2.8426513,
+  "lon": 104.1595586,
+  "tags": {
+    "email": "SouthPacificChalet@gmail.com",
+    "internet_access": "wlan",
+    "name": "South Pacific Chalets",
+    "name:en": "South Pacific Chalets",
+    "phone": "+60 177 723 944",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1477783241,
+  "lat": 2.8383432,
+  "lon": 104.1602389,
+  "tags": {
+    "name": "YP Chalet",
+    "name:en": "YP Chalet",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1496009260,
+  "lat": 6.3404134,
+  "lon": 99.7291541,
+  "tags": {
+    "addr:city": "Langkawi",
+    "addr:postcode": "07100",
+    "addr:street": "Jalan Lima, Padang Matsirat, Pantai Cenang",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "brand": "Wings",
+    "email": "rsvn@wingsbycroskegroup.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Wings By Croske",
+    "phone": "+6049553556",
+    "rooms": "219",
+    "tourism": "hotel",
+    "website": "https://wingsbycroske.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1524694394,
+  "lat": 3.0998838,
+  "lon": 101.6410050,
+  "tags": {
+    "addr:city": "Petaling Jaya",
+    "addr:street": "Lorong 8/1E",
+    "name": "PJ De Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1534141175,
+  "lat": 3.0987834,
+  "lon": 101.6465705,
+  "tags": {
+    "addr:city": "Petaling Jaya",
+    "addr:place": "PJ State",
+    "addr:street": "Jalan 52/4",
+    "name": "Hotel Sri Sutra",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1543756698,
+  "lat": 3.1453392,
+  "lon": 101.7148947,
+  "tags": {
+    "brand": "Hotel Sempurna",
+    "name": "Hotel Sempurna",
+    "name:en": "Hotel Sempurna",
+    "name:ms": "Hotel Sempurna",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1543767734,
+  "lat": 3.1443335,
+  "lon": 101.7121987,
+  "tags": {
+    "air_conditioning": "yes",
+    "brand": "PARKROYAL",
+    "brand:wikidata": "Q7138631",
+    "name": "PARKROYAL COLLECTION Kuala Lumpur",
+    "name:en": "PARKROYAL COLLECTION Kuala Lumpur",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1548385513,
+  "lat": 3.1092442,
+  "lon": 101.6432883,
+  "tags": {
+    "air_conditioning": "yes",
+    "check_date": "2026-06-27",
+    "email": "cchpj@crystalcrown.com.my",
+    "name": "Crystal Crown Hotel Petaling Jaya",
+    "name:en": "Crystal Crown Hotel Petaling Jaya",
+    "name:ms": "Crystal Crown Hotel Petaling Jaya",
+    "name:zh": "八打灵晶冠酒店",
+    "name:zh-Hans": "八打灵晶冠酒店",
+    "name:zh-Hant": "八打靈晶冠酒店",
+    "phone": "+60-393684422",
+    "short_name": "Crystal Crown",
+    "short_name:en": "Crystal Crown",
+    "short_name:ms": "Crystal Crown",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.crystalcrownpj.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1559454999,
+  "lat": 3.1029684,
+  "lon": 101.6434177,
+  "tags": {
+    "brand": "Hotel Singgahsana",
+    "name": "Hotel Singgahsana",
+    "name:en": "Hotel Singgahsana",
+    "name:ms": "Hotel Singgahsana",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1561452844,
+  "lat": 4.8836099,
+  "lon": 101.9667987,
+  "tags": {
+    "addr:city": "Gua Musang",
+    "name": "Fully Inn Hotel",
+    "name:en": "Fully Inn Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1568686703,
+  "lat": 3.1453091,
+  "lon": 101.7123324,
+  "tags": {
+    "brand": "Hotel Royal",
+    "name": "Hotel Royal",
+    "name:en": "Hotel Royal",
+    "name:ms": "Hotel Royal",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1568696148,
+  "lat": 3.1450332,
+  "lon": 101.7126797,
+  "tags": {
+    "check_date": "2026-07-25",
+    "name": "Bintang Fairlane Residences",
+    "name:en": "Bintang Fairlane Residences",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1574199146,
+  "lat": 2.4525511,
+  "lon": 101.8567836,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:suburb": "Teluk Kemang",
+    "name": "Cozzi Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1582634937,
+  "lat": 4.7686273,
+  "lon": 103.4202919,
+  "tags": {
+    "name": "Molek Inn",
+    "name:en": "Molek Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1582634950,
+  "lat": 4.7775296,
+  "lon": 103.4244095,
+  "tags": {
+    "name": "Hotel Sri Dungun",
+    "name:en": "Sri Dungun Hotel",
+    "name:ms": "Hotel Sri Dungun",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1583553298,
+  "lat": 3.7930721,
+  "lon": 101.8564033,
+  "tags": {
+    "name": "Hotel Seri Raub",
+    "name:en": "Hotel Seri Raub",
+    "name:ms": "Hotel Seri Raub",
+    "name:zh": "京都酒店",
+    "name:zh-Hans": "京都酒店",
+    "name:zh-Hant": "京都飯店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1584228137,
+  "lat": 3.3400384,
+  "lon": 101.2495191,
+  "tags": {
+    "addr:housenumber": "15",
+    "name": "Malawati Ria Hotel",
+    "phone": "+60 3 3289 1268",
+    "tourism": "hotel",
+    "website": "https://www.facebook.com/Melawati-Ria-Hotel-248842988500051/"
+  }
+},
+{
+  "type": "node",
+  "id": 1584254441,
+  "lat": 4.1035547,
+  "lon": 103.3837436,
+  "tags": {
+    "name": "Legend Cherating",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1595862284,
+  "lat": 4.2531241,
+  "lon": 100.5467593,
+  "tags": {
+    "brand": "Pangkor Island Beach Resort",
+    "name": "Pangkor Island Beach Resort",
+    "name:en": "Pangkor Island Beach Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1598668612,
+  "lat": 2.5192643,
+  "lon": 101.8216348,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "name": "Corus Paradise Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1607341409,
+  "lat": 2.9911223,
+  "lon": 101.7943904,
+  "tags": {
+    "addr:city": "Kajang",
+    "addr:place": "Metro Point Kajang",
+    "addr:postcode": "43000",
+    "brand": "Hotel Uptown",
+    "name": "Hotel Uptown",
+    "name:en": "Hotel Uptown",
+    "name:ms": "Hotel Uptown",
+    "phone": "+60 03 87362662",
+    "source": "http://uptownhotel.net/contact.htm",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1613009459,
+  "lat": 5.9848423,
+  "lon": 116.0778435,
+  "tags": {
+    "addr:city": "Kota Kinabalu",
+    "addr:country": "MY",
+    "addr:housenumber": "69",
+    "addr:postcode": "88000",
+    "addr:state": "Sabah",
+    "addr:street": "Jalan Gaya",
+    "contact:email": "reservation@jesseltonhotel.com",
+    "contact:facebook": "thejesseltonhotel",
+    "contact:phone": "+60 88 223 333; +60 88 211 808; +60 88 210 054",
+    "contact:website": "http://jesseltonhotel.com/",
+    "contact:whatsapp": "+60 88 223 333",
+    "internet_access": "wlan",
+    "name": "The Jesselton Hotel",
+    "opening_hours": "24/7",
+    "rooms": "44",
+    "tourism": "hotel",
+    "wikidata": "Q28403398"
+  }
+},
+{
+  "type": "node",
+  "id": 1621504788,
+  "lat": 5.8673891,
+  "lon": 117.9479517,
+  "tags": {
+    "internet_access": "yes",
+    "internet_access:fee": "yes",
+    "name": "Sepilok Nature Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1631406216,
+  "lat": 3.1131529,
+  "lon": 101.6000069,
+  "tags": {
+    "name": "My Home Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1633424575,
+  "lat": 3.1046205,
+  "lon": 101.5999436,
+  "tags": {
+    "addr:city": "Petaling Jaya",
+    "addr:place": "Kelana Jaya",
+    "name": "Bestview Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1635661887,
+  "lat": 3.1356280,
+  "lon": 101.6864422,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:housenumber": "2",
+    "addr:postcode": "50470",
+    "addr:street": "Jalan Stesen Sentral",
+    "air_conditioning": "yes",
+    "brand": "Le Méridien",
+    "brand:wikidata": "Q261077",
+    "brand:wikipedia": "en:Le Méridien",
+    "contact:facebook": "https://de-de.facebook.com/lemeridienkualalumpur/",
+    "contact:phone": "+60322637434",
+    "contact:website": "https://www.marriott.com/hotels/travel/kulmd-le-meridien-kuala-lumpur/",
+    "name": "Le Méridien Kuala Lumpur",
+    "name:en": "Le Méridien Kuala Lumpur",
+    "rooms": "420",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1636502869,
+  "lat": 4.5078705,
+  "lon": 103.4423678,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Kerteh Inn",
+    "name:en": "Kerteh Inn",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1645134570,
+  "lat": 3.1058944,
+  "lon": 101.5981373,
+  "tags": {
+    "addr:city": "Petaling Jaya",
+    "addr:place": "Kelana Jaya",
+    "addr:street": "Jalan SS 6/5",
+    "name": "Goodhope Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1658676264,
+  "lat": 3.1609525,
+  "lon": 101.7289049,
+  "tags": {
+    "addr:housenumber": "222",
+    "addr:street": "Jalan Ampang",
+    "check_date": "2025-06-20",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Oakwood",
+    "name:en": "Oakwood",
+    "phone": "+60 3-2720 3888",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1662267922,
+  "lat": 4.4792244,
+  "lon": 118.6135490,
+  "tags": {
+    "brand": "Sipadan",
+    "name": "Sipadan",
+    "name:en": "Sipadan",
+    "name:ms": "Sipadan",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1662270313,
+  "lat": 4.2468112,
+  "lon": 118.6312030,
+  "tags": {
+    "brand": "Scuba Junkie Mabul Beach Resort",
+    "name": "Scuba Junkie Mabul Beach Resort",
+    "name:en": "Scuba Junkie Mabul Beach Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1667898080,
+  "lat": 6.0087659,
+  "lon": 116.5410722,
+  "tags": {
+    "name": "Kinabalu Lodge",
+    "name:en": "Kinabalu Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1672783091,
+  "lat": 1.4604682,
+  "lon": 103.7645791,
+  "tags": {
+    "name": "Citrus Hotel",
+    "tourism": "hotel",
+    "wikidata": "Q95677865",
+    "wikimedia_commons": "Category:Citrus Hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1681212486,
+  "lat": 3.8073400,
+  "lon": 103.3203200,
+  "tags": {
+    "name": "Bersatu Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1681212497,
+  "lat": 3.8055592,
+  "lon": 103.3284780,
+  "tags": {
+    "addr:street": "Jalan Besar",
+    "name": "Hotel Classic",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1681212505,
+  "lat": 3.8198112,
+  "lon": 103.3318475,
+  "tags": {
+    "name": "Grand City Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1681212511,
+  "lat": 3.8166704,
+  "lon": 103.3231022,
+  "tags": {
+    "designation": "1",
+    "name": "Hotel L.A.",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1681212570,
+  "lat": 3.8140296,
+  "lon": 103.3326347,
+  "tags": {
+    "name": "Seasons Boutique Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1681212575,
+  "lat": 3.8091700,
+  "lon": 103.3300700,
+  "tags": {
+    "name": "Suraya Hotel",
+    "name:en": "Suraya Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1687978453,
+  "lat": 4.8490602,
+  "lon": 100.7387257,
+  "tags": {
+    "name": "Peking Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1687978454,
+  "lat": 4.8478884,
+  "lon": 100.7383878,
+  "tags": {
+    "name": "Legend Inn",
+    "name:en": "Legend Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1691556414,
+  "lat": 3.0749544,
+  "lon": 101.6117838,
+  "tags": {
+    "brand": "OYO",
+    "brand:wikidata": "Q24906315",
+    "name": "OYO Hotel Q",
+    "source": "https://www.mapillary.com/app/?pKey=N2ccWWfulZQAnrvBpazq4Z&focus=photo",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1694209888,
+  "lat": 3.1667822,
+  "lon": 101.6994651,
+  "tags": {
+    "name": "Seko Suites",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1697910863,
+  "lat": 6.1280797,
+  "lon": 102.2402988,
+  "tags": {
+    "name": "Azam Hotel",
+    "source": "https://openstreetcam.org/details/3718037/141",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1697910875,
+  "lat": 6.1281660,
+  "lon": 102.2400442,
+  "tags": {
+    "name": "Suria Hotel",
+    "source": "https://openstreetcam.org/details/3718037/140",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701046656,
+  "lat": 2.5229350,
+  "lon": 101.7954445,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:street": "Jalan Raja Aman Shah",
+    "name": "Arang Inn Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701782241,
+  "lat": 1.8519580,
+  "lon": 102.9273847,
+  "tags": {
+    "name": "Garden Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701782259,
+  "lat": 1.8508616,
+  "lon": 102.9289219,
+  "tags": {
+    "name": "Meilin Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701782267,
+  "lat": 1.8471339,
+  "lon": 102.9327852,
+  "tags": {
+    "name": "Bungaraya Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701859892,
+  "lat": 5.7579209,
+  "lon": 103.0009356,
+  "tags": {
+    "name": "Redang Island Resort",
+    "name:en": "Redang Island Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701866518,
+  "lat": 5.7706757,
+  "lon": 103.0325481,
+  "tags": {
+    "name": "Laguna Redang Beach Resort",
+    "name:en": "Laguna Redang Beach Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1701919280,
+  "lat": 5.7842577,
+  "lon": 103.0140242,
+  "tags": {
+    "name": "The Taaras",
+    "name:en": "The Taaras",
+    "name:ms": "The Taaras",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1704471510,
+  "lat": 1.4595486,
+  "lon": 103.7652413,
+  "tags": {
+    "name": "Hong Kong Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1704471512,
+  "lat": 1.4594280,
+  "lon": 103.7648309,
+  "tags": {
+    "name": "JB Hotel",
+    "tourism": "hotel",
+    "wikidata": "Q95700957"
+  }
+},
+{
+  "type": "node",
+  "id": 1704471525,
+  "lat": 1.4589534,
+  "lon": 103.7654841,
+  "tags": {
+    "addr:housenumber": "1",
+    "name": "Meldrum Hotel",
+    "tourism": "hotel",
+    "wikidata": "Q99303979",
+    "wikimedia_commons": "Category:Meldrum Hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1707973342,
+  "lat": 1.5544070,
+  "lon": 103.6123614,
+  "tags": {
+    "name": "CintaAyu",
+    "source": "local knowledge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1711346476,
+  "lat": 1.4777631,
+  "lon": 103.3884209,
+  "tags": {
+    "name": "Hotel Pontian",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1712488981,
+  "lat": 1.4795279,
+  "lon": 103.3889621,
+  "tags": {
+    "name": "Hotel Wan Loong",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1718802806,
+  "lat": 1.7533461,
+  "lon": 110.3159049,
+  "tags": {
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Damai Puri Resort & Spa",
+    "name:en": "Damai Puri Resort & Spa",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1718863048,
+  "lat": 3.8124411,
+  "lon": 103.3702961,
+  "tags": {
+    "name": "Pine Beach",
+    "name:en": "Pine Beach",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1718983876,
+  "lat": 5.9541116,
+  "lon": 116.0556189,
+  "tags": {
+    "addr:city": "Kota Kinabalu",
+    "addr:country": "MY",
+    "addr:housenumber": "23",
+    "addr:postcode": "88300",
+    "addr:state": "Sabah",
+    "addr:street": "Jalan Pinang",
+    "addr:suburb": "Tanjung Aru",
+    "contact:facebook": "TheCrownBorneoHotel",
+    "contact:mobile": "+60 11 3122 9567",
+    "name": "The Crown Borneo Hotel",
+    "opening_hours": "24/7",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1721367477,
+  "lat": 3.1360618,
+  "lon": 101.6927975,
+  "tags": {
+    "name": "Five Senses Experience Suite",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1724060357,
+  "lat": 5.9215040,
+  "lon": 102.7226869,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Mimpi Perhentian",
+    "name:ms": "Mimpi Perhentian",
+    "phone": "+6096977777",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.mimpiperhentian.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1725231962,
+  "lat": 3.9371367,
+  "lon": 102.3601314,
+  "tags": {
+    "name": "Hotel Sri Kim Yen",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1730050780,
+  "lat": 3.1977838,
+  "lon": 101.6062076,
+  "tags": {
+    "brand": "Sri Damansara Hotel",
+    "name": "Sri Damansara Hotel",
+    "name:en": "Sri Damansara Hotel",
+    "name:zh": "白沙罗酒店",
+    "name:zh-Hans": "白沙罗酒店",
+    "name:zh-Hant": "白沙羅酒店",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1746291484,
+  "lat": 3.0907694,
+  "lon": 101.6816424,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:street": "Jalan Kuchai Lama",
+    "brand": "City Hotel",
+    "name": "City Hotel",
+    "name:en": "City Hotel",
+    "phone": "03-79829226",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1753356320,
+  "lat": 3.1626298,
+  "lon": 101.7510741,
+  "tags": {
+    "name": "Flamingo hotel by the lake",
+    "name:zh": "吉隆坡湖畔火烈鸟",
+    "phone": "+60342563288",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://www.flamingo.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 1770397776,
+  "lat": 3.1496976,
+  "lon": 101.7169644,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:housenumber": "5",
+    "addr:postcode": "50450",
+    "addr:street": "Jalan Conlay",
+    "air_conditioning": "yes",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Royale Chulan Kuala Lumpur",
+    "name:en": "Royale Chulan Kuala Lumpur",
+    "name:zh": "吉隆坡皇家朱兰酒店",
+    "name:zh-Hans": "吉隆坡皇家朱兰酒店",
+    "name:zh-Hant": "吉隆坡皇家朱蘭酒店",
+    "operator": "Boustead Hotels and Resorts Sdn. Bhd.",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.royalechulan-kualalumpur.com",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1784328411,
+  "lat": 5.8359929,
+  "lon": 118.1016929,
+  "tags": {
+    "brand": "OYO",
+    "brand:wikidata": "Q24906315",
+    "internet_access": "no",
+    "internet_access:fee": "no",
+    "name": "OYO 1026 Hotel Lutana",
+    "name:en": "OYO 1026 Hotel Lutana",
+    "name:ms": "OYO 1026 Hotel Lutana",
+    "phone": "+6089272111",
+    "smoking": "no",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1787921715,
+  "lat": 4.1976501,
+  "lon": 101.2544052,
+  "tags": {
+    "addr:city": "Tapah",
+    "addr:postcode": "35000",
+    "addr:street": "Jalan Bukit Rumah Rehat",
+    "name": "Rumah Rehat Tapah (Closed)",
+    "name:en": "Tapah Rest House (Closed)",
+    "name:ms": "Rumah Rehat Tapah",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1787922322,
+  "lat": 5.4123233,
+  "lon": 100.3348405,
+  "tags": {
+    "name": "Page 63 Hostel",
+    "name:en": "Page 63 Hostel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1788345289,
+  "lat": 4.1817842,
+  "lon": 102.0526088,
+  "tags": {
+    "addr:postcode": "27200",
+    "name": "Lipis Plaza Hotel",
+    "name:en": "Lipis Plaza Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1788346830,
+  "lat": 4.8820189,
+  "lon": 101.9601376,
+  "tags": {
+    "addr:city": "Gua Musang",
+    "name": "Kesedar Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1788371647,
+  "lat": 2.4731307,
+  "lon": 102.2309880,
+  "tags": {
+    "name": "Wangsamas Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1801296858,
+  "lat": 1.7544216,
+  "lon": 110.3179438,
+  "tags": {
+    "name": "Permai Rainforest Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1803684830,
+  "lat": 6.3155169,
+  "lon": 99.8543272,
+  "tags": {
+    "email": "info@eaglebay.com.my",
+    "fax": "+6049667385",
+    "name": "Eagle Bay Hotel",
+    "phone": "+6049668585",
+    "tourism": "hotel",
+    "website": "https://www.eaglebay.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 1803684833,
+  "lat": 6.4469029,
+  "lon": 99.8082079,
+  "tags": {
+    "addr:city": "Langkawi",
+    "addr:country": "MY",
+    "addr:postcode": "07000",
+    "addr:street": "Jalan Tanjung Rhu",
+    "brand": "Four Seasons",
+    "brand:wikidata": "Q1424786",
+    "fax": "+60 4 950 8899",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Four Seasons Resort Langkawi",
+    "name:en": "Four Seasons Resort Langkawi",
+    "phone": "+60 4 950 8888",
+    "smoking": "isolated",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.fourseasons.com/langkawi/"
+  }
+},
+{
+  "type": "node",
+  "id": 1804599511,
+  "lat": 6.3186844,
+  "lon": 99.8507242,
+  "tags": {
+    "name": "Hotel Langkawi",
+    "name:ms": "Hotel Langkawi",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1804658564,
+  "lat": 6.3274653,
+  "lon": 99.8380031,
+  "tags": {
+    "name": "Hotel Langkasuka",
+    "name:en": "Hotel Langkasuka",
+    "phone": "+6049666751",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1806898389,
+  "lat": 2.9926638,
+  "lon": 101.7912144,
+  "tags": {
+    "addr:city": "Kajang",
+    "brand": "Prescott Hotel",
+    "name": "Prescott Hotel",
+    "name:en": "Prescott Hotel",
+    "name:ms": "Prescott Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1812003915,
+  "lat": 3.1660321,
+  "lon": 101.6948363,
+  "tags": {
+    "name": "Hotel Zamburger",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1812003919,
+  "lat": 3.1668816,
+  "lon": 101.6955146,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:housenumber": "63",
+    "addr:postcode": "50350",
+    "addr:street": "Jalan Putra",
+    "name": "Sani Hotel",
+    "name:zh": "珊尼酒店",
+    "tourism": "hotel",
+    "website": "https://www.sanihotel.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 1818158641,
+  "lat": 3.5431918,
+  "lon": 103.3881302,
+  "tags": {
+    "description": "Large rooms with a/c from 116 RM",
+    "facebook": "https://m.facebook.com/pages/category/Hotel-Resort/Inderapura-Lake-Resort-169205766496393/",
+    "name": "Inderapura Lake Resort",
+    "name:en": "Inderapura Lake Resort",
+    "phone": "+6094252528",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1819670406,
+  "lat": 3.1505778,
+  "lon": 101.7480436,
+  "tags": {
+    "name": "O'Wen Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1822179465,
+  "lat": 5.7892386,
+  "lon": 102.8991667,
+  "tags": {
+    "email": "sales@dcoconutlagoon.com",
+    "name": "D'Coconut Lagoon Island Resort",
+    "opening_hours": "Feb 13-Oct 31",
+    "phone": "+603 4252 6686",
+    "tourism": "hotel",
+    "website": "https://www.dcoconutlagoon.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1840735766,
+  "lat": 6.0350067,
+  "lon": 116.1295001,
+  "tags": {
+    "name": "Grand Borneo Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1840735767,
+  "lat": 6.0351946,
+  "lon": 116.1287051,
+  "tags": {
+    "brand": "Novotel",
+    "brand:wikidata": "Q420545",
+    "brand:wikipedia": "en:Novotel",
+    "name": "Novotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1840735768,
+  "lat": 6.0348586,
+  "lon": 116.1297794,
+  "tags": {
+    "name": "Tune Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1840735786,
+  "lat": 6.0347993,
+  "lon": 116.1300247,
+  "tags": {
+    "brand": "Courtyard",
+    "brand:wikidata": "Q1053170",
+    "brand:wikipedia": "en:Courtyard by Marriott",
+    "name": "Courtyard Hotel",
+    "official_name": "Courtyard by Marriott",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1867617648,
+  "lat": 6.1312677,
+  "lon": 102.2342945,
+  "tags": {
+    "name": "Ridel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1868707995,
+  "lat": 6.1260928,
+  "lon": 102.2375160,
+  "tags": {
+    "brand": "OYO",
+    "brand:wikidata": "Q24906315",
+    "name": "OYO 89651 Hotel Harmoni",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1868708004,
+  "lat": 6.1299815,
+  "lon": 102.2422613,
+  "tags": {
+    "name": "MGU Firdaus Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1870943102,
+  "lat": 6.1267018,
+  "lon": 102.2388752,
+  "tags": {
+    "name": "Ansar Garden Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1870943107,
+  "lat": 6.1269179,
+  "lon": 102.2395813,
+  "tags": {
+    "brand": "OYO",
+    "brand:wikidata": "Q24906315",
+    "name": "OYO 559 Aslah Boutique Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1906525117,
+  "lat": 4.5910971,
+  "lon": 101.0826585,
+  "tags": {
+    "name": "Hotel Libis",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1906525126,
+  "lat": 4.5892994,
+  "lon": 101.0829487,
+  "tags": {
+    "name": "Ww Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1910975158,
+  "lat": 6.3265060,
+  "lon": 99.8426020,
+  "tags": {
+    "name": "Langkawi Budget Inn",
+    "name:en": "Langkawi Budget Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1920294035,
+  "lat": 2.2190868,
+  "lon": 104.0629437,
+  "tags": {
+    "name": "Junansa Villa",
+    "name:en": "Junansa Villa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1925003141,
+  "lat": 4.2598366,
+  "lon": 100.5960776,
+  "tags": {
+    "addr:city": "Lumut",
+    "addr:postcode": "32200",
+    "name": "SGI Villas Club",
+    "name:en": "SGI Villas Club",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1930093033,
+  "lat": 4.5951031,
+  "lon": 101.0995813,
+  "tags": {
+    "brand": "Travelodge",
+    "brand:wikidata": "Q24997583",
+    "name": "Travelodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1936235342,
+  "lat": 3.1085702,
+  "lon": 101.5780250,
+  "tags": {
+    "email": "info@thesaujana.com",
+    "facebook": "https://www.facebook.com/SaujanaHotelsandResorts/",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Saujana Kuala Lumpur",
+    "phone": "+603 7843 1234",
+    "rooms": "355",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "http://www.shr.my/the-saujana-hotel/1"
+  }
+},
+{
+  "type": "node",
+  "id": 1977569479,
+  "lat": 2.8082713,
+  "lon": 104.1422868,
+  "tags": {
+    "name": "Berjaya Tioman Resort",
+    "name:en": "Berjaya Tioman Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1977570111,
+  "lat": 2.8005014,
+  "lon": 104.1288550,
+  "tags": {
+    "name": "Tioman Horizon Condotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1978822460,
+  "lat": 2.8148265,
+  "lon": 104.1518067,
+  "tags": {
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Swiss Cottage Tioman",
+    "name:en": "Swiss Cottage Tioman",
+    "rooms": "0",
+    "tourism": "hotel",
+    "website": "https://swiss-cottage-tioman.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1989257074,
+  "lat": 3.1636386,
+  "lon": 101.6954209,
+  "tags": {
+    "name": "Hotel Wilayah",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2004146817,
+  "lat": 1.5448350,
+  "lon": 103.6588327,
+  "tags": {
+    "name": "Oriental City Inn",
+    "source": "Local Knowledge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2004147899,
+  "lat": 1.5448780,
+  "lon": 103.6585617,
+  "tags": {
+    "name": "Cultural City Inn",
+    "source": "Local Knowledge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2006520307,
+  "lat": 1.1302577,
+  "lon": 110.2192498,
+  "tags": {
+    "name": "Borneo Highlands Resort",
+    "tourism": "hotel",
+    "website": "http://www.borneohighlands.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 2014877976,
+  "lat": 3.1423368,
+  "lon": 101.7097651,
+  "tags": {
+    "name": "Berjaya Times Square Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2021291518,
+  "lat": 3.1541698,
+  "lon": 101.7064587,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:country": "MY",
+    "addr:housenumber": "11",
+    "addr:postcode": "50250",
+    "addr:street": "Jalan Sultan Ismail",
+    "air_conditioning": "yes",
+    "brand": "Shangri-La Hotels and Resorts",
+    "contact:website": "http://www.shangri-la.com/kualalumpur/",
+    "email": "kualalumpur@shangri-la.com",
+    "internet_access": "wlan",
+    "name": "Shangri-La Hotel",
+    "name:en": "Shangri-La Hotel",
+    "name:zh": "吉隆坡香格里拉大酒店",
+    "name:zh-Hans": "吉隆坡香格里拉大酒店",
+    "name:zh-Hant": "吉隆坡香格里拉大飯店",
+    "payment:credit_cards": "yes",
+    "phone": "+603 20322388",
+    "smoking": "no",
+    "stars": "5",
+    "tourism": "hotel",
+    "wheelchair": "limited",
+    "wikidata": "Q7488586",
+    "wikimedia_commons": "Category:Shangri-La Kuala Lumpur",
+    "wikipedia": "en:Shangri-La Kuala Lumpur"
+  }
+},
+{
+  "type": "node",
+  "id": 2024338113,
+  "lat": 3.1087682,
+  "lon": 101.5953217,
+  "tags": {
+    "name": "Sun Inns",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2046950978,
+  "lat": 3.1759203,
+  "lon": 101.6851462,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:housenumber": "2A",
+    "addr:postcode": "51200",
+    "addr:street": "Jalan Kasipillay",
+    "name": "Duta Hotel & Residence",
+    "tourism": "hotel",
+    "website": "http://www.dutahotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2074037337,
+  "lat": 2.4517320,
+  "lon": 101.8564216,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:suburb": "Teluk Kemang",
+    "name": "Kong Ming Budget Hotel",
+    "phone": "+60 6 6625683",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2074045762,
+  "lat": 2.4583249,
+  "lon": 101.8562364,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:place": "Teluk Kemang",
+    "name": "We Young Budgetary Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2074045763,
+  "lat": 2.4584830,
+  "lon": 101.8561855,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "addr:suburb": "Teluk Kemang",
+    "name": "Hotel Pantai Ria",
+    "phone": "+60 6 6625122",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2074051042,
+  "lat": 2.4345744,
+  "lon": 101.8584690,
+  "tags": {
+    "addr:city": "Port Dickson",
+    "name": "Sunrise Village Resort",
+    "phone": "+60 6 6627879",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2074080756,
+  "lat": 3.1468910,
+  "lon": 101.6972064,
+  "tags": {
+    "name": "Chill Inn",
+    "name:en": "Chill Inn",
+    "note": "Very bad online ratings",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2074297436,
+  "lat": 6.3985087,
+  "lon": 100.1302625,
+  "tags": {
+    "name": "The Zuley Herritage",
+    "name:en": "The Zuley Herritage",
+    "note": "Very bad online reviews.",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2079451363,
+  "lat": 5.9654722,
+  "lon": 116.0565630,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "The Pacific Sutera",
+    "name:en": "The Pacific Sutera",
+    "name:ko": "퍼시픽 수트라",
+    "name:ms": "The Pacific Sutera",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2081065449,
+  "lat": 5.9673054,
+  "lon": 116.5691900,
+  "tags": {
+    "name": "Mount Kinabalu Heritage Resort and Spa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2081272162,
+  "lat": 1.4503044,
+  "lon": 103.5958793,
+  "tags": {
+    "name": "Orient Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2093561180,
+  "lat": 6.1141884,
+  "lon": 116.1079543,
+  "tags": {
+    "name": "Nexus Resort & Spa Karambunai",
+    "name:en": "Nexus Resort & Spa Karambunai",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2094338937,
+  "lat": 5.9556221,
+  "lon": 116.0420895,
+  "tags": {
+    "addr:city": "Kota Kinabalu",
+    "addr:housenumber": "20",
+    "addr:postcode": "88100",
+    "addr:street": "Jalan Aru",
+    "brand": "Shangri-La Hotels and Resorts",
+    "building": "yes",
+    "email": "kotakinabalu@shangri-la.com",
+    "leisure": "resort",
+    "name": "Shangri La's Tanjung Aru Resort & Spa",
+    "operator": "Shangri-La Hotels and Resorts",
+    "phone": "+6088 327888",
+    "resort": "resort",
+    "rooms": "498",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.shangri-la.com/en/kotakinabalu/tanjungaruresort/"
+  }
+},
+{
+  "type": "node",
+  "id": 2096399217,
+  "lat": 5.0196725,
+  "lon": 117.7460505,
+  "tags": {
+    "email": "info@rainforestlodge.com",
+    "name": "Borneo Rainforest Lodge",
+    "phone": "+60 12-855 2009",
+    "tourism": "hotel",
+    "website": "https://danumvalley.rainforestlodge.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2098778225,
+  "lat": 1.1588975,
+  "lon": 111.9249394,
+  "tags": {
+    "name": "Batang Ai Longhouse Resort, Managed by Hilton",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2106855829,
+  "lat": 3.0947372,
+  "lon": 101.5775536,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:postcode": "40250",
+    "brand": "Holiday Inn",
+    "brand:wikidata": "Q2717882",
+    "fax": "+60378041000",
+    "name": "Holiday Inn Kuala Lumpur Glenmarie",
+    "operator": "Holiday Inn",
+    "phone": "+60378025200",
+    "source": "www.holidayinn.com",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "www.holidayinn.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2113203586,
+  "lat": 5.9493674,
+  "lon": 116.0479341,
+  "tags": {
+    "fax": "+6088-223000",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Casuarina Hotel",
+    "phone": "+6088-221000",
+    "smoking": "separated",
+    "stars": "2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2113352304,
+  "lat": 5.9728427,
+  "lon": 116.0758129,
+  "tags": {
+    "alt_name": "(Berjaya Palace",
+    "name": "The Palace",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2115574751,
+  "lat": 6.7092590,
+  "lon": 116.3502269,
+  "tags": {
+    "name": "Mari Mari Backpacker Lodge",
+    "name:en": "Mari Mari Backpacker Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2115648697,
+  "lat": 6.3310909,
+  "lon": 116.3237392,
+  "tags": {
+    "name": "Manana",
+    "name:en": "Manana",
+    "name:ms": "Manana",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2115648701,
+  "lat": 6.0458636,
+  "lon": 116.7037057,
+  "tags": {
+    "check_date": "2025-08-20",
+    "name": "Sutera Sanctuary Lodge",
+    "tourism": "hotel",
+    "website": "http://www.wavetune.com/sslweb/index.php/en/hotspring-red"
+  }
+},
+{
+  "type": "node",
+  "id": 2120263266,
+  "lat": 5.9941214,
+  "lon": 116.5505176,
+  "tags": {
+    "name": "Fairy Garden Resort",
+    "name:en": "Fairy Garden Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2120263270,
+  "lat": 5.9942441,
+  "lon": 116.5539471,
+  "tags": {
+    "name": "Kinabalu Rose Cabin Resort",
+    "name:en": "Kinabalu Rose Cabin Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2120425969,
+  "lat": 5.4947422,
+  "lon": 118.2052150,
+  "tags": {
+    "name": "Nature Lodge Kinabatangan",
+    "tourism": "hotel",
+    "wikidata": "Q139246766"
+  }
+},
+{
+  "type": "node",
+  "id": 2120425970,
+  "lat": 4.4803112,
+  "lon": 118.6131409,
+  "tags": {
+    "name": "Sipadan Inn II",
+    "name:en": "Sipadan Inn II",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2121991419,
+  "lat": 6.0036463,
+  "lon": 116.5285516,
+  "tags": {
+    "name": "Puncak Borneo Resort",
+    "name:en": "Puncak Borneo Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2124957462,
+  "lat": 5.9850600,
+  "lon": 116.0764973,
+  "tags": {
+    "addr:housenumber": "Block 9",
+    "addr:postcode": "88000",
+    "addr:street": "Jalan Pantai",
+    "brand": "Best Western",
+    "brand:wikidata": "Q830334",
+    "brand:wikipedia": "en:Best Western",
+    "email": "kinabaludayahotel@gmail.com",
+    "name": "Kinabalu Daya",
+    "operator": "Best Western",
+    "phone": "0168320195",
+    "tourism": "hotel",
+    "website": "https://kinabaludayahotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2125613605,
+  "lat": 5.4759402,
+  "lon": 100.2531564,
+  "tags": {
+    "name": "EQ Ferringhi Hotel",
+    "source": "Ex-Resident",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2125621281,
+  "lat": 5.4678537,
+  "lon": 100.2416156,
+  "tags": {
+    "addr:city": "Batu Ferringhi",
+    "addr:postcode": "11100",
+    "addr:street": "Batu Ferringhi Beach",
+    "air_conditioning": "yes",
+    "brand": "Hard Rock Hotel",
+    "brand:wikidata": "Q109275902",
+    "email": "info.penang@hardrockhotels.net",
+    "fax": "60 4 881 2155",
+    "internet_access": "wlan",
+    "name": "Hard Rock Hotel Penang",
+    "official_name": "Hard Rock Hotels & Resorts",
+    "phone": "+604-8811711",
+    "tourism": "hotel",
+    "website": "https://penang.hardrockhotels.net/",
+    "wheelchair": "limited",
+    "wikidata": "Q5655367",
+    "wikimedia_commons": "Category:Hard Rock Hotel Penang",
+    "wikipedia": "en:Hard Rock Hotel Penang"
+  }
+},
+{
+  "type": "node",
+  "id": 2125623080,
+  "lat": 5.4662410,
+  "lon": 100.2411704,
+  "tags": {
+    "name": "Bayview Beach Resort",
+    "name:en": "Bayview Beach Resort",
+    "phone": "+604 881 2123",
+    "tourism": "hotel",
+    "website": "https://www.bayviewhotels.com/beach/index.aspx?page=home",
+    "wheelchair": "limited",
+    "wheelchair:description": "Only one room, Hill View Suit for four, is accessible. Source: via phone call."
+  }
+},
+{
+  "type": "node",
+  "id": 2169290953,
+  "lat": 2.8936840,
+  "lon": 112.0909997,
+  "tags": {
+    "name": "Kingwood Hotel",
+    "name:en": "Kingwood Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2173030951,
+  "lat": 2.1968062,
+  "lon": 102.2384237,
+  "tags": {
+    "name": "Regalo Hotel",
+    "name:en": "Regalo Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2186484780,
+  "lat": 5.9015175,
+  "lon": 117.9372910,
+  "tags": {
+    "name": "Paganakan Dii",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2197591473,
+  "lat": 1.6023241,
+  "lon": 103.7152967,
+  "tags": {
+    "name": "Rina Balinese Resort",
+    "stars": "4",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2217201546,
+  "lat": 4.1843813,
+  "lon": 102.0537862,
+  "tags": {
+    "internet_access": "yes",
+    "name": "D Valley Inn",
+    "name:en": "D Valley Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2264436179,
+  "lat": 5.8488160,
+  "lon": 118.1146934,
+  "tags": {
+    "addr:city": "Sandakan",
+    "addr:postcode": "90703",
+    "addr:street": "Jalan Utara",
+    "email": "sales@sabahhotel.com.my",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Sabah Hotel",
+    "name:en": "Sabah Hotel",
+    "name:ms": "Sabah Hotel",
+    "operator": "Sabah Hotel Sdn. Bhd.",
+    "phone": "+6089 213299",
+    "reservation": "yes",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.sabahhotel.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 2278077113,
+  "lat": 1.5574609,
+  "lon": 110.3508321,
+  "tags": {
+    "name": "Tune Hotel - Waterfront Kuching",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2278369096,
+  "lat": 4.5978150,
+  "lon": 101.0833892,
+  "tags": {
+    "name": "French Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2278369097,
+  "lat": 4.5988694,
+  "lon": 101.0828204,
+  "tags": {
+    "name": "Hotel Regal Vista",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2285163431,
+  "lat": 2.8455331,
+  "lon": 104.1594243,
+  "tags": {
+    "name": "MD Challets",
+    "name:en": "MD Challets",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2302599630,
+  "lat": 5.2786925,
+  "lon": 115.2456576,
+  "tags": {
+    "name": "Pulau Labuan Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2358090879,
+  "lat": 3.1130667,
+  "lon": 101.6783081,
+  "tags": {
+    "addr:city": "Kuala Lumpur",
+    "addr:street": "Jalan Klang Lama",
+    "email": "mail@valenza.com.my",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Valenza Hotel & Cafe",
+    "name:en": "Valenza Hotel & Cafe",
+    "phone": "+603 7972 6100",
+    "tourism": "hotel",
+    "website": "https://valenza.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 2358171918,
+  "lat": 3.0849425,
+  "lon": 101.6734404,
+  "tags": {
+    "brand": "Pearl Point International Hotel",
+    "name": "Pearl Point International Hotel",
+    "name:en": "Pearl Point International Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2367989182,
+  "lat": 3.1719129,
+  "lon": 101.6916874,
+  "tags": {
+    "name": "Dynasty Hotel",
+    "name:en": "Dynasty Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2392676534,
+  "lat": 4.4702736,
+  "lon": 101.3758279,
+  "tags": {
+    "addr:city": "Cameron Highlands",
+    "addr:place": "Tanah Rata",
+    "addr:street": "Persiaran Camellia 3",
+    "name": "Camellia Budget Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2393752745,
+  "lat": 2.8806538,
+  "lon": 101.6642473,
+  "tags": {
+    "addr:city": "Dengkil",
+    "addr:place": "Cyber Valley Commercial Centre",
+    "brand": "Hotel Sepang",
+    "name": "Hotel Sepang",
+    "name:en": "Hotel Sepang",
+    "name:ms": "Hotel Sepang",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2402982876,
+  "lat": 1.5417250,
+  "lon": 103.6869142,
+  "tags": {
+    "addr:city": "Johor Bahru",
+    "addr:housenumber": "25",
+    "addr:postcode": "81300",
+    "addr:street": "Jalan Impian Emas 5/6",
+    "name": "BlueBell Hotel",
+    "phone": "+607-558 6221",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2404396145,
+  "lat": 1.5562693,
+  "lon": 110.3553651,
+  "tags": {
+    "name": "Tai Pan Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2419955974,
+  "lat": 1.5440367,
+  "lon": 103.6848383,
+  "tags": {
+    "addr:city": "Johor Bahru",
+    "addr:housenumber": "25-27",
+    "addr:postcode": "81300",
+    "addr:street": "Jalan Impian Emas 5/2, Taman Impian Emas",
+    "name": "8 Days Boutique Hotel",
+    "name:zh": "八天精致酒店",
+    "operator": "Eight Days Boutique Hotel",
+    "phone": "+607-554 5125",
+    "tourism": "hotel",
+    "website": "https://8dayshotel.com/impian/index.asp"
+  }
+},
+{
+  "type": "node",
+  "id": 2421375038,
+  "lat": 1.5487291,
+  "lon": 110.3676611,
+  "tags": {
+    "name": "De'Home Boutique Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2425170472,
+  "lat": 1.5556040,
+  "lon": 110.3508634,
+  "tags": {
+    "brand": "Pullman",
+    "brand:wikidata": "Q20088908",
+    "brand:wikipedia": "en:Pullman Hotels and Resorts",
+    "name": "Pullman Kuching",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2427749690,
+  "lat": 5.9400159,
+  "lon": 116.0562878,
+  "tags": {
+    "name": "Airport View Hotel",
+    "name:en": "Airport View Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2430693043,
+  "lat": 5.9530222,
+  "lon": 116.0538311,
+  "tags": {
+    "addr:city": "kota kinabalu",
+    "addr:postcode": "88803",
+    "addr:street": "Jalan Tanjung Aru",
+    "name": "CHAYA Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2445473960,
+  "lat": 1.5544269,
+  "lon": 110.3527765,
+  "tags": {
+    "name": "360 Xpress Citycenter",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2445479954,
+  "lat": 1.5561805,
+  "lon": 110.3564107,
+  "tags": {
+    "name": "The LimeTree Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2449096044,
+  "lat": 1.5494226,
+  "lon": 110.3349332,
+  "tags": {
+    "name": "Hotel Samudra",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2454068885,
+  "lat": 5.9542854,
+  "lon": 116.0558503,
+  "tags": {
+    "addr:city": "Kota Kinabalu",
+    "addr:country": "MY",
+    "addr:postcode": "88300",
+    "addr:state": "Sabah",
+    "addr:street": "Jalan Pinang",
+    "addr:suburb": "Tanjung Aru",
+    "contact:facebook": "121633271317947",
+    "name": "GoldenHill",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2461242749,
+  "lat": 5.9473292,
+  "lon": 116.0881518,
+  "tags": {
+    "addr:city": "Kota Kinablau",
+    "addr:country": "MY",
+    "addr:district": "Kota Kinabalu",
+    "addr:floor": "5;6",
+    "addr:housename": "Lintas Station Complex",
+    "addr:postcode": "88300",
+    "addr:state": "Sabah",
+    "addr:street": "Lorong Lintas Plaza 2",
+    "contact:email": "rooms@lintasviewhotel.com",
+    "contact:facebook": "LintasViewHotel",
+    "contact:mobile": "+60 16 839 7180",
+    "contact:phone": "+60 88 313 863; +60 88 313 763; +60 88 313 963",
+    "contact:website": "http://www.lintasviewhotel.com/",
+    "contact:whatsapp": "+60 16 839 7180",
+    "name": "Lintas View Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2470681732,
+  "lat": 5.9786500,
+  "lon": 116.0711892,
+  "tags": {
+    "name": "The Klagan Hotel",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2474762643,
+  "lat": 5.9821650,
+  "lon": 116.0760211,
+  "tags": {
+    "name": "Mandarin Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2476402677,
+  "lat": 5.9697607,
+  "lon": 116.0717849,
+  "tags": {
+    "name": "Oceania Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2484547119,
+  "lat": 5.9686988,
+  "lon": 116.0718855,
+  "tags": {
+    "name": "One Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2486256331,
+  "lat": 5.9768285,
+  "lon": 116.0740194,
+  "tags": {
+    "addr:block": "A",
+    "addr:city": "Kota Kinabalu",
+    "addr:country": "MY",
+    "addr:housenumber": "1 - 3",
+    "addr:postcode": "88000",
+    "addr:state": "Sabah",
+    "addr:street": "Jalan Kampung Air 2",
+    "contact:email": "carmensylam@yahoo.com",
+    "contact:facebook": "949842281703023",
+    "contact:phone": "+60 88 264 400",
+    "name": "Asia City hotel",
+    "opening_hours": "24/7",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2491559763,
+  "lat": 4.2265976,
+  "lon": 118.6837108,
+  "tags": {
+    "name": "Sipadan Kapalai Dive Resort",
+    "name:en": "Sipadan Kapalai Dive Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2509376485,
+  "lat": 2.7202975,
+  "lon": 104.1524454,
+  "tags": {
+    "name": "Tunamaya Beach & Spa Resort",
+    "name:en": "Tunamaya Beach & Spa Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2511477982,
+  "lat": 2.7191041,
+  "lon": 104.1554688,
+  "tags": {
+    "name": "Bagus Place",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2511477985,
+  "lat": 2.7174326,
+  "lon": 104.1580563,
+  "tags": {
+    "name": "Minang Cove",
+    "name:en": "Minang Cove",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2513538664,
+  "lat": 2.4320514,
+  "lon": 103.8368142,
+  "tags": {
+    "name": "Bluewater Hotel",
+    "phone": "077982846",
+    "source": "https://www.mapillary.com/app/?pKey=846279882904455",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2514853499,
+  "lat": 2.1896551,
+  "lon": 102.2485857,
+  "tags": {
+    "name": "The Explorer",
+    "name:en": "The Explorer",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2515902646,
+  "lat": 2.2635700,
+  "lon": 102.2550512,
+  "tags": {
+    "name": "Hotel 96",
+    "name:en": "Hotel 96",
+    "name:ms": "Hotel 96",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2584916441,
+  "lat": 2.4322713,
+  "lon": 103.8371176,
+  "tags": {
+    "addr:city": "Mersing",
+    "addr:housename": "Riverside Hotel",
+    "addr:housenumber": "76",
+    "addr:postcode": "86800",
+    "addr:street": "Jalan Sulaiman",
+    "internet_access": "wlan",
+    "name": "Muara Inn",
+    "opening_hours": "24/7",
+    "operator": "Riverside",
+    "phone": "077992163",
+    "tourism": "hotel",
+    "website": "http://www.riversidehotel.com.my"
+  }
+},
+{
+  "type": "node",
+  "id": 2609103343,
+  "lat": 6.2722115,
+  "lon": 99.7329642,
+  "tags": {
+    "name": "Federal Villa",
+    "name:en": "Federal Villa",
+    "name:ms": "Federal Villa",
+    "note": "reception at Holiday Villa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2609103344,
+  "lat": 6.2738287,
+  "lon": 99.7329462,
+  "tags": {
+    "name": "Holiday Villa",
+    "name:en": "Holiday Villa",
+    "note": "reception also for Federal Villa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2609399589,
+  "lat": 4.8124254,
+  "lon": 101.0866420,
+  "tags": {
+    "addr:city": "Sungai Siput (U)",
+    "addr:housename": "Sentral MH",
+    "addr:housenumber": "Lot 3543",
+    "addr:postcode": "31100",
+    "brand": "MH Hotel",
+    "email": "reservation@mhsentral.com.my",
+    "name": "MH Sentral Sungai Siput",
+    "phone": "+60 5-597 1000",
+    "tourism": "hotel",
+    "website": "https://www.mhhotels.com.my/mh-sentral-sg-siput/"
+  }
+},
+{
+  "type": "node",
+  "id": 2610750909,
+  "lat": 6.1225027,
+  "lon": 100.3670476,
+  "tags": {
+    "name": "Samila",
+    "name:en": "Samila",
+    "name:ms": "Samila",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2610750910,
+  "lat": 6.4389401,
+  "lon": 100.1966902,
+  "tags": {
+    "addr:housenumber": "96",
+    "addr:street": "Persiaran Jubli Emas",
+    "name": "Hotel Sri Garden",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2620020999,
+  "lat": 5.0146797,
+  "lon": 100.5304171,
+  "tags": {
+    "name": "Kelisa",
+    "name:en": "Kelisa",
+    "name:ms": "Kelisa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2626894833,
+  "lat": 4.7779479,
+  "lon": 100.9443036,
+  "tags": {
+    "addr:city": "Kuala Kangsar",
+    "addr:street": "Jalan Daeng Selili",
+    "alt_name": "Sungai Perak Resort",
+    "name": "Perak Riverside Resort",
+    "phone": "+60 5 7772020",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2627001618,
+  "lat": 4.5985225,
+  "lon": 101.0812618,
+  "tags": {
+    "addr:city": "Ipoh",
+    "addr:housenumber": "23-25",
+    "addr:street": "Jalan Toh Pua Chah",
+    "name": "Dragon & Phoenix Hotel",
+    "phone": "05-2534661",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2627858657,
+  "lat": 4.9782743,
+  "lon": 102.7778592,
+  "tags": {
+    "name": "Petang Island Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2636908359,
+  "lat": 4.5873970,
+  "lon": 101.0832387,
+  "tags": {
+    "addr:city": "Ipoh",
+    "addr:country": "MY",
+    "addr:housenumber": "2",
+    "addr:postcode": "31650",
+    "addr:street": "Regat Dato Mahmud",
+    "name": "Seemsoon",
+    "phone": "+605-255 6888",
+    "tourism": "hotel",
+    "website": "https://seemsoonhotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2636908366,
+  "lat": 4.8066617,
+  "lon": 101.0872116,
+  "tags": {
+    "name": "Syari Jaya",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2639528005,
+  "lat": 3.1474077,
+  "lon": 101.6961130,
+  "tags": {
+    "addr:housenumber": "17",
+    "addr:street": "Medan Pasar",
+    "brand": "A-one Hotel",
+    "name": "A-one Hotel",
+    "name:en": "A-one Hotel",
+    "phone": "+60 3-2070 7309",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2645000125,
+  "lat": 2.1886666,
+  "lon": 102.2468601,
+  "tags": {
+    "brand": "Venus Boutique Hotel",
+    "name": "Venus Boutique Hotel",
+    "name:en": "Venus Boutique Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2647234990,
+  "lat": 4.1979613,
+  "lon": 101.2596133,
+  "tags": {
+    "addr:city": "Tapah",
+    "addr:postcode": "35000",
+    "addr:street": "Jalan Stesen",
+    "alt_name": "Hotel Nang Hing",
+    "amenity": "restaurant",
+    "brand": "NH Hotels",
+    "brand:wikidata": "Q1604631",
+    "brand:wikipedia": "en:NH Hotel Group",
+    "name": "NH Hotel",
+    "name:en": "NH Hotel",
+    "source": "https://openstreetcam.org/details/2207682/8250",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2647235055,
+  "lat": 4.1980303,
+  "lon": 101.2583030,
+  "tags": {
+    "addr:city": "Tapah",
+    "addr:postcode": "35000",
+    "addr:street": "Jalan Stesen",
+    "name": "One One 08 Boutique Hotel",
+    "name:en": "One One 08 Boutique Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2647325548,
+  "lat": 4.4895290,
+  "lon": 101.3863869,
+  "tags": {
+    "addr:city": "Cameron Highlands",
+    "addr:place": "Brinchang",
+    "name": "Hotel Titiwangsa",
+    "phone": "+60 5 4901188",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2649602409,
+  "lat": 4.6369211,
+  "lon": 101.1625222,
+  "tags": {
+    "name": "The Haven Lakeside Residences",
+    "tourism": "hotel",
+    "website": "http://www.thehaven.com.my/"
+  }
+},
+{
+  "type": "node",
+  "id": 2650480189,
+  "lat": 5.9002349,
+  "lon": 102.7393782,
+  "tags": {
+    "email": "watercolours.paradise@gmail.com",
+    "name": "Watercolours Paradise Resort",
+    "name:en": "Watercolours Paradise Resort",
+    "phone": "+60 9 6911 850",
+    "tourism": "hotel",
+    "website": "http://www.watercoloursworld.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2650534249,
+  "lat": 5.9019761,
+  "lon": 102.7396890,
+  "tags": {
+    "addr:city": "Kuala Besut",
+    "addr:housenumber": "89-A",
+    "addr:postcode": "22300",
+    "addr:street": "Depan Stesen Bas Kuala Besut",
+    "contact:fax": "+60 9 6902 600",
+    "contact:phone": "+60 9 6974 943",
+    "contact:website": "http://www.coralviewislandresort.com/",
+    "name": "Coral View Island Resort",
+    "name:en": "Coral View Island Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2663210680,
+  "lat": 4.3589870,
+  "lon": 102.3972230,
+  "tags": {
+    "name": "Persona Village Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2682789876,
+  "lat": 4.2067592,
+  "lon": 100.6327947,
+  "tags": {
+    "addr:city": "Lumut",
+    "addr:housenumber": "No. 1 & 2",
+    "addr:postcode": "32200",
+    "addr:street": "Jalan Permai Jaya",
+    "name": "GM Holiday Permai Jaya",
+    "name:en": "GM Holiday Permai Jaya",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2688305779,
+  "lat": 5.2780048,
+  "lon": 115.2445000,
+  "tags": {
+    "name": "Ambassador 2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2688305780,
+  "lat": 5.2805160,
+  "lon": 115.2415294,
+  "tags": {
+    "name": "Ambassador 3",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2688305784,
+  "lat": 5.2800325,
+  "lon": 115.2395741,
+  "tags": {
+    "name": "Global",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2688305788,
+  "lat": 5.2806048,
+  "lon": 115.2426510,
+  "tags": {
+    "check_date": "2024-05-11",
+    "name": "Ocean",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2688305790,
+  "lat": 5.2801255,
+  "lon": 115.2420648,
+  "tags": {
+    "name": "Pulau Labuan 2",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2688305792,
+  "lat": 5.2788231,
+  "lon": 115.2421196,
+  "tags": {
+    "addr:city": "Labuan",
+    "addr:housenumber": "U0124",
+    "addr:postcode": "87000",
+    "addr:street": "Jalan Bunga Mawar",
+    "building:levels": "2",
+    "contact:facebook": "Neela House",
+    "email": "neela.house25@gmail.com",
+    "internet_access": "yes",
+    "internet_access:fee": "customers",
+    "name": "Neela House",
+    "phone": "+6087-237497",
+    "rooms": "9",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2703907139,
+  "lat": 5.8982368,
+  "lon": 116.0486333,
+  "tags": {
+    "name": "Aristo Hotel",
+    "name:en": "Aristo Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2706193099,
+  "lat": 4.7551892,
+  "lon": 115.0089170,
+  "tags": {
+    "name": "Purnama Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2712124548,
+  "lat": 5.8265180,
+  "lon": 116.0249150,
+  "tags": {
+    "atm": "no",
+    "internet_access": "wlan",
+    "name": "Langkah Syabas Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2730882939,
+  "lat": 6.1235567,
+  "lon": 100.3621632,
+  "tags": {
+    "name": "CB Motel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2746692720,
+  "lat": 2.2917113,
+  "lon": 111.8258944,
+  "tags": {
+    "name": "RH Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2746692721,
+  "lat": 2.2837568,
+  "lon": 111.8325409,
+  "tags": {
+    "name": "Kingwood Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2746828581,
+  "lat": 1.4639514,
+  "lon": 103.7618882,
+  "tags": {
+    "addr:housenumber": "45",
+    "addr:postcode": "80000",
+    "addr:street": "Jalan Wong Ah Fook",
+    "addr:suburb": "Johor Bahru",
+    "email": "reservation@fiveshotel.com",
+    "name": "Fives Hotel",
+    "operator": "Hotel 77 Sdn. Bhd.",
+    "phone": "+607 219 7777",
+    "rooms": "243",
+    "tourism": "hotel",
+    "website": "https://www.fiveshotel.com/johor-bahru/",
+    "wikidata": "Q95697926"
+  }
+},
+{
+  "type": "node",
+  "id": 2764876207,
+  "lat": 5.2766155,
+  "lon": 100.4656089,
+  "tags": {
+    "name": "Hotel Tambun Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2764876215,
+  "lat": 5.2782317,
+  "lon": 100.4653038,
+  "tags": {
+    "name": "A1 Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2787449912,
+  "lat": 4.5943499,
+  "lon": 101.0808718,
+  "tags": {
+    "addr:city": "Ipoh",
+    "addr:housenumber": "55 & 57",
+    "addr:postcode": "30000",
+    "addr:street": "Jalan Sultan Iskandar",
+    "name": "Abby By The River",
+    "tourism": "hotel",
+    "website": "http://www.abbyhotel.my/our-hotels/abby-by-the-river"
+  }
+},
+{
+  "type": "node",
+  "id": 2800941866,
+  "lat": 2.4304129,
+  "lon": 103.8374629,
+  "tags": {
+    "name": "Mersing",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2800942633,
+  "lat": 2.4302989,
+  "lon": 103.8361981,
+  "tags": {
+    "name": "Embassy",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2801037507,
+  "lat": 5.4639840,
+  "lon": 100.3057490,
+  "tags": {
+    "atm": "no",
+    "internet_access": "wlan",
+    "name": "Sea View Resort and Restaurant",
+    "name:en": "Sea View Resort and Restaurant",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2814837792,
+  "lat": 2.7916054,
+  "lon": 104.2025836,
+  "tags": {
+    "name": "Bushman",
+    "name:en": "Bushman",
+    "name:ms": "Bushman",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2824319757,
+  "lat": 3.1457760,
+  "lon": 101.7070954,
+  "tags": {
+    "addr:housenumber": "16;18",
+    "addr:street": "Tengkat Tong Shin",
+    "name": "D'Or Hotel",
+    "name:en": "D'Or",
+    "name:ms": "D'Or",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2833193025,
+  "lat": 5.7689299,
+  "lon": 100.5105288,
+  "tags": {
+    "name": "Harvard Suasana Hotel",
+    "name:en": "Harvard Suasana Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2847707291,
+  "lat": 4.6216334,
+  "lon": 101.1165605,
+  "tags": {
+    "name": "MH Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2848498455,
+  "lat": 4.6149289,
+  "lon": 101.1053236,
+  "tags": {
+    "name": "Paragon City Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2854344989,
+  "lat": 4.4742959,
+  "lon": 101.1660510,
+  "tags": {
+    "name": "Gopeng Inn Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2857870807,
+  "lat": 4.8591249,
+  "lon": 100.7488792,
+  "tags": {
+    "name": "Casuarina Inn Taiping",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2858085371,
+  "lat": 4.8502521,
+  "lon": 100.7454905,
+  "tags": {
+    "name": "Furama Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2858085374,
+  "lat": 4.8493221,
+  "lon": 100.7451687,
+  "tags": {
+    "name": "New Champagne Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2868283639,
+  "lat": 4.5943500,
+  "lon": 101.0870075,
+  "tags": {
+    "name": "Robin Hotel (2*)",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2879770302,
+  "lat": 2.1943311,
+  "lon": 102.2518315,
+  "tags": {
+    "name": "Yellow Mansion",
+    "name:en": "Yellow Mansion",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2879770304,
+  "lat": 2.1962160,
+  "lon": 102.2522566,
+  "tags": {
+    "brand": "The Sterling",
+    "contact:phone": "+60 6 2831188",
+    "name": "The Sterling",
+    "name:en": "The Sterling",
+    "tourism": "hotel",
+    "website": "https://thesterling.com.my"
+  }
+},
+{
+  "type": "node",
+  "id": 2879878939,
+  "lat": 2.1969831,
+  "lon": 102.2495604,
+  "tags": {
+    "name": "River Cruise",
+    "name:en": "River Cruise",
+    "phone": "+60166434882",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2879878940,
+  "lat": 2.1952514,
+  "lon": 102.2487448,
+  "tags": {
+    "name": "Sixty 3 Heritage",
+    "name:en": "Sixty 3 Heritage",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2879905322,
+  "lat": 2.1961933,
+  "lon": 102.2499617,
+  "tags": {
+    "name": "Riverside Paradise",
+    "name:en": "Riverside Paradise",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2881137310,
+  "lat": 2.1948560,
+  "lon": 102.2480981,
+  "tags": {
+    "addr:housenumber": "19",
+    "addr:street": "Lorong Hang Jebat",
+    "name": "Styles Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2881676871,
+  "lat": 2.1930894,
+  "lon": 102.2475275,
+  "tags": {
+    "name": "Quayside",
+    "name:en": "Quayside",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2882847679,
+  "lat": 3.8107230,
+  "lon": 103.3209702,
+  "tags": {
+    "name": "Urban Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2883212480,
+  "lat": 2.1999798,
+  "lon": 102.2467765,
+  "tags": {
+    "name": "Hallmark Leisver",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2883309089,
+  "lat": 2.1964203,
+  "lon": 102.2450126,
+  "tags": {
+    "name": "Baba House",
+    "name:en": "Baba House",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2883309090,
+  "lat": 2.1964179,
+  "lon": 102.2452678,
+  "tags": {
+    "name": "Hotel Puri",
+    "name:en": "Hotel Puri",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2883315893,
+  "lat": 2.1957445,
+  "lon": 102.2458888,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Courtyard@Heeren",
+    "name:en": "Courtyard@Heeren",
+    "tourism": "hotel"
+  }
+}
+
+  ]
+}

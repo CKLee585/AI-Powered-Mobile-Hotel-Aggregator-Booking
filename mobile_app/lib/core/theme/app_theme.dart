@@ -5,13 +5,15 @@ abstract final class AppTheme {
   static const blue = Color(0xFF1769E0);
   static const green = Color(0xFF167D54);
   static const coral = Color(0xFFC84B31);
-  static const surface = Color(0xFFF6F8FA);
+  static const surface = Color(0xFFFAF8FF);
+  static const brandBlue = Color(0xFF2563FF);
+  static const softBlue = Color(0xFFEAEDFF);
 
   static ThemeData light() {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: blue,
       brightness: Brightness.light,
-      primary: blue,
+      primary: brandBlue,
       secondary: green,
       surface: Colors.white,
       error: coral,
@@ -33,35 +35,45 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: const BorderSide(color: Color(0xFFD9E2EC)),
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xFFE6E8F5)),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: Color(0xFFBCCCDC)),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: Color(0xFFE6E8F5)),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: Color(0xFFBCCCDC)),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: Color(0xFFE6E8F5)),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8),
-          borderSide: const BorderSide(color: blue, width: 2),
+          borderRadius: BorderRadius.circular(16),
+          borderSide: const BorderSide(color: brandBlue, width: 2),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           minimumSize: const Size(0, 48),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          shape: const StadiumBorder(),
         ),
       ),
       chipTheme: ChipThemeData(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        side: const BorderSide(color: Color(0xFFBCCCDC)),
+        shape: const StadiumBorder(),
+        side: const BorderSide(color: Color(0xFFD6DAEE)),
+        backgroundColor: Colors.white,
+        selectedColor: brandBlue,
+        labelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: WidgetStateColor.resolveWith(
+            (states) =>
+                states.contains(WidgetState.selected) ? Colors.white : navy,
+          ),
+        ),
+        checkmarkColor: Colors.white,
         showCheckmark: false,
       ),
       textTheme: const TextTheme(

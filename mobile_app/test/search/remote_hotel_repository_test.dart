@@ -39,7 +39,11 @@ void main() {
 
     final candidates = await repository.searchHotels(
       'Sunway',
-      requiredTags: <String>{'Clean rooms', 'Non-smoking'},
+      requiredTags: <String>{
+        'Clean rooms',
+        'Safety/Secure',
+        'Non-smoking',
+      },
     );
 
     final requestBody =
@@ -47,7 +51,11 @@ void main() {
     expect(capturedRequest.url.path, '/api/v1/search/text');
     expect(
       requestBody['required_tags'],
-      containsAll(<String>['clean_rooms', 'non_smoking']),
+      containsAll(<String>[
+        'clean_rooms',
+        'safety_secure',
+        'non_smoking',
+      ]),
     );
     expect(candidates.single.id, 'sunway-resort');
     expect(candidates.single.tags, <String>['Clean rooms', 'Non-smoking']);

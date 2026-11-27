@@ -1,0 +1,3433 @@
+{
+  "title": "Week 5 Malaysia 100-hotel local search evaluation results",
+  "fixture": "evaluation/fixtures/malaysia_100_hotel_cases.json",
+  "database": "app/data/herewego.db",
+  "method": "Each exact hotel-name query was sent through the FastAPI text-search route twice. A counting Google Places adapter made no network calls and recorded any attempted fallback.",
+  "first_pass": {
+    "cases": 100,
+    "top_1_correct": 100,
+    "top_1_accuracy": 1.0,
+    "top_3_correct": 100,
+    "top_3_accuracy": 1.0,
+    "average_latency_ms": 6.918,
+    "p95_latency_ms": 7.705,
+    "local_result_count": 100
+  },
+  "repeat_pass": {
+    "cases": 100,
+    "top_1_correct": 100,
+    "top_1_accuracy": 1.0,
+    "top_3_correct": 100,
+    "top_3_accuracy": 1.0,
+    "average_latency_ms": 6.701,
+    "p95_latency_ms": 7.298,
+    "local_result_count": 100
+  },
+  "external_place_search_calls": 0,
+  "api_saving_check_passed": true,
+  "all_cases_passed": true,
+  "cases": [
+    {
+      "case_id": "MY-001",
+      "query": "360 Xpress Citycenter",
+      "expected_hotel_id": "osm-node-2445473960",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2445473960",
+        "grand-hyatt-kl",
+        "traders-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 11.213,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-002",
+      "query": "8 Days Boutique Hotel",
+      "expected_hotel_id": "osm-node-2419955974",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2419955974",
+        "osm-node-1154464420",
+        "osm-node-2647235055"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.048,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-003",
+      "query": "Abby By The River",
+      "expected_hotel_id": "osm-node-2787449912",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2787449912",
+        "osm-node-1384082371",
+        "osm-node-1384060911"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.752,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-004",
+      "query": "Arang Inn Hotel",
+      "expected_hotel_id": "osm-node-1701046656",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1701046656",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.034,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-005",
+      "query": "Asia City hotel",
+      "expected_hotel_id": "osm-node-2486256331",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2486256331",
+        "osm-node-1746291484",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.583,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-006",
+      "query": "Batang Ai Longhouse Resort, Managed by Hilton",
+      "expected_hotel_id": "osm-node-2098778225",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2098778225",
+        "hilton-kl",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.705,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-007",
+      "query": "Bayview Beach Resort",
+      "expected_hotel_id": "osm-node-2125623080",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2125623080",
+        "osm-node-1662270313",
+        "osm-node-497185970"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.724,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-008",
+      "query": "Bestview Hotel",
+      "expected_hotel_id": "osm-node-1633424575",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1633424575",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.425,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-009",
+      "query": "BlueBell Hotel",
+      "expected_hotel_id": "osm-node-2402982876",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2402982876",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.392,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-010",
+      "query": "Bon Ton Resort",
+      "expected_hotel_id": "osm-node-1327998442",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1327998442",
+        "sunway-resort",
+        "osm-node-2006520307"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.871,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-011",
+      "query": "Borneo Highlands Resort",
+      "expected_hotel_id": "osm-node-2006520307",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2006520307",
+        "osm-node-1822179465",
+        "sunway-resort"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.117,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-012",
+      "query": "Borneo Rainforest Lodge",
+      "expected_hotel_id": "osm-node-2096399217",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2096399217",
+        "osm-node-1801296858",
+        "osm-node-2006520307"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.825,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-013",
+      "query": "Bubu Long Beach Resort",
+      "expected_hotel_id": "osm-node-497185970",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-497185970",
+        "osm-node-1662270313",
+        "osm-node-2125623080"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.115,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-014",
+      "query": "Camellia Budget Hotel",
+      "expected_hotel_id": "osm-node-2392676534",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2392676534",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.689,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-015",
+      "query": "CHAYA Hotel",
+      "expected_hotel_id": "osm-node-2430693043",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2430693043",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.247,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-016",
+      "query": "City Hotel",
+      "expected_hotel_id": "osm-node-1746291484",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1746291484",
+        "osm-node-2486256331",
+        "grand-hyatt-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.252,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-017",
+      "query": "Coral View Island Resort",
+      "expected_hotel_id": "osm-node-2650534249",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2650534249",
+        "osm-node-838084808",
+        "osm-node-1822179465"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.723,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-018",
+      "query": "Corus Paradise Resort",
+      "expected_hotel_id": "osm-node-1598668612",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1598668612",
+        "osm-node-2650480189",
+        "sunway-resort"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.928,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-019",
+      "query": "Cozzi Hotel",
+      "expected_hotel_id": "osm-node-1574199146",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1574199146",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.281,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-020",
+      "query": "Crystal Crown Hotel Petaling Jaya",
+      "expected_hotel_id": "osm-node-1548385513",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1548385513",
+        "osm-node-2647234990",
+        "google-hilton-petaling-jaya-39ec15793a"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.177,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-021",
+      "query": "D'Coconut Lagoon Island Resort",
+      "expected_hotel_id": "osm-node-1822179465",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1822179465",
+        "sunway-resort",
+        "osm-node-2006520307"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.165,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-022",
+      "query": "Damai Puri Resort & Spa",
+      "expected_hotel_id": "osm-node-1718802806",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1718802806",
+        "osm-node-2094338937",
+        "osm-node-1801296858"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.833,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-023",
+      "query": "De'Home Boutique Hotel",
+      "expected_hotel_id": "osm-node-2421375038",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2421375038",
+        "osm-node-1154464420",
+        "osm-node-2647235055"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.607,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-024",
+      "query": "Dragon & Phoenix Hotel",
+      "expected_hotel_id": "osm-node-2627001618",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2627001618",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.653,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-025",
+      "query": "Duta Hotel & Residence",
+      "expected_hotel_id": "osm-node-2046950978",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2046950978",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.603,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-026",
+      "query": "Eagle Bay Hotel",
+      "expected_hotel_id": "osm-node-1803684830",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1803684830",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.63,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-027",
+      "query": "Empire Hotel",
+      "expected_hotel_id": "osm-node-1435125780",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1435125780",
+        "osm-node-2746692720",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.312,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-028",
+      "query": "Fives Hotel",
+      "expected_hotel_id": "osm-node-2746828581",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2746828581",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.525,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-029",
+      "query": "Four Seasons Resort Langkawi",
+      "expected_hotel_id": "osm-node-1803684833",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1803684833",
+        "osm-node-1327998442",
+        "osm-node-1384060911"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.06,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-030",
+      "query": "Fully Inn Hotel",
+      "expected_hotel_id": "osm-node-1561452844",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1561452844",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.673,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-031",
+      "query": "GM Holiday Permai Jaya",
+      "expected_hotel_id": "osm-node-2682789876",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2682789876",
+        "osm-node-2106855829",
+        "osm-node-1548385513"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.842,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-032",
+      "query": "GoldenHill",
+      "expected_hotel_id": "osm-node-2454068885",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2454068885",
+        "osm-node-2393752745",
+        "hilton-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.357,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-033",
+      "query": "Goodhope Hotel",
+      "expected_hotel_id": "osm-node-1645134570",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1645134570",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.3,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-034",
+      "query": "Hard Rock Hotel Penang",
+      "expected_hotel_id": "osm-node-2125621281",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2125621281",
+        "osm-node-2393752745",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.716,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-035",
+      "query": "Holiday Inn Kuala Lumpur Glenmarie",
+      "expected_hotel_id": "osm-node-2106855829",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2106855829",
+        "grand-hyatt-kl",
+        "hilton-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.184,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-036",
+      "query": "Hotel Classic",
+      "expected_hotel_id": "osm-node-1681212497",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1681212497",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.244,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-037",
+      "query": "Hotel Mesra",
+      "expected_hotel_id": "osm-node-417965590",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-417965590",
+        "osm-node-2449096044",
+        "osm-node-2610750910"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.244,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-038",
+      "query": "Hotel Pantai Ria",
+      "expected_hotel_id": "osm-node-2074045763",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2074045763",
+        "osm-node-2393752745",
+        "osm-node-2404396145"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.479,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-039",
+      "query": "Hotel Samudra",
+      "expected_hotel_id": "osm-node-2449096044",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2449096044",
+        "osm-node-417965590",
+        "osm-node-2393752745"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.598,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-040",
+      "query": "Hotel Sepang",
+      "expected_hotel_id": "osm-node-2393752745",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2393752745",
+        "osm-node-2074045763",
+        "osm-node-1812003919"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 8.009,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-041",
+      "query": "Hotel Sri Garden",
+      "expected_hotel_id": "osm-node-2610750910",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2610750910",
+        "osm-node-417965590",
+        "osm-node-1534141175"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.219,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-042",
+      "query": "Hotel Sri Sutra",
+      "expected_hotel_id": "osm-node-1534141175",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1534141175",
+        "osm-node-417965590",
+        "osm-node-2610750910"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.995,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-043",
+      "query": "Hotel Titiwangsa",
+      "expected_hotel_id": "osm-node-2647325548",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2647325548",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 10.256,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-044",
+      "query": "Hotel Uptown",
+      "expected_hotel_id": "osm-node-1607341409",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1607341409",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.347,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-045",
+      "query": "Kesedar Inn",
+      "expected_hotel_id": "osm-node-1788346830",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1788346830",
+        "osm-node-2584916441",
+        "osm-node-1701046656"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.359,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-046",
+      "query": "Kinabalu Daya",
+      "expected_hotel_id": "osm-node-2124957462",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2124957462",
+        "osm-node-2486256331",
+        "osm-node-2430693043"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.885,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-047",
+      "query": "Kingwood Hotel",
+      "expected_hotel_id": "osm-node-2169290953",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2169290953",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.88,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-048",
+      "query": "Kong Ming Budget Hotel",
+      "expected_hotel_id": "osm-node-2074037337",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2074037337",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.376,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-049",
+      "query": "Le Méridien Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1635661887",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1635661887",
+        "hilton-kl",
+        "grand-hyatt-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 8.161,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-050",
+      "query": "Lido Hotel",
+      "expected_hotel_id": "osm-node-417965534",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-417965534",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.06,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-051",
+      "query": "Lintas View Hotel",
+      "expected_hotel_id": "osm-node-2461242749",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2461242749",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.883,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-052",
+      "query": "Malawati Ria Hotel",
+      "expected_hotel_id": "osm-node-1584228137",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1584228137",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.038,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-053",
+      "query": "Mayfair Hotel",
+      "expected_hotel_id": "osm-node-1426490464",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1426490464",
+        "osm-node-2746692720",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.722,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-054",
+      "query": "MH Sentral Sungai Siput",
+      "expected_hotel_id": "osm-node-2609399589",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2609399589",
+        "hilton-kl",
+        "aloft-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.203,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-055",
+      "query": "Mimpi Perhentian",
+      "expected_hotel_id": "osm-node-1724060357",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1724060357",
+        "osm-node-497185970",
+        "osm-node-1822179465"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.71,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-056",
+      "query": "Muara Inn",
+      "expected_hotel_id": "osm-node-2584916441",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2584916441",
+        "osm-node-1788346830",
+        "osm-node-1701046656"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.087,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-057",
+      "query": "Neela House",
+      "expected_hotel_id": "osm-node-2688305792",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2688305792",
+        "osm-node-2402982876",
+        "osm-node-2021291518"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.519,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-058",
+      "query": "NH Hotel",
+      "expected_hotel_id": "osm-node-2647234990",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2647234990",
+        "sunway-resort",
+        "osm-node-1701046656"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.167,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-059",
+      "query": "One One 08 Boutique Hotel",
+      "expected_hotel_id": "osm-node-2647235055",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2647235055",
+        "osm-node-1154464420",
+        "osm-node-2419955974"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.817,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-060",
+      "query": "OYO 1026 Hotel Lutana",
+      "expected_hotel_id": "osm-node-1784328411",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1784328411",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.487,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-061",
+      "query": "Perak Riverside Resort",
+      "expected_hotel_id": "osm-node-2626894833",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2626894833",
+        "sunway-resort",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.946,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-062",
+      "query": "Perhentian Island Resort",
+      "expected_hotel_id": "osm-node-838084808",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-838084808",
+        "osm-node-1822179465",
+        "osm-node-497185970"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.992,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-063",
+      "query": "Permai Rainforest Resort",
+      "expected_hotel_id": "osm-node-1801296858",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1801296858",
+        "sunway-resort",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.815,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-064",
+      "query": "PJ De Inn",
+      "expected_hotel_id": "osm-node-1524694394",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1524694394",
+        "osm-node-1788346830",
+        "osm-node-2106855829"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.906,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-065",
+      "query": "Prescott Hotel",
+      "expected_hotel_id": "osm-node-1806898389",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1806898389",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.215,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-066",
+      "query": "Pullman Kuching",
+      "expected_hotel_id": "osm-node-2425170472",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2425170472",
+        "osm-node-1718802806",
+        "osm-node-2445479954"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.683,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-067",
+      "query": "Purnama Hotel",
+      "expected_hotel_id": "osm-node-2706193099",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2706193099",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.401,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-068",
+      "query": "Renaissance Kuala Lumpur Hotel",
+      "expected_hotel_id": "osm-node-1231715034",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1231715034",
+        "osm-node-2746692720",
+        "osm-node-1746291484"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.847,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-069",
+      "query": "RH Hotel",
+      "expected_hotel_id": "osm-node-2746692720",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2746692720",
+        "osm-node-1426490464",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.514,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-070",
+      "query": "Royale Chulan Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1770397776",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1770397776",
+        "hilton-kl",
+        "osm-node-1936235342"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.062,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-071",
+      "query": "Rumah Rehat Tapah (Closed)",
+      "expected_hotel_id": "osm-node-1787921715",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1787921715",
+        "osm-node-2647234990",
+        "osm-node-2404396145"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.7,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-072",
+      "query": "Sabah Hotel",
+      "expected_hotel_id": "osm-node-2264436179",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2264436179",
+        "osm-node-2096399217",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.264,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-073",
+      "query": "Sani Hotel",
+      "expected_hotel_id": "osm-node-1812003919",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1812003919",
+        "osm-node-2404396145",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.267,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-074",
+      "query": "Saujana Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1936235342",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1936235342",
+        "google-mandarin-oriental-kuala-lumpur-633be4eca5",
+        "google-shangri-la-kuala-lumpur-f6ac8fa63c"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.112,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-075",
+      "query": "Scuba Junkie Mabul Beach Resort",
+      "expected_hotel_id": "osm-node-1662270313",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1662270313",
+        "osm-node-497185970",
+        "osm-node-2125623080"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.125,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-076",
+      "query": "Seaview",
+      "expected_hotel_id": "osm-node-534058896",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-534058896",
+        "osm-node-2125623080",
+        "osm-node-1633424575"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.52,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-077",
+      "query": "Seemsoon",
+      "expected_hotel_id": "osm-node-2636908359",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2636908359",
+        "osm-node-2098778225",
+        "osm-node-1598668612"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.369,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-078",
+      "query": "SGI Villas Club",
+      "expected_hotel_id": "osm-node-1925003141",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1925003141",
+        "google-hilton-shah-alam-glenmarie-11fa0015c5",
+        "google-shangri-la-kuala-lumpur-f6ac8fa63c"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.779,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-079",
+      "query": "Shangri-La Hotel",
+      "expected_hotel_id": "osm-node-2021291518",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2021291518",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.267,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-080",
+      "query": "Shangri La's Tanjung Aru Resort & Spa",
+      "expected_hotel_id": "osm-node-2094338937",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2094338937",
+        "osm-node-2021291518",
+        "osm-node-1718802806"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.992,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-081",
+      "query": "Sipadan",
+      "expected_hotel_id": "osm-node-1662267922",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1662267922",
+        "sunway-resort",
+        "google-resorts-world-genting-865dc9d4a7"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.594,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-082",
+      "query": "Styles Hotel",
+      "expected_hotel_id": "osm-node-2881137310",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2881137310",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.427,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-083",
+      "query": "Sunrise Village Resort",
+      "expected_hotel_id": "osm-node-2074051042",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2074051042",
+        "sunway-resort",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.38,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-084",
+      "query": "Sutera Sanctuary Lodge",
+      "expected_hotel_id": "osm-node-2115648701",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2115648701",
+        "osm-node-2096399217",
+        "osm-node-1534141175"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.143,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-085",
+      "query": "Swan Garden",
+      "expected_hotel_id": "osm-node-972351749",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-972351749",
+        "osm-node-2610750910",
+        "osm-node-2393752745"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.058,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-086",
+      "query": "Swiss Cottage Tioman",
+      "expected_hotel_id": "osm-node-1978822460",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1978822460",
+        "google-mgm-cotai-28869b498b",
+        "osm-node-1384082371"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.012,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-087",
+      "query": "Tai Pan Hotel",
+      "expected_hotel_id": "osm-node-2404396145",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2404396145",
+        "osm-node-2647234990",
+        "osm-node-1812003919"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.467,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-088",
+      "query": "The Crown Borneo Hotel",
+      "expected_hotel_id": "osm-node-1718983876",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1718983876",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.76,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-089",
+      "query": "The Danna",
+      "expected_hotel_id": "osm-node-1384060911",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1384060911",
+        "osm-node-1384082371",
+        "osm-node-2649602409"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.539,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-090",
+      "query": "The Datai",
+      "expected_hotel_id": "osm-node-1384082371",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1384082371",
+        "osm-node-1384060911",
+        "osm-node-2879770304"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.608,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-091",
+      "query": "The Haven Lakeside Residences",
+      "expected_hotel_id": "osm-node-2649602409",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2649602409",
+        "osm-node-2046950978",
+        "osm-node-2879770304"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.087,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-092",
+      "query": "The Jesselton Hotel",
+      "expected_hotel_id": "osm-node-1613009459",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1613009459",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.899,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-093",
+      "query": "The LimeTree Hotel",
+      "expected_hotel_id": "osm-node-2445479954",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2445479954",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.559,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-094",
+      "query": "The Smokehouse Hotel & Restaurant",
+      "expected_hotel_id": "osm-node-1456699913",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1456699913",
+        "osm-node-417965590",
+        "osm-node-1154464420"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.733,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-095",
+      "query": "The Sterling",
+      "expected_hotel_id": "osm-node-2879770304",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2879770304",
+        "osm-node-2445479954",
+        "osm-node-1613009459"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.522,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-096",
+      "query": "Tune Hotel",
+      "expected_hotel_id": "osm-node-1154464420",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1154464420",
+        "osm-node-2278077113",
+        "osm-node-2419955974"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.183,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-097",
+      "query": "Tune Hotel - Waterfront Kuching",
+      "expected_hotel_id": "osm-node-2278077113",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2278077113",
+        "osm-node-1154464420",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.714,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-098",
+      "query": "Valenza Hotel & Cafe",
+      "expected_hotel_id": "osm-node-2358090879",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2358090879",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.537,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-099",
+      "query": "Watercolours Paradise Resort",
+      "expected_hotel_id": "osm-node-2650480189",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2650480189",
+        "osm-node-1598668612",
+        "sunway-resort"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.712,
+      "pass": "first"
+    },
+    {
+      "case_id": "MY-100",
+      "query": "Wings By Croske",
+      "expected_hotel_id": "osm-node-1496009260",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1496009260",
+        "osm-node-2098778225",
+        "osm-node-2787449912"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.821,
+      "pass": "first"
+    }
+  ],
+  "repeat_cases": [
+    {
+      "case_id": "MY-001",
+      "query": "360 Xpress Citycenter",
+      "expected_hotel_id": "osm-node-2445473960",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2445473960",
+        "grand-hyatt-kl",
+        "traders-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.831,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-002",
+      "query": "8 Days Boutique Hotel",
+      "expected_hotel_id": "osm-node-2419955974",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2419955974",
+        "osm-node-1154464420",
+        "osm-node-2647235055"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.76,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-003",
+      "query": "Abby By The River",
+      "expected_hotel_id": "osm-node-2787449912",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2787449912",
+        "osm-node-1384082371",
+        "osm-node-1384060911"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.805,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-004",
+      "query": "Arang Inn Hotel",
+      "expected_hotel_id": "osm-node-1701046656",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1701046656",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.503,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-005",
+      "query": "Asia City hotel",
+      "expected_hotel_id": "osm-node-2486256331",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2486256331",
+        "osm-node-1746291484",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.565,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-006",
+      "query": "Batang Ai Longhouse Resort, Managed by Hilton",
+      "expected_hotel_id": "osm-node-2098778225",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2098778225",
+        "hilton-kl",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.571,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-007",
+      "query": "Bayview Beach Resort",
+      "expected_hotel_id": "osm-node-2125623080",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2125623080",
+        "osm-node-1662270313",
+        "osm-node-497185970"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.774,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-008",
+      "query": "Bestview Hotel",
+      "expected_hotel_id": "osm-node-1633424575",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1633424575",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.339,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-009",
+      "query": "BlueBell Hotel",
+      "expected_hotel_id": "osm-node-2402982876",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2402982876",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.235,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-010",
+      "query": "Bon Ton Resort",
+      "expected_hotel_id": "osm-node-1327998442",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1327998442",
+        "sunway-resort",
+        "osm-node-2006520307"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.978,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-011",
+      "query": "Borneo Highlands Resort",
+      "expected_hotel_id": "osm-node-2006520307",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2006520307",
+        "osm-node-1822179465",
+        "sunway-resort"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.91,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-012",
+      "query": "Borneo Rainforest Lodge",
+      "expected_hotel_id": "osm-node-2096399217",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2096399217",
+        "osm-node-1801296858",
+        "osm-node-2006520307"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.94,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-013",
+      "query": "Bubu Long Beach Resort",
+      "expected_hotel_id": "osm-node-497185970",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-497185970",
+        "osm-node-1662270313",
+        "osm-node-2125623080"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.976,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-014",
+      "query": "Camellia Budget Hotel",
+      "expected_hotel_id": "osm-node-2392676534",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2392676534",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.657,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-015",
+      "query": "CHAYA Hotel",
+      "expected_hotel_id": "osm-node-2430693043",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2430693043",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.494,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-016",
+      "query": "City Hotel",
+      "expected_hotel_id": "osm-node-1746291484",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1746291484",
+        "osm-node-2486256331",
+        "grand-hyatt-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.333,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-017",
+      "query": "Coral View Island Resort",
+      "expected_hotel_id": "osm-node-2650534249",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2650534249",
+        "osm-node-838084808",
+        "osm-node-1822179465"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.948,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-018",
+      "query": "Corus Paradise Resort",
+      "expected_hotel_id": "osm-node-1598668612",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1598668612",
+        "osm-node-2650480189",
+        "sunway-resort"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.215,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-019",
+      "query": "Cozzi Hotel",
+      "expected_hotel_id": "osm-node-1574199146",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1574199146",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.553,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-020",
+      "query": "Crystal Crown Hotel Petaling Jaya",
+      "expected_hotel_id": "osm-node-1548385513",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1548385513",
+        "osm-node-2647234990",
+        "google-hilton-petaling-jaya-39ec15793a"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.03,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-021",
+      "query": "D'Coconut Lagoon Island Resort",
+      "expected_hotel_id": "osm-node-1822179465",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1822179465",
+        "sunway-resort",
+        "osm-node-2006520307"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.099,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-022",
+      "query": "Damai Puri Resort & Spa",
+      "expected_hotel_id": "osm-node-1718802806",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1718802806",
+        "osm-node-2094338937",
+        "osm-node-1801296858"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.88,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-023",
+      "query": "De'Home Boutique Hotel",
+      "expected_hotel_id": "osm-node-2421375038",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2421375038",
+        "osm-node-1154464420",
+        "osm-node-2647235055"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.722,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-024",
+      "query": "Dragon & Phoenix Hotel",
+      "expected_hotel_id": "osm-node-2627001618",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2627001618",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.641,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-025",
+      "query": "Duta Hotel & Residence",
+      "expected_hotel_id": "osm-node-2046950978",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2046950978",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.812,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-026",
+      "query": "Eagle Bay Hotel",
+      "expected_hotel_id": "osm-node-1803684830",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1803684830",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.507,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-027",
+      "query": "Empire Hotel",
+      "expected_hotel_id": "osm-node-1435125780",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1435125780",
+        "osm-node-2746692720",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.407,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-028",
+      "query": "Fives Hotel",
+      "expected_hotel_id": "osm-node-2746828581",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2746828581",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.244,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-029",
+      "query": "Four Seasons Resort Langkawi",
+      "expected_hotel_id": "osm-node-1803684833",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1803684833",
+        "osm-node-1327998442",
+        "osm-node-1384060911"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.822,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-030",
+      "query": "Fully Inn Hotel",
+      "expected_hotel_id": "osm-node-1561452844",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1561452844",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.51,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-031",
+      "query": "GM Holiday Permai Jaya",
+      "expected_hotel_id": "osm-node-2682789876",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2682789876",
+        "osm-node-2106855829",
+        "osm-node-1548385513"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.822,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-032",
+      "query": "GoldenHill",
+      "expected_hotel_id": "osm-node-2454068885",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2454068885",
+        "osm-node-2393752745",
+        "hilton-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.415,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-033",
+      "query": "Goodhope Hotel",
+      "expected_hotel_id": "osm-node-1645134570",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1645134570",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.372,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-034",
+      "query": "Hard Rock Hotel Penang",
+      "expected_hotel_id": "osm-node-2125621281",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2125621281",
+        "osm-node-2393752745",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.798,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-035",
+      "query": "Holiday Inn Kuala Lumpur Glenmarie",
+      "expected_hotel_id": "osm-node-2106855829",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2106855829",
+        "grand-hyatt-kl",
+        "hilton-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.298,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-036",
+      "query": "Hotel Classic",
+      "expected_hotel_id": "osm-node-1681212497",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1681212497",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.275,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-037",
+      "query": "Hotel Mesra",
+      "expected_hotel_id": "osm-node-417965590",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-417965590",
+        "osm-node-2449096044",
+        "osm-node-2610750910"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.418,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-038",
+      "query": "Hotel Pantai Ria",
+      "expected_hotel_id": "osm-node-2074045763",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2074045763",
+        "osm-node-2393752745",
+        "osm-node-2404396145"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.569,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-039",
+      "query": "Hotel Samudra",
+      "expected_hotel_id": "osm-node-2449096044",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2449096044",
+        "osm-node-417965590",
+        "osm-node-2393752745"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.382,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-040",
+      "query": "Hotel Sepang",
+      "expected_hotel_id": "osm-node-2393752745",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2393752745",
+        "osm-node-2074045763",
+        "osm-node-1812003919"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.473,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-041",
+      "query": "Hotel Sri Garden",
+      "expected_hotel_id": "osm-node-2610750910",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2610750910",
+        "osm-node-417965590",
+        "osm-node-1534141175"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.497,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-042",
+      "query": "Hotel Sri Sutra",
+      "expected_hotel_id": "osm-node-1534141175",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1534141175",
+        "osm-node-417965590",
+        "osm-node-2610750910"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.453,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-043",
+      "query": "Hotel Titiwangsa",
+      "expected_hotel_id": "osm-node-2647325548",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2647325548",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.59,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-044",
+      "query": "Hotel Uptown",
+      "expected_hotel_id": "osm-node-1607341409",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1607341409",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.32,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-045",
+      "query": "Kesedar Inn",
+      "expected_hotel_id": "osm-node-1788346830",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1788346830",
+        "osm-node-2584916441",
+        "osm-node-1701046656"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.743,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-046",
+      "query": "Kinabalu Daya",
+      "expected_hotel_id": "osm-node-2124957462",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2124957462",
+        "osm-node-2486256331",
+        "osm-node-2430693043"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.858,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-047",
+      "query": "Kingwood Hotel",
+      "expected_hotel_id": "osm-node-2169290953",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2169290953",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.374,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-048",
+      "query": "Kong Ming Budget Hotel",
+      "expected_hotel_id": "osm-node-2074037337",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2074037337",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.79,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-049",
+      "query": "Le Méridien Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1635661887",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1635661887",
+        "hilton-kl",
+        "grand-hyatt-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.892,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-050",
+      "query": "Lido Hotel",
+      "expected_hotel_id": "osm-node-417965534",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-417965534",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.594,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-051",
+      "query": "Lintas View Hotel",
+      "expected_hotel_id": "osm-node-2461242749",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2461242749",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.49,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-052",
+      "query": "Malawati Ria Hotel",
+      "expected_hotel_id": "osm-node-1584228137",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1584228137",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.553,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-053",
+      "query": "Mayfair Hotel",
+      "expected_hotel_id": "osm-node-1426490464",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1426490464",
+        "osm-node-2746692720",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.435,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-054",
+      "query": "MH Sentral Sungai Siput",
+      "expected_hotel_id": "osm-node-2609399589",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2609399589",
+        "hilton-kl",
+        "aloft-kl"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.999,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-055",
+      "query": "Mimpi Perhentian",
+      "expected_hotel_id": "osm-node-1724060357",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1724060357",
+        "osm-node-497185970",
+        "osm-node-1822179465"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.947,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-056",
+      "query": "Muara Inn",
+      "expected_hotel_id": "osm-node-2584916441",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2584916441",
+        "osm-node-1788346830",
+        "osm-node-1701046656"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.648,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-057",
+      "query": "Neela House",
+      "expected_hotel_id": "osm-node-2688305792",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2688305792",
+        "osm-node-2402982876",
+        "osm-node-2021291518"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.724,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-058",
+      "query": "NH Hotel",
+      "expected_hotel_id": "osm-node-2647234990",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2647234990",
+        "sunway-resort",
+        "osm-node-1701046656"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.492,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-059",
+      "query": "One One 08 Boutique Hotel",
+      "expected_hotel_id": "osm-node-2647235055",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2647235055",
+        "osm-node-1154464420",
+        "osm-node-2419955974"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.893,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-060",
+      "query": "OYO 1026 Hotel Lutana",
+      "expected_hotel_id": "osm-node-1784328411",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1784328411",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.971,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-061",
+      "query": "Perak Riverside Resort",
+      "expected_hotel_id": "osm-node-2626894833",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2626894833",
+        "sunway-resort",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.765,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-062",
+      "query": "Perhentian Island Resort",
+      "expected_hotel_id": "osm-node-838084808",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-838084808",
+        "osm-node-1822179465",
+        "osm-node-497185970"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.827,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-063",
+      "query": "Permai Rainforest Resort",
+      "expected_hotel_id": "osm-node-1801296858",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1801296858",
+        "sunway-resort",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.833,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-064",
+      "query": "PJ De Inn",
+      "expected_hotel_id": "osm-node-1524694394",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1524694394",
+        "osm-node-1788346830",
+        "osm-node-2106855829"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.928,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-065",
+      "query": "Prescott Hotel",
+      "expected_hotel_id": "osm-node-1806898389",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1806898389",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.442,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-066",
+      "query": "Pullman Kuching",
+      "expected_hotel_id": "osm-node-2425170472",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2425170472",
+        "osm-node-1718802806",
+        "osm-node-2445479954"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.608,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-067",
+      "query": "Purnama Hotel",
+      "expected_hotel_id": "osm-node-2706193099",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2706193099",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.5,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-068",
+      "query": "Renaissance Kuala Lumpur Hotel",
+      "expected_hotel_id": "osm-node-1231715034",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1231715034",
+        "osm-node-2746692720",
+        "osm-node-1746291484"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.716,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-069",
+      "query": "RH Hotel",
+      "expected_hotel_id": "osm-node-2746692720",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2746692720",
+        "osm-node-1426490464",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.163,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-070",
+      "query": "Royale Chulan Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1770397776",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1770397776",
+        "hilton-kl",
+        "osm-node-1936235342"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.932,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-071",
+      "query": "Rumah Rehat Tapah (Closed)",
+      "expected_hotel_id": "osm-node-1787921715",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1787921715",
+        "osm-node-2647234990",
+        "osm-node-2404396145"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.117,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-072",
+      "query": "Sabah Hotel",
+      "expected_hotel_id": "osm-node-2264436179",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2264436179",
+        "osm-node-2096399217",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.338,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-073",
+      "query": "Sani Hotel",
+      "expected_hotel_id": "osm-node-1812003919",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1812003919",
+        "osm-node-2404396145",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.193,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-074",
+      "query": "Saujana Kuala Lumpur",
+      "expected_hotel_id": "osm-node-1936235342",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1936235342",
+        "google-mandarin-oriental-kuala-lumpur-633be4eca5",
+        "google-shangri-la-kuala-lumpur-f6ac8fa63c"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.876,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-075",
+      "query": "Scuba Junkie Mabul Beach Resort",
+      "expected_hotel_id": "osm-node-1662270313",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1662270313",
+        "osm-node-497185970",
+        "osm-node-2125623080"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.257,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-076",
+      "query": "Seaview",
+      "expected_hotel_id": "osm-node-534058896",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-534058896",
+        "osm-node-2125623080",
+        "osm-node-1633424575"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.302,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-077",
+      "query": "Seemsoon",
+      "expected_hotel_id": "osm-node-2636908359",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2636908359",
+        "osm-node-2098778225",
+        "osm-node-1598668612"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.391,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-078",
+      "query": "SGI Villas Club",
+      "expected_hotel_id": "osm-node-1925003141",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1925003141",
+        "google-hilton-shah-alam-glenmarie-11fa0015c5",
+        "google-shangri-la-kuala-lumpur-f6ac8fa63c"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.504,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-079",
+      "query": "Shangri-La Hotel",
+      "expected_hotel_id": "osm-node-2021291518",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2021291518",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.569,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-080",
+      "query": "Shangri La's Tanjung Aru Resort & Spa",
+      "expected_hotel_id": "osm-node-2094338937",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2094338937",
+        "osm-node-2021291518",
+        "osm-node-1718802806"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.349,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-081",
+      "query": "Sipadan",
+      "expected_hotel_id": "osm-node-1662267922",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1662267922",
+        "sunway-resort",
+        "google-resorts-world-genting-865dc9d4a7"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.3,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-082",
+      "query": "Styles Hotel",
+      "expected_hotel_id": "osm-node-2881137310",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2881137310",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.571,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-083",
+      "query": "Sunrise Village Resort",
+      "expected_hotel_id": "osm-node-2074051042",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2074051042",
+        "sunway-resort",
+        "osm-node-1327998442"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.626,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-084",
+      "query": "Sutera Sanctuary Lodge",
+      "expected_hotel_id": "osm-node-2115648701",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2115648701",
+        "osm-node-2096399217",
+        "osm-node-1534141175"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.808,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-085",
+      "query": "Swan Garden",
+      "expected_hotel_id": "osm-node-972351749",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-972351749",
+        "osm-node-2610750910",
+        "osm-node-2393752745"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.685,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-086",
+      "query": "Swiss Cottage Tioman",
+      "expected_hotel_id": "osm-node-1978822460",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1978822460",
+        "google-mgm-cotai-28869b498b",
+        "osm-node-1384082371"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.741,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-087",
+      "query": "Tai Pan Hotel",
+      "expected_hotel_id": "osm-node-2404396145",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2404396145",
+        "osm-node-2647234990",
+        "osm-node-1812003919"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.508,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-088",
+      "query": "The Crown Borneo Hotel",
+      "expected_hotel_id": "osm-node-1718983876",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1718983876",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.472,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-089",
+      "query": "The Danna",
+      "expected_hotel_id": "osm-node-1384060911",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1384060911",
+        "osm-node-1384082371",
+        "osm-node-2649602409"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.384,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-090",
+      "query": "The Datai",
+      "expected_hotel_id": "osm-node-1384082371",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1384082371",
+        "osm-node-1384060911",
+        "osm-node-2879770304"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.508,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-091",
+      "query": "The Haven Lakeside Residences",
+      "expected_hotel_id": "osm-node-2649602409",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2649602409",
+        "osm-node-2046950978",
+        "osm-node-2879770304"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.881,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-092",
+      "query": "The Jesselton Hotel",
+      "expected_hotel_id": "osm-node-1613009459",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1613009459",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.455,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-093",
+      "query": "The LimeTree Hotel",
+      "expected_hotel_id": "osm-node-2445479954",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2445479954",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.432,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-094",
+      "query": "The Smokehouse Hotel & Restaurant",
+      "expected_hotel_id": "osm-node-1456699913",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1456699913",
+        "osm-node-417965590",
+        "osm-node-1154464420"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.783,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-095",
+      "query": "The Sterling",
+      "expected_hotel_id": "osm-node-2879770304",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2879770304",
+        "osm-node-2445479954",
+        "osm-node-1613009459"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.603,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-096",
+      "query": "Tune Hotel",
+      "expected_hotel_id": "osm-node-1154464420",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1154464420",
+        "osm-node-2278077113",
+        "osm-node-2419955974"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 6.129,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-097",
+      "query": "Tune Hotel - Waterfront Kuching",
+      "expected_hotel_id": "osm-node-2278077113",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2278077113",
+        "osm-node-1154464420",
+        "osm-node-2647234990"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.266,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-098",
+      "query": "Valenza Hotel & Cafe",
+      "expected_hotel_id": "osm-node-2358090879",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2358090879",
+        "osm-node-2647234990",
+        "osm-node-2746692720"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.495,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-099",
+      "query": "Watercolours Paradise Resort",
+      "expected_hotel_id": "osm-node-2650480189",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-2650480189",
+        "osm-node-1598668612",
+        "sunway-resort"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.389,
+      "pass": "repeat"
+    },
+    {
+      "case_id": "MY-100",
+      "query": "Wings By Croske",
+      "expected_hotel_id": "osm-node-1496009260",
+      "status_code": 200,
+      "result_source": "local_catalog",
+      "top_1_correct": true,
+      "top_3_correct": true,
+      "returned_ids": [
+        "osm-node-1496009260",
+        "osm-node-2098778225",
+        "osm-node-2787449912"
+      ],
+      "top_match_confidence": 0.99,
+      "latency_ms": 7.347,
+      "pass": "repeat"
+    }
+  ]
+}

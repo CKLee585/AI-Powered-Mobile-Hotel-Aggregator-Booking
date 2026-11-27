@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -8,9 +10,11 @@ import '../../search/domain/hotel_candidate.dart';
 import '../domain/visual_search_repository.dart';
 
 class CameraSearchPage extends StatefulWidget {
-  const CameraSearchPage({super.key, required this.repository});
+  const CameraSearchPage(
+      {super.key, required this.repository, this.filters = const {}});
 
   final VisualSearchRepository repository;
+  final Set<String> filters;
 
   @override
   State<CameraSearchPage> createState() => _CameraSearchPageState();
@@ -24,8 +28,15 @@ class _CameraSearchPageState extends State<CameraSearchPage>
   int _cameraIndex = 0;
   bool _isInitializing = true;
   bool _isProcessing = false;
+  bool _isSelectingImage = false;
+  bool _appActive = true;
   bool _flashEnabled = false;
   String? _cameraError;
+  int _cameraGeneration = 0;
+  Future<void> _cameraWork = Future<void>.value();
+
+  bool get _canPreview =>
+      mounted && _appActive && !_isSelectingImage && !_isProcessing;
 
   @override
   void initState() {
@@ -36,27 +47,53 @@ class _CameraSearchPageState extends State<CameraSearchPage>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final controller = _cameraController;
-    if (controller == null || !controller.value.isInitialized) return;
-
-    if (state == AppLifecycleState.inactive) {
-      controller.dispose();
-      _cameraController = null;
-    } else if (state == AppLifecycleState.resumed) {
-      _initializeCamera(cameraIndex: _cameraIndex);
+    _appActive = state == AppLifecycleState.resumed;
+    if (_appActive) {
+      unawaited(_initializeCamera(cameraIndex: _cameraIndex));
+    } else {
+      unawaited(_releaseCamera());
     }
   }
 
-  Future<void> _initializeCamera({int cameraIndex = 0}) async {
-    if (mounted) {
-      setState(() {
-        _isInitializing = true;
-        _cameraError = null;
-      });
+  Future<void> _releaseCamera() {
+    ++_cameraGeneration;
+    final controller = _cameraController;
+    _cameraController = null;
+    if (mounted) setState(() => _isInitializing = false);
+    _cameraWork = _cameraWork.then((_) => _disposeController(controller));
+    return _cameraWork;
+  }
+
+  Future<void> _disposeController(CameraController? controller) async {
+    try {
+      await controller?.dispose();
+    } on Exception {
+      // The OS may already have closed the camera while the app was inactive.
     }
+  }
+
+  Future<void> _initializeCamera({int cameraIndex = 0}) {
+    if (!_canPreview) return Future<void>.value();
+    final generation = ++_cameraGeneration;
+    setState(() {
+      _isInitializing = true;
+      _cameraError = null;
+    });
+    // Serialize native camera changes; discard initialization completed after
+    // a lifecycle change instead of retaining a second camera session.
+    _cameraWork = _cameraWork.then(
+      (_) => _openCamera(cameraIndex, generation),
+    );
+    return _cameraWork;
+  }
+
+  Future<void> _openCamera(int cameraIndex, int generation) async {
+    if (!_canPreview || generation != _cameraGeneration) return;
+    CameraController? controller;
 
     try {
       final cameras = await availableCameras();
+      if (!_canPreview || generation != _cameraGeneration) return;
       if (cameras.isEmpty) {
         throw CameraException(
           'no_camera',
@@ -68,37 +105,38 @@ class _CameraSearchPageState extends State<CameraSearchPage>
       _cameraIndex = cameraIndex.clamp(0, cameras.length - 1);
       final previousController = _cameraController;
       _cameraController = null;
-      await previousController?.dispose();
+      await _disposeController(previousController);
 
-      final controller = CameraController(
+      controller = CameraController(
         cameras[_cameraIndex],
         ResolutionPreset.medium,
         enableAudio: false,
         imageFormatGroup: ImageFormatGroup.jpeg,
       );
       await controller.initialize();
-      if (!mounted) {
-        await controller.dispose();
-        return;
-      }
+      if (!_canPreview || generation != _cameraGeneration) return;
 
       setState(() {
         _cameraController = controller;
         _isInitializing = false;
+        _flashEnabled = false;
       });
+      controller = null;
     } on CameraException catch (error) {
-      if (!mounted) return;
+      if (!mounted || generation != _cameraGeneration) return;
       setState(() {
         _isInitializing = false;
         _cameraError = _friendlyCameraError(error);
       });
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || generation != _cameraGeneration) return;
       setState(() {
         _isInitializing = false;
         _cameraError =
             'The camera could not start. Use a stored image instead.';
       });
+    } finally {
+      await _disposeController(controller);
     }
   }
 
@@ -112,45 +150,82 @@ class _CameraSearchPageState extends State<CameraSearchPage>
   }
 
   Future<void> _captureImage() async {
+    if (_isSelectingImage || _isProcessing) return;
     final controller = _cameraController;
     if (controller == null || !controller.value.isInitialized) {
       await _useSystemCamera();
       return;
     }
 
+    setState(() => _isSelectingImage = true);
     try {
       final image = await controller.takePicture();
+      if (!mounted) return;
       await _processImage(image, CandidateSource.camera);
     } on CameraException {
+      if (!mounted) return;
+      setState(() => _isSelectingImage = false);
       await _useSystemCamera();
+    } finally {
+      if (mounted) {
+        setState(() => _isSelectingImage = false);
+        if (_cameraController == null) {
+          unawaited(_initializeCamera(cameraIndex: _cameraIndex));
+        }
+      }
     }
   }
 
-  Future<void> _useSystemCamera() async {
-    final image = await _imagePicker.pickImage(
-      source: ImageSource.camera,
-      maxWidth: 1800,
-      imageQuality: 88,
-    );
-    if (image != null) {
-      await _processImage(image, CandidateSource.camera);
-    }
-  }
+  Future<void> _useSystemCamera() => _selectImage(ImageSource.camera);
 
-  Future<void> _pickFromGallery() async {
-    final image = await _imagePicker.pickImage(
-      source: ImageSource.gallery,
-      maxWidth: 1800,
-      imageQuality: 88,
-    );
-    if (image != null) {
-      await _processImage(image, CandidateSource.gallery);
+  Future<void> _pickFromGallery() => _selectImage(ImageSource.gallery);
+
+  Future<void> _selectImage(ImageSource source) async {
+    if (_isSelectingImage || _isProcessing) return;
+    setState(() => _isSelectingImage = true);
+    try {
+      await _releaseCamera();
+      if (!mounted) return;
+      final image = await _imagePicker.pickImage(
+        source: source,
+        maxWidth: 1800,
+        maxHeight: 1800,
+        imageQuality: 88,
+      );
+      if (!mounted || image == null) return;
+      await _processImage(
+        image,
+        source == ImageSource.camera
+            ? CandidateSource.camera
+            : CandidateSource.gallery,
+      );
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content:
+                  Text('The image picker could not open. Please try again.')),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _isSelectingImage = false);
+        unawaited(_initializeCamera(cameraIndex: _cameraIndex));
+      }
     }
   }
 
   Future<void> _processImage(XFile image, CandidateSource source) async {
+    if (!mounted || _isProcessing) return;
     setState(() => _isProcessing = true);
     try {
+      await _releaseCamera();
+      if (!mounted) return;
+      if (await image.length() > 6 * 1024 * 1024) {
+        throw const VisualSearchException(
+          'The selected image is too large. Choose an image smaller than 6 MB.',
+        );
+      }
       final imageBytes = await image.readAsBytes();
       final result = await widget.repository.searchImage(
         imageBytes,
@@ -163,22 +238,26 @@ class _CameraSearchPageState extends State<CameraSearchPage>
           'No hotel candidates matched this image. Try a closer signboard photo.',
         );
       }
-      setState(() => _isProcessing = false);
-
       await Navigator.of(context).pushNamed(
         AppRoutes.candidates,
         arguments: CandidatePageArguments.image(
           source: source,
           candidates: result.candidates,
+          filters: widget.filters,
           detectedClues: result.detectedClues,
           recognitionSource: result.recognitionSource,
+          detectedLocation: result.detectedLocation,
+          detectedRegionCode: result.detectedRegionCode,
+          locationEvidenceSource: result.locationEvidenceSource,
         ),
       );
     } on VisualSearchException catch (error) {
       if (!mounted) return;
       setState(() => _isProcessing = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.userMessage)),
+      await _showImageSearchFailure(
+        error,
+        image: image,
+        source: source,
       );
     } catch (_) {
       if (!mounted) return;
@@ -188,6 +267,44 @@ class _CameraSearchPageState extends State<CameraSearchPage>
           content: Text('The selected image could not be analyzed.'),
         ),
       );
+    } finally {
+      if (mounted) setState(() => _isProcessing = false);
+    }
+  }
+
+  Future<void> _showImageSearchFailure(
+    VisualSearchException error, {
+    required XFile image,
+    required CandidateSource source,
+  }) async {
+    final action = await showDialog<_ImageFailureAction>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        icon: const Icon(Icons.cloud_off_outlined),
+        title: const Text('Image search unavailable'),
+        content: Text(error.userMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(
+              _ImageFailureAction.textSearch,
+            ),
+            child: const Text('Use text search'),
+          ),
+          FilledButton.icon(
+            onPressed: () => Navigator.of(dialogContext).pop(
+              _ImageFailureAction.retry,
+            ),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Retry'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (action == _ImageFailureAction.retry) {
+      await _processImage(image, source);
+    } else if (action == _ImageFailureAction.textSearch) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
     }
   }
 
@@ -195,12 +312,24 @@ class _CameraSearchPageState extends State<CameraSearchPage>
     final controller = _cameraController;
     if (controller == null || !controller.value.isInitialized) return;
     final nextValue = !_flashEnabled;
-    await controller.setFlashMode(nextValue ? FlashMode.torch : FlashMode.off);
-    if (mounted) setState(() => _flashEnabled = nextValue);
+    try {
+      await controller
+          .setFlashMode(nextValue ? FlashMode.torch : FlashMode.off);
+      if (mounted && controller == _cameraController) {
+        setState(() => _flashEnabled = nextValue);
+      }
+    } on CameraException {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+              content: Text('Flash is not available on this camera.')),
+        );
+      }
+    }
   }
 
   Future<void> _switchCamera() async {
-    if (_cameras.length < 2) return;
+    if (_cameras.length < 2 || _isInitializing || !_canPreview) return;
     final nextIndex = (_cameraIndex + 1) % _cameras.length;
     await _initializeCamera(cameraIndex: nextIndex);
   }
@@ -208,7 +337,10 @@ class _CameraSearchPageState extends State<CameraSearchPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _cameraController?.dispose();
+    ++_cameraGeneration;
+    final controller = _cameraController;
+    _cameraController = null;
+    _cameraWork = _cameraWork.then((_) => _disposeController(controller));
     super.dispose();
   }
 
@@ -254,7 +386,7 @@ class _CameraSearchPageState extends State<CameraSearchPage>
             child: Align(
               alignment: Alignment.bottomCenter,
               child: Container(
-                color: Colors.black.withValues(alpha: 0.72),
+                color: Colors.black.withValues(alpha: 0.55),
                 padding: const EdgeInsets.fromLTRB(28, 14, 28, 24),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -268,7 +400,11 @@ class _CameraSearchPageState extends State<CameraSearchPage>
                       button: true,
                       label: 'Capture hotel image',
                       child: InkResponse(
-                        onTap: _isProcessing ? null : _captureImage,
+                        onTap: _isProcessing ||
+                                _isSelectingImage ||
+                                _isInitializing
+                            ? null
+                            : _captureImage,
                         radius: 42,
                         child: Container(
                           width: 74,
@@ -280,7 +416,7 @@ class _CameraSearchPageState extends State<CameraSearchPage>
                           ),
                           child: Container(
                             decoration: const BoxDecoration(
-                              color: Color(0xFF1769E0),
+                              color: Color(0xFF2563FF),
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -332,6 +468,8 @@ class _CameraSearchPageState extends State<CameraSearchPage>
     );
   }
 }
+
+enum _ImageFailureAction { retry, textSearch }
 
 class _CameraSurface extends StatelessWidget {
   const _CameraSurface({
@@ -411,21 +549,27 @@ class _ViewfinderOverlay extends StatelessWidget {
                   width: 286,
                   height: 340,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.white, width: 2),
-                    borderRadius: BorderRadius.circular(8),
+                    border:
+                        Border.all(color: const Color(0xFF2563FF), width: 3),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 32),
-                  child: Text(
+                Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 32),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.92),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: const Text(
                     'Align the hotel name or signboard text inside the frame.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFF102A43),
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      shadows: [Shadow(blurRadius: 4, color: Colors.black)],
                     ),
                   ),
                 ),

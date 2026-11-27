@@ -22,7 +22,7 @@ def test_sqlite_database_has_valid_relations_and_expected_fixture_counts() -> No
     with connect() as connection:
         assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
-        assert connection.execute("SELECT COUNT(*) FROM hotels").fetchone()[0] == 5
+        assert connection.execute("SELECT COUNT(*) FROM hotels").fetchone()[0] == 105
         assert (
             connection.execute("SELECT COUNT(*) FROM provider_offers").fetchone()[0]
             == 15
@@ -64,21 +64,30 @@ def test_catalog_reads_canonical_names_aliases_and_offers_from_sqlite() -> None:
         "Kuala Lumpur City Centre, Kuala Lumpur"
     )
 
-    offers = catalog.offers_for("sunway-resort")
-    assert [offer.provider for offer in offers] == [
+    with connect() as connection:
+        offers = connection.execute(
+            """
+            SELECT provider, price_per_night, is_mock
+            FROM provider_offers
+            WHERE hotel_id = ?
+            ORDER BY price_per_night ASC, provider ASC
+            """,
+            ("sunway-resort",),
+        ).fetchall()
+    assert [offer["provider"] for offer in offers] == [
         "Agoda",
         "Booking.com",
         "Trip.com",
     ]
-    assert offers[0].price_per_night == 420
-    assert all(offer.is_mock for offer in offers)
+    assert offers[0]["price_per_night"] == 420
+    assert all(offer["is_mock"] for offer in offers)
 
 
 def test_cleaning_report_records_each_removed_duplicate() -> None:
     report = json.loads(CLEANING_REPORT_PATH.read_text(encoding="utf-8"))
 
-    assert report["hotels"]["raw_rows"] == 6
-    assert report["hotels"]["canonical_rows"] == 5
+    assert report["hotels"]["raw_rows"] == 106
+    assert report["hotels"]["canonical_rows"] == 105
     assert report["hotels"]["duplicates_removed"] == 1
     assert report["provider_offers"]["raw_rows"] == 16
     assert report["provider_offers"]["clean_rows"] == 15

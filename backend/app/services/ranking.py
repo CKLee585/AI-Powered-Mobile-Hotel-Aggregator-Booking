@@ -11,9 +11,9 @@ from app.services.places import PlaceCandidate
 
 
 class RankingService:
-    """Deterministic Week 3 ranking that can later wrap live providers."""
+    """Deterministic hotel ranking for text and Cloud Vision evidence."""
 
-    ranking_version = "week3-rapidfuzz-places-v3"
+    ranking_version = "week5-identity-first-vision-v6"
 
     def __init__(self, catalog: HotelCatalog) -> None:
         self._catalog = catalog
@@ -95,19 +95,35 @@ class RankingService:
             for text in searchable_texts
         )
 
+    def rank_cached_visual(
+        self, matches: Sequence[CachedHotelMatch], limit: int
+    ) -> list[HotelCandidate]:
+        # These values are already evidence scores. Text-search boosting would
+        # turn a weak 0.60 image match into a misleading 0.89 score.
+        return [
+            _to_candidate(match.hotel, match.query_relevance)
+            for match in sorted(
+                matches, key=lambda item: item.query_relevance, reverse=True
+            )
+        ][:limit]
+
     def rank_visual_candidates(
         self,
         visual_hints: list[str],
         limit: int,
         place_candidates: Sequence[PlaceCandidate] = (),
     ) -> list[HotelCandidate]:
-        normalized_hints = tuple(
+        individual_hints = tuple(
             dict.fromkeys(
                 hint
                 for hint in map(_normalize, visual_hints)
                 if _is_informative_visual_hint(hint)
             )
         )
+        combined_hint = " ".join(individual_hints[:6])[:240]
+        normalized_hints = individual_hints
+        if len(individual_hints) > 1 and combined_hint not in individual_hints:
+            normalized_hints = (*individual_hints, combined_hint)
         if not normalized_hints:
             return []
 
@@ -128,7 +144,11 @@ class RankingService:
                 ),
                 reverse=True,
             )
-            weights = (0.70, 0.20, 0.10)
+            # A brand word is useful, but supporting OCR lines such as the city
+            # and district must carry enough weight to separate same-brand
+            # hotels. The strongest clue remains dominant while the next two
+            # clues provide 40% of the identity evidence.
+            weights = (0.60, 0.25, 0.15)
             selected_scores = hint_scores[: len(weights)]
             selected_weights = weights[: len(selected_scores)]
             similarity = sum(
@@ -136,6 +156,14 @@ class RankingService:
                 for score, weight in zip(selected_scores, selected_weights)
             ) / sum(selected_weights)
             local_confidence = min(0.22 + (0.74 * (similarity / 100)), 0.96)
+            if any(
+                hint == hotel_text
+                for hint in individual_hints
+                for hotel_text in hotel_texts
+            ):
+                # A complete signboard identity must outrank hotels that only
+                # accumulate partial matches from several unrelated clues.
+                local_confidence = 0.99
             if not _has_primary_name_evidence(normalized_hints, hotel):
                 local_confidence = min(local_confidence, 0.68)
             if _contains_non_hotel_landmark_clue(normalized_hints):
@@ -241,16 +269,25 @@ def _rapidfuzz_similarity(query: str, candidate: str) -> float:
 
 
 def _is_informative_visual_hint(hint: str) -> bool:
-    distinctive_hint = _strip_visual_generic_tokens(hint)
-    return len(distinctive_hint) >= 3 and not distinctive_hint.isdigit()
+    # Keep location lines such as "Kuala Lumpur" because they disambiguate two
+    # hotels from the same brand. Location-only input is still rejected later
+    # by the primary-name-evidence check.
+    return len(hint) >= 3 and not hint.isdigit()
 
 
 def _visual_similarity(hint: str, candidate: str) -> float:
+    full_score = max(
+        fuzz.ratio(hint, candidate),
+        fuzz.WRatio(hint, candidate),
+        fuzz.token_set_ratio(hint, candidate),
+        Levenshtein.normalized_similarity(hint, candidate) * 100,
+    )
     distinctive_hint = _strip_visual_generic_tokens(hint)
     distinctive_candidate = _strip_visual_generic_tokens(candidate)
     if not distinctive_hint or not distinctive_candidate:
-        return 0
-    return max(
+        return full_score
+
+    distinctive_score = max(
         fuzz.ratio(distinctive_hint, distinctive_candidate),
         fuzz.WRatio(distinctive_hint, distinctive_candidate),
         fuzz.token_set_ratio(distinctive_hint, distinctive_candidate),
@@ -260,6 +297,11 @@ def _visual_similarity(hint: str, candidate: str) -> float:
         )
         * 100,
     )
+    # Generic-word removal helps OCR text such as "Sunway Resort Hotel", but
+    # it must not erase location evidence and make every property in the same
+    # brand look identical. A stripped score can improve the full-text score by
+    # only a small amount; the original hotel and city words remain decisive.
+    return max(full_score, min(distinctive_score, full_score + 12))
 
 
 def _strip_visual_generic_tokens(value: str) -> str:
@@ -286,9 +328,7 @@ def _strip_visual_generic_tokens(value: str) -> str:
         "stesen",
         "welcome",
     }
-    return " ".join(
-        token for token in value.split() if token not in generic_tokens
-    )
+    return " ".join(token for token in value.split() if token not in generic_tokens)
 
 
 def _has_primary_name_evidence(
@@ -321,11 +361,7 @@ def _has_primary_name_evidence(
 
 
 def _contains_non_hotel_landmark_clue(normalized_hints: Sequence[str]) -> bool:
-    tokens = {
-        token
-        for hint in normalized_hints
-        for token in hint.split()
-    }
+    tokens = {token for hint in normalized_hints for token in hint.split()}
     hotel_type_tokens = {
         "hostel",
         "hotel",

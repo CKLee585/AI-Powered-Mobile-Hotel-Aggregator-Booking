@@ -12,7 +12,7 @@ Flutter Android app
   -> FastAPI security and orchestration boundary
      -> local SQLite catalogue and RapidFuzz ranking
      -> Google Places adapter for optional place enrichment
-     -> Google Cloud Vision for image text, landmark, and logo evidence
+     -> Google Cloud Vision for text, landmark, logo, and Web evidence
 ```
 
 The Flutter app never stores Google credentials. Image recognition is sent to
@@ -43,6 +43,7 @@ recognition evidence and ranked hotel candidates needed by the app.
 | Change Google Cloud Vision handling | `backend/app/services/vision.py` |
 | Change Google Places handling | `backend/app/services/places.py` |
 | Change curated hotel or offer records | `backend/app/data/raw/`, then run `backend/scripts/prepare_dataset.py` |
+| Regenerate and test the Malaysian 100-hotel local fixture | `backend/scripts/prepare_malaysia_hotel_fixture.py`, then `backend/scripts/evaluate_malaysia_100_hotels.py` |
 | Add a Flutter regression test | `mobile_app/test/<feature>/` |
 | Add a backend regression test | `backend/tests/<area>/` |
 
@@ -66,6 +67,33 @@ Text search uses the controlled local catalogue by default. Camera and gallery
 search always use the backend because Google Cloud credentials must remain
 outside the mobile application. Detailed setup is provided in the two module
 READMEs linked above.
+
+The local catalogue includes a traceable 100-hotel Malaysian fixture for
+repeat-search testing. Running
+`backend/scripts/evaluate_malaysia_100_hotels.py` verifies all records twice
+through the FastAPI route and confirms that this controlled test does not call
+Google Places. Google Cloud Vision is still used, and may incur cost, when a
+user submits a new camera or gallery image.
+
+## Oxion AI coding assistant
+
+Oxion AI is configured for Kilo Code through [`.kilo/kilo.json`](.kilo/kilo.json).
+It is a development assistant for reading and editing this repository; it does
+not replace Google Cloud Vision in the app's camera and gallery search flow.
+
+To finish the private setup:
+
+1. Revoke any Oxion key that was previously displayed in terminal history, and
+   create a replacement key with only `models:read` and `inference` access.
+2. Open Kilo Code in VS Code, select **Settings**, then **Providers**.
+3. Open **Oxion AI** and enter the replacement API key. Never paste the key into
+   this repository, a committed `.env` file, a screenshot, or a chat message.
+4. Confirm that the selected model is `Oxion AI / DeepSeek V4 Flash`.
+5. Test the connection with a read-only prompt such as: "Read the README and
+   summarize the herewego architecture without changing any files."
+
+The project configuration contains only the public Oxion endpoint and model
+identifier. Kilo stores the API credential separately from the Git repository.
 
 ## Source and generated files
 

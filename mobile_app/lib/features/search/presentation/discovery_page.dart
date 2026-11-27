@@ -5,6 +5,7 @@ import '../../../app/app.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../candidates/presentation/candidate_confirmation_page.dart';
 import '../domain/hotel_repository.dart';
+import '../domain/stay_filters.dart';
 
 class DiscoveryPage extends StatefulWidget {
   const DiscoveryPage({super.key, required this.repository});
@@ -16,14 +17,6 @@ class DiscoveryPage extends StatefulWidget {
 }
 
 class _DiscoveryPageState extends State<DiscoveryPage> {
-  static const _filters = <String>[
-    'Clean rooms',
-    'Quiet rooms',
-    'Family-friendly',
-    'Non-smoking',
-    'Budget-friendly',
-  ];
-
   final _searchController = TextEditingController();
   final _selectedFilters = <String>{};
   bool _isSearching = false;
@@ -50,10 +43,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
     FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _isSearching = true);
     try {
-      final candidates = await widget.repository.searchHotels(
-        query,
-        requiredTags: _selectedFilters,
-      );
+      final candidates = await widget.repository.searchHotels(query);
       if (!mounted) return;
       setState(() => _isSearching = false);
 
@@ -61,7 +51,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'No hotels match all selected filters. Remove one filter and try again.',
+              'No matching hotel found. Try another name or destination.',
             ),
           ),
         );
@@ -73,6 +63,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
         arguments: CandidatePageArguments.text(
           query: query,
           candidates: candidates,
+          filters: Set.of(_selectedFilters),
         ),
       );
     } on HotelRepositoryException catch (error) {
@@ -103,8 +94,19 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
       );
       return;
     }
-    Navigator.of(context).pushNamed(AppRoutes.cameraSearch);
+    Navigator.of(context)
+        .pushNamed(AppRoutes.cameraSearch, arguments: Set.of(_selectedFilters));
   }
+
+  static const _filterIcons = <String, IconData>{
+    'Clean rooms': Icons.cleaning_services_outlined,
+    'Quiet rooms': Icons.volume_off_outlined,
+    'Family-friendly': Icons.family_restroom,
+    'Safety/Secure': Icons.shield_outlined,
+    'Non-smoking': Icons.smoke_free,
+    'Budget-friendly': Icons.savings_outlined,
+    'Free Wi-Fi': Icons.wifi,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -114,45 +116,32 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
           'herewego',
           style: TextStyle(fontWeight: FontWeight.w800),
         ),
-        actions: [
-          IconButton(
-            tooltip: 'Saved hotels',
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Saved hotels are planned next.')),
-            ),
-            icon: const Icon(Icons.bookmark_outline),
-          ),
-          const SizedBox(width: 8),
-        ],
       ),
       body: SafeArea(
         child: ListView(
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
           children: [
             Text(
-              'Find the right hotel with clearer evidence.',
+              'Where to next?',
               style: Theme.of(context).textTheme.headlineSmall,
             ),
-            const SizedBox(height: 8),
-            Text(
-              'Search by name or destination, or scan readable text on a hotel signboard.',
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 16),
             TextField(
               key: const Key('hotelSearchField'),
               controller: _searchController,
               textInputAction: TextInputAction.search,
               onSubmitted: (_) => _search(),
               decoration: InputDecoration(
-                labelText: 'Hotel name, destination, or keyword',
-                hintText: 'Example: Sunway Resort Hotel',
+                hintText: 'Search hotel name, city, or landmark...',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  tooltip: 'Open camera-assisted search',
-                  onPressed: _openCameraSearch,
-                  icon: const Icon(Icons.photo_camera_outlined),
+                suffixIcon: Padding(
+                  padding: const EdgeInsets.all(6),
+                  child: IconButton.filled(
+                    tooltip: 'Open camera-assisted search',
+                    onPressed: _openCameraSearch,
+                    icon: const Icon(Icons.photo_camera, size: 20),
+                  ),
                 ),
               ),
             ),
@@ -176,18 +165,18 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
               'Stay-quality filters',
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            const SizedBox(height: 4),
-            Text(
-              'Select the practical needs that matter for this stay.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: _filters.map((filter) {
+              children: stayFilterKeys.keys.map((filter) {
                 final selected = _selectedFilters.contains(filter);
                 return FilterChip(
+                  avatar: Icon(
+                    _filterIcons[filter] ?? Icons.check_circle_outline,
+                    size: 18,
+                    color: selected ? Colors.white : AppTheme.brandBlue,
+                  ),
                   label: Text(filter),
                   selected: selected,
                   onSelected: (value) {
@@ -203,36 +192,35 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
               }).toList(growable: false),
             ),
             const SizedBox(height: 28),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(
-                      Icons.verified_user_outlined,
-                      color: AppTheme.green,
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppTheme.softBlue,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFFD6DAEE)),
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Icon(Icons.auto_awesome, color: AppTheme.brandBlue),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'How herewego helps',
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Identify a hotel by text or camera, compare provider offers and check review evidence. Booking and payment stay with the provider.',
+                          style: Theme.of(context).textTheme.bodyMedium,
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Decision support only',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            'herewego compares information and review evidence. '
-                            'Booking and payment remain on the provider platform.',
-                            style: Theme.of(context).textTheme.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ],

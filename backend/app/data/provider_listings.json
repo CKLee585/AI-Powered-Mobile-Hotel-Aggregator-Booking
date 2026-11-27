@@ -1,0 +1,27 @@
+{
+  "sunway-resort": {
+    "booking": "https://www.booking.com/hotel/my/sunway-resort-hotel-spa.html",
+    "agoda": "https://www.agoda.com/sunway-resort-hotel-spa/hotel/kuala-lumpur-my.html",
+    "trip": "https://www.trip.com/hotels/subang-jaya-hotel-detail-993737/sunway-resort-hotel-and-spa-petaling-jaya-kuala-lumpur/"
+  },
+  "grand-hyatt-kl": {
+    "booking": "https://www.booking.com/hotel/my/grand-hyatt-kuala-kumpur.html",
+    "agoda": "https://www.agoda.com/grand-hyatt-kuala-lumpur-hotel/hotel/kuala-lumpur-my.html",
+    "trip": "https://www.trip.com/hotels/kuala-lumpur-hotel-detail-699766/grand-hyatt-kuala-lumpur/"
+  },
+  "traders-kl": {
+    "booking": "https://www.booking.com/hotel/my/traders-kuala-lumpur.html",
+    "agoda": "https://www.agoda.com/ms-my/traders-hotel-kuala-lumpur_5/hotel/all/kuala-lumpur-my.html",
+    "trip": "https://www.trip.com/hotels/kuala-lumpur-hotel-detail-994074/traders-hotel-kuala-lumpur/"
+  },
+  "hilton-kl": {
+    "booking": "https://www.booking.com/hotel/my/hilton-kuala-lumpur.html",
+    "agoda": "https://www.agoda.com/hilton-kuala-lumpur_11/hotel/kuala-lumpur-my.html",
+    "trip": "https://www.trip.com/hotels/kuala-lumpur-hotel-detail-1549235/hilton-kuala-lumpur/"
+  },
+  "aloft-kl": {
+    "booking": "https://www.booking.com/hotel/my/aloft-kuala-lumpur-sentral.html",
+    "agoda": "https://www.agoda.com/aloft-kuala-lumpur-sentral_14/hotel/kuala-lumpur-my.html",
+    "trip": "https://www.trip.com/hotels/kuala-lumpur-hotel-detail-992942/aloft-kuala-lumpur-sentral/"
+  }
+}

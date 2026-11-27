@@ -10,9 +10,31 @@ class Settings(BaseSettings):
     """Environment-backed settings kept outside the Flutter application."""
 
     app_name: str = "herewego API"
+    o2_bundle: Path | None = None
     environment: Literal["development", "test", "production"] = "development"
     data_mode: Literal["mock", "live"] = "mock"
     places_mode: Literal["mock", "google"] = "mock"
+    hotel_rates_source: Literal["partner", "serpapi"] = "partner"
+    serpapi_api_key: SecretStr | None = None
+    serpapi_timeout_seconds: float = Field(default=15, gt=0, le=30)
+    serpapi_cache_seconds: int = Field(default=900, ge=0, le=3600)
+    booking_affiliate_id: str = ""
+    booking_token: SecretStr | None = None
+    booking_sandbox: bool = False
+    agoda_site_id: str = ""
+    agoda_key: SecretStr | None = None
+    agoda_endpoint: str = ""
+    trip_aid: int | None = None
+    trip_sid: int | None = None
+    trip_icode: SecretStr | None = None
+    trip_user_key: SecretStr | None = None
+    # The three providers use independent numeric property identifiers.
+    provider_hotel_ids: dict[str, dict[str, int]] = Field(default_factory=dict)
+    provider_property_urls: dict[str, dict[str, str]] = Field(default_factory=dict)
+    google_hotel_place_ids: dict[str, str] = Field(default_factory=dict)
+    booking_family_rooms_facility_id: int | None = Field(default=None, gt=0)
+    booking_non_smoking_facility_id: int | None = Field(default=None, gt=0)
+    booking_free_wifi_facility_id: int | None = Field(default=None, gt=0)
     database_path: Path = (
         Path(__file__).resolve().parents[1] / "data" / "herewego.db"
     )

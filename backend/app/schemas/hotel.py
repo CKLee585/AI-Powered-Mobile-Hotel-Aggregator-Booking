@@ -64,9 +64,7 @@ class CandidateRequest(StrictModel):
 
     @field_validator("image_reference")
     @classmethod
-    def image_reference_must_not_be_a_device_path(
-        cls, value: str | None
-    ) -> str | None:
+    def image_reference_must_not_be_a_device_path(cls, value: str | None) -> str | None:
         if value is None:
             return value
         if "/" in value or "\\" in value or value in {".", ".."}:
@@ -123,19 +121,57 @@ class CandidateSearchResponse(StrictModel):
     persisted_place_candidates: int = Field(default=0, ge=0)
     recognition_source: str = "not_used"
     detected_clues: list[str] = Field(default_factory=list)
+    detected_location: str | None = None
+    detected_region_code: str | None = Field(
+        default=None,
+        min_length=2,
+        max_length=2,
+    )
+    location_evidence_source: str = "not_detected"
     candidates: list[HotelCandidate]
+
+
+class PhotoAttribution(StrictModel):
+    display_name: str
+    uri: AnyHttpUrl | None = None
+
+
+class HotelPhotoResponse(StrictModel):
+    image_url: AnyHttpUrl
+    source: Literal["Google Places"] = "Google Places"
+    attributions: list[PhotoAttribution] = Field(default_factory=list)
+
+
+class OfferPriceBreakdown(StrictModel):
+    basis: Literal["all_rooms_per_stay"] = "all_rooms_per_stay"
+    base_amount: float = Field(gt=0, allow_inf_nan=False)
+    taxes_and_fees: float = Field(ge=0, allow_inf_nan=False)
+    total_amount: float = Field(gt=0, allow_inf_nan=False)
 
 
 class ProviderOffer(StrictModel):
     id: str
     hotel_id: str
     provider: str
-    price_per_night: float = Field(gt=0)
+    price_per_night: float = Field(gt=0, allow_inf_nan=False)
     currency: str = Field(pattern=r"^[A-Z]{3}$")
     fee_note: str
-    retrieved_at: datetime
+    retrieved_at: datetime | None = None
+    expires_at: datetime | None = None
+    data_source: Literal["provider_api", "google_hotels_serpapi"] = "provider_api"
+    source_reference: str | None = None
+    room_name: str | None = None
+    conditions: list[str] = Field(default_factory=list)
+    has_discount: bool = False
+    booking_link_kind: Literal["quote", "property", "provider_search"] = "property"
+    price_breakdown: OfferPriceBreakdown | None = None
     external_url: AnyHttpUrl
     is_mock: bool = True
+    tax_inclusion: Literal["included", "excluded", "unknown"] = "unknown"
+    price_basis: Literal["per_room_per_night", "all_rooms_per_night"] = (
+        "per_room_per_night"
+    )
+    displayed_stay_amount: float | None = Field(default=None, gt=0, allow_inf_nan=False)
 
 
 class HealthResponse(StrictModel):

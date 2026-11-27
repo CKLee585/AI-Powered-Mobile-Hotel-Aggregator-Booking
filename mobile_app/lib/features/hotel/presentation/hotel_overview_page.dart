@@ -1,19 +1,40 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_theme.dart';
+import '../../candidates/domain/hotel_photo_repository.dart';
 import '../../search/domain/hotel_candidate.dart';
+import 'hotel_photo_header.dart';
+import 'provider_comparison.dart';
+import 'review_insights_page.dart';
 
 class HotelOverviewArguments {
-  const HotelOverviewArguments({required this.hotel, required this.source});
+  const HotelOverviewArguments(
+      {required this.hotel, required this.source, this.filters = const {}});
 
   final HotelCandidate hotel;
   final CandidateSource source;
+  final Set<String> filters;
 }
 
-class HotelOverviewPage extends StatelessWidget {
-  const HotelOverviewPage({super.key, required this.arguments});
+class HotelOverviewPage extends StatefulWidget {
+  const HotelOverviewPage({
+    super.key,
+    required this.arguments,
+    this.photoRepository,
+  });
 
   final HotelOverviewArguments arguments;
+  final HotelPhotoRepository? photoRepository;
+
+  @override
+  State<HotelOverviewPage> createState() => _HotelOverviewPageState();
+}
+
+class _HotelOverviewPageState extends State<HotelOverviewPage> {
+  var _tab = 0;
+  var _reviewsOpened = false;
+
+  HotelOverviewArguments get arguments => widget.arguments;
+  HotelPhotoRepository? get photoRepository => widget.photoRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -25,18 +46,10 @@ class HotelOverviewPage extends StatelessWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
           children: [
-            Container(
-              height: 180,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: const Color(0xFFEAF2FF),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: const Icon(
-                Icons.location_city,
-                size: 72,
-                color: AppTheme.blue,
-              ),
+            HotelPhotoHeader(
+              hotelId: hotel.id,
+              hotelName: hotel.name,
+              repository: photoRepository,
             ),
             const SizedBox(height: 20),
             Text(hotel.name, style: Theme.of(context).textTheme.headlineSmall),
@@ -57,25 +70,43 @@ class HotelOverviewPage extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 24),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Week 1-3 foundation complete',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 8),
-                    const Text(
-                      'This confirmed hotel will feed the provider-comparison '
-                      'and AI review modules in the next development stage.',
-                    ),
-                  ],
+            SegmentedButton<int>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(
+                  value: 0,
+                  icon: Icon(Icons.payments_outlined),
+                  label: Text('Compare Offers'),
                 ),
-              ),
+                ButtonSegment(
+                  value: 1,
+                  icon: Icon(Icons.rate_review_outlined),
+                  label: Text('AI Review Insights'),
+                ),
+              ],
+              selected: {_tab},
+              onSelectionChanged: (value) => setState(() {
+                _tab = value.first;
+                if (_tab == 1) _reviewsOpened = true;
+              }),
             ),
+            const SizedBox(height: 16),
+            Visibility(
+              visible: _tab == 0,
+              maintainState: true,
+              child: ProviderComparison(
+                  hotelId: hotel.id,
+                  hotelName: hotel.name,
+                  address: hotel.address,
+                  initialFilters: arguments.filters),
+            ),
+            if (_reviewsOpened)
+              Visibility(
+                visible: _tab == 1,
+                maintainState: true,
+                child: ReviewInsightsContent(
+                    hotelId: hotel.id, hotelName: hotel.name),
+              ),
           ],
         ),
       ),
