@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import '../../../core/navigation/safe_external_redirection.dart';
+import '../../../core/theme/app_theme.dart';
 
 import '../../search/domain/stay_filters.dart';
 import '../data/provider_repository.dart';
@@ -397,8 +398,18 @@ class _ProviderComparisonState extends State<ProviderComparison> {
   }
 
   Widget _rateCard(ProviderRate rate, ProviderPriceRanking ranking,
-          MaterialLocalizations dates, {ProviderWebsiteLink? fallback}) =>
-      Card(
+      MaterialLocalizations dates,
+      {ProviderWebsiteLink? fallback}) {
+    final canOpen = rate.url != null || fallback != null;
+    void open() => _openProvider(
+        rate.provider,
+        _matchedName ?? widget.hotelName ?? widget.query ?? 'Selected hotel',
+        rate.url ?? fallback!.url,
+        isPropertyLink: rate.url != null && rate.isPropertyLink,
+        rate: rate.url == null ? null : rate);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Card(
           key: ValueKey('rate-${rate.provider}'),
           shape: ranking.isLowest(rate)
               ? RoundedRectangleBorder(
@@ -406,14 +417,21 @@ class _ProviderComparisonState extends State<ProviderComparison> {
                   side: const BorderSide(color: Color(0xFF167D54), width: 1.5))
               : null,
           child: ListTile(
-            title: Text(rate.provider),
+            isThreeLine: true,
+            title: Text(rate.provider,
+                style: const TextStyle(
+                    fontWeight: FontWeight.w800, color: AppTheme.navy)),
             subtitle:
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (ranking.isLowest(rate))
-                Text('Lowest shown rate',
-                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                const Text('Lowest shown rate',
+                    style: TextStyle(
+                        fontWeight: FontWeight.w700, color: AppTheme.green)),
               Text(_amountLabel(rate),
-                  style: Theme.of(context).textTheme.titleMedium),
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleLarge
+                      ?.copyWith(fontSize: 18)),
               Text(rate.sourceLabel),
               if (rate.unverifiedFilters.isNotEmpty)
                 Text(
@@ -451,26 +469,35 @@ class _ProviderComparisonState extends State<ProviderComparison> {
                 if (rate.note != null) Text(rate.note!),
               ],
               if (rate.retrieved != null) _rateTimestamp(rate, dates),
+              if (canOpen)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: ranking.isLowest(rate)
+                        ? FilledButton.icon(
+                            onPressed: _openingProvider != null ? null : open,
+                            icon: const Icon(Icons.open_in_new, size: 18),
+                            label: const Text('Go to Provider'))
+                        : OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(0, 48),
+                                shape: const StadiumBorder()),
+                            onPressed: _openingProvider != null ? null : open,
+                            icon: const Icon(Icons.open_in_new, size: 18),
+                            label: const Text('Go to Provider')),
+                  ),
+                ),
             ]),
             trailing: _openingProvider == rate.provider
                 ? const SizedBox.square(
                     dimension: 24,
                     child: CircularProgressIndicator(strokeWidth: 2))
-                : rate.url == null && fallback == null
-                    ? null
-                    : const Icon(Icons.open_in_new),
-            onTap: rate.url == null && fallback == null
-                ? null
-                : () => _openProvider(
-                    rate.provider,
-                    _matchedName ??
-                        widget.hotelName ??
-                        widget.query ??
-                        'Selected hotel',
-                    rate.url ?? fallback!.url,
-                    isPropertyLink: rate.url != null && rate.isPropertyLink,
-                    rate: rate.url == null ? null : rate),
-          ));
+                : null,
+            onTap: canOpen ? open : null,
+          )),
+    );
+  }
 
   Widget _rateTimestamp(ProviderRate rate, MaterialLocalizations dates) {
     final timestamp = rate.retrieved!.toLocal();

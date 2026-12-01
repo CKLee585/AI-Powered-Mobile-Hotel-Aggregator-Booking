@@ -26,9 +26,16 @@ class ReviewInsightsPage extends StatelessWidget {
 /// The review-insight loading and evidence logic, usable inside a tab.
 class ReviewInsightsContent extends StatefulWidget {
   const ReviewInsightsContent(
-      {super.key, required this.hotelId, required this.hotelName, this.client});
+      {super.key,
+      required this.hotelId,
+      required this.hotelName,
+      this.client,
+      this.rating = 0});
   final String hotelId, hotelName;
   final http.Client? client;
+
+  /// Source (Google Places) rating shown beside the analysed-review count.
+  final double rating;
   @override
   State<ReviewInsightsContent> createState() => _ReviewInsightsState();
 }
@@ -36,6 +43,7 @@ class ReviewInsightsContent extends StatefulWidget {
 class _ReviewInsightsState extends State<ReviewInsightsContent> {
   late final client = widget.client ?? http.Client();
   late Future<Map<String, dynamic>> result = load();
+  String _aspect = 'all';
   Future<Map<String, dynamic>> load() async {
     final uri = Uri.parse(AppConfig.apiBaseUrl).replace(pathSegments: [
       'api',
@@ -95,15 +103,115 @@ class _ReviewInsightsState extends State<ReviewInsightsContent> {
           const SizedBox(height: 4),
           const Text(
               'Based on English excerpts from up to five Google Places reviews.'),
+          const SizedBox(height: 12),
+          _summaryCard(groups),
+          const SizedBox(height: 12),
+          _aspectChips(groups),
           for (final polarity in ['positive', 'negative'])
             _section(context, polarity, groups),
         ]);
       });
 
+  int _reviewCount(List groups) => {
+        for (final g in groups)
+          for (final e in g['evidence']) e['review_id']
+      }.length;
+
+  Widget _summaryCard(List groups) {
+    final reviews = _reviewCount(groups);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(18),
+      decoration: BoxDecoration(
+        color: AppTheme.navy,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(
+          widget.rating > 0 ? widget.rating.toStringAsFixed(1) : 'No rating',
+          style: const TextStyle(
+              color: Colors.white, fontSize: 34, fontWeight: FontWeight.w800),
+        ),
+        const SizedBox(height: 4),
+        const Text('Google Places rating',
+            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 6),
+        Text(
+          'AI grouped excerpts from $reviews review${reviews == 1 ? '' : 's'} '
+          'into ${groups.length} pattern${groups.length == 1 ? '' : 's'}. '
+          'Source: Google Places.',
+          style: const TextStyle(color: Color(0xFFBCCCDC), fontSize: 12),
+        ),
+      ]),
+    );
+  }
+
+  Widget _aspectChips(List groups) {
+    final aspects = <String>{for (final g in groups) '${g['aspect']}'};
+    if (aspects.length < 2) return const SizedBox.shrink();
+    return Wrap(spacing: 8, runSpacing: 8, children: [
+      ChoiceChip(
+        label: const Text('All'),
+        selected: _aspect == 'all',
+        onSelected: (_) => setState(() => _aspect = 'all'),
+      ),
+      for (final a in aspects)
+        ChoiceChip(
+          label: Text(_aspectLabels[a] ?? a),
+          selected: _aspect == a,
+          onSelected: (_) => setState(() => _aspect = a),
+        ),
+    ]);
+  }
+
+  void _showEvidenceSheet(String title, List evidence) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.6,
+        maxChildSize: 0.9,
+        builder: (ctx, controller) => ListView(
+          controller: controller,
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          children: [
+            Text('Evidence for: $title',
+                style: Theme.of(ctx).textTheme.titleLarge),
+            const SizedBox(height: 4),
+            const Text('Raw quotes taken directly from the source reviews.'),
+            const SizedBox(height: 12),
+            for (final e in evidence)
+              Card(
+                margin: const EdgeInsets.only(bottom: 10),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('"${e['quote']}"'),
+                        const SizedBox(height: 8),
+                        Text('${e['author']} · Google Places',
+                            style: const TextStyle(
+                                fontSize: 12, fontWeight: FontWeight.w600)),
+                      ]),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _section(BuildContext context, String polarity, List groups) {
     final positive = polarity == 'positive';
     final accent = positive ? AppTheme.green : AppTheme.coral;
-    final matches = groups.where((g) => g['polarity'] == polarity).toList();
+    final matches = groups
+        .where((g) =>
+            g['polarity'] == polarity &&
+            (_aspect == 'all' || g['aspect'] == _aspect))
+        .toList();
     return Container(
       margin: const EdgeInsets.only(top: 20),
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 6),
@@ -144,6 +252,16 @@ class _ReviewInsightsState extends State<ReviewInsightsContent> {
                     "View Review Evidence (Supported by ${g['count']} review${g['count'] == 1 ? '' : 's'})",
                     style: const TextStyle(color: AppTheme.brandBlue)),
                 children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: () => _showEvidenceSheet(
+                          _aspectLabels[g['aspect']] ?? 'Other',
+                          g['evidence'] as List),
+                      icon: const Icon(Icons.open_in_full, size: 16),
+                      label: const Text('Open evidence sheet'),
+                    ),
+                  ),
                   for (final e in g['evidence'])
                     ListTile(
                         title: Text(e['quote']),

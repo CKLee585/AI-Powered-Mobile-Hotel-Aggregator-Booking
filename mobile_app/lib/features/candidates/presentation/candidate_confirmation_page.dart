@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/app.dart';
+import '../../../core/storage/user_library.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../hotel/presentation/hotel_overview_page.dart';
 import '../../search/domain/hotel_candidate.dart';
@@ -151,14 +152,23 @@ class CandidateConfirmationPage extends StatelessWidget {
                 rank: index + 1,
                 candidate: arguments.candidates[index],
                 photoRepository: photoRepository,
-                onConfirm: () => Navigator.of(context).pushNamed(
-                  AppRoutes.hotelOverview,
-                  arguments: HotelOverviewArguments(
-                    hotel: arguments.candidates[index],
-                    source: arguments.source,
-                    filters: arguments.filters,
-                  ),
-                ),
+                onConfirm: () {
+                  final hotel = arguments.candidates[index];
+                  UserLibrary.instance.addRecent(LibraryHotel(
+                    id: hotel.id,
+                    name: hotel.name,
+                    address: hotel.address,
+                    rating: hotel.rating,
+                  ));
+                  Navigator.of(context).pushNamed(
+                    AppRoutes.hotelOverview,
+                    arguments: HotelOverviewArguments(
+                      hotel: hotel,
+                      source: arguments.source,
+                      filters: arguments.filters,
+                    ),
+                  );
+                },
               ),
               if (index < arguments.candidates.length - 1)
                 const SizedBox(height: 12),

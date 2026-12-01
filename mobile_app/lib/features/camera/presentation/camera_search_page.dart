@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../app/app.dart';
+import '../../../core/storage/user_library.dart';
 import '../../candidates/presentation/candidate_confirmation_page.dart';
 import '../../search/domain/hotel_candidate.dart';
 import '../domain/visual_search_repository.dart';
@@ -233,6 +234,14 @@ class _CameraSearchPageState extends State<CameraSearchPage>
         source: source,
       );
       if (!mounted) return;
+      UserLibrary.instance.addScan(ScanRecord(
+        label: result.candidates.isEmpty
+            ? 'Unknown Scan'
+            : result.candidates.first.name,
+        scannedAt: DateTime.now(),
+        matches: result.candidates.length,
+        source: source.name,
+      ));
       if (result.candidates.isEmpty) {
         throw const VisualSearchException(
           'No hotel candidates matched this image. Try a closer signboard photo.',

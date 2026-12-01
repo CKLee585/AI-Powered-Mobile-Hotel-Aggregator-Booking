@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../core/config/app_config.dart';
+import '../core/session/app_session.dart';
+import '../core/storage/user_library.dart';
+import '../features/auth/presentation/auth_pages.dart';
+import 'app_shell.dart';
 import '../core/theme/app_theme.dart';
 import '../features/camera/data/remote_cloud_vision_repository.dart';
 import '../features/camera/domain/visual_search_repository.dart';
@@ -12,7 +16,6 @@ import '../features/hotel/presentation/hotel_overview_page.dart';
 import '../features/search/data/mock_hotel_repository.dart';
 import '../features/search/data/remote_hotel_repository.dart';
 import '../features/search/domain/hotel_repository.dart';
-import '../features/search/presentation/discovery_page.dart';
 
 abstract final class AppRoutes {
   static const discovery = '/';
@@ -27,11 +30,16 @@ class HereWeGoApp extends StatelessWidget {
     this.repository,
     this.visualSearchRepository,
     this.hotelPhotoRepository,
+    this.showEntryFlow = false,
   });
 
   final HotelRepository? repository;
   final VisualSearchRepository? visualSearchRepository;
   final HotelPhotoRepository? hotelPhotoRepository;
+
+  /// When true, onboarding and sign-in are shown before the app shell.
+  /// Off by default so tests and embedded uses open directly on Home.
+  final bool showEntryFlow;
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +64,9 @@ class HereWeGoApp extends StatelessWidget {
           case AppRoutes.discovery:
             return MaterialPageRoute<void>(
               settings: settings,
-              builder: (_) => DiscoveryPage(repository: hotelRepository),
+              builder: (_) => showEntryFlow
+                  ? _EntryGate(repository: hotelRepository)
+                  : AppShell(repository: hotelRepository),
             );
           case AppRoutes.cameraSearch:
             return MaterialPageRoute<void>(
@@ -105,6 +115,42 @@ class HereWeGoApp extends StatelessWidget {
         appBar: AppBar(title: const Text('herewego')),
         body: Center(child: Text(message)),
       ),
+    );
+  }
+}
+
+/// Chooses onboarding, sign-in or the app shell from the local session.
+class _EntryGate extends StatefulWidget {
+  const _EntryGate({required this.repository});
+
+  final HotelRepository repository;
+
+  @override
+  State<_EntryGate> createState() => _EntryGateState();
+}
+
+class _EntryGateState extends State<_EntryGate> {
+  @override
+  void initState() {
+    super.initState();
+    AppSession.instance.load();
+    UserLibrary.instance.load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: AppSession.instance,
+      builder: (context, _) {
+        final session = AppSession.instance;
+        if (!session.loaded) {
+          return const Scaffold(
+              body: Center(child: CircularProgressIndicator()));
+        }
+        if (!session.onboardingDone) return const OnboardingPage();
+        if (!session.signedIn) return const LoginPage();
+        return AppShell(repository: widget.repository);
+      },
     );
   }
 }

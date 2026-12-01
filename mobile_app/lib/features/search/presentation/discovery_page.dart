@@ -2,7 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../../app/app.dart';
+import '../../../core/session/app_session.dart';
+import '../../../core/storage/user_library.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../library/presentation/saved_history_page.dart';
 import '../../candidates/presentation/candidate_confirmation_page.dart';
 import '../domain/hotel_repository.dart';
 import '../domain/stay_filters.dart';
@@ -122,9 +125,15 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
           children: [
-            Text(
-              'Where to next?',
-              style: Theme.of(context).textTheme.headlineSmall,
+            ListenableBuilder(
+              listenable: AppSession.instance,
+              builder: (context, _) => Text(
+                AppSession.instance.signedIn &&
+                        AppSession.instance.displayName != 'Guest'
+                    ? 'Where to next, ${AppSession.instance.firstName}?'
+                    : 'Where to next?',
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
             ),
             const SizedBox(height: 16),
             TextField(
@@ -191,6 +200,17 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
                 );
               }).toList(growable: false),
             ),
+            ListenableBuilder(
+              listenable: UserLibrary.instance,
+              builder: (context, _) {
+                final recent = UserLibrary.instance.recent;
+                if (recent.isEmpty) return const SizedBox.shrink();
+                return _RecentComparisons(
+                  hotels: recent,
+                  filters: _selectedFilters,
+                );
+              },
+            ),
             const SizedBox(height: 28),
             Container(
               padding: const EdgeInsets.all(16),
@@ -226,6 +246,86 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _RecentComparisons extends StatelessWidget {
+  const _RecentComparisons({required this.hotels, required this.filters});
+
+  final List<LibraryHotel> hotels;
+  final Set<String> filters;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 28),
+        Text('Recent Comparisons',
+            style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 176,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: hotels.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            itemBuilder: (context, i) {
+              final hotel = hotels[i];
+              return SizedBox(
+                width: 220,
+                child: Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => openLibraryHotel(context, hotel,
+                        filters: Set.of(filters)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          height: 64,
+                          width: double.infinity,
+                          color: AppTheme.softBlue,
+                          child: const Icon(Icons.apartment,
+                              color: AppTheme.brandBlue, size: 32),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(hotel.name,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style:
+                                      Theme.of(context).textTheme.titleMedium),
+                              const SizedBox(height: 4),
+                              Row(children: [
+                                const Icon(Icons.star,
+                                    size: 14, color: Color(0xFFE09F1F)),
+                                const SizedBox(width: 4),
+                                Text(hotel.rating > 0
+                                    ? hotel.rating.toStringAsFixed(1)
+                                    : 'Not rated'),
+                              ]),
+                              const SizedBox(height: 2),
+                              Text(hotel.address,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 12)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
     );
   }
 }

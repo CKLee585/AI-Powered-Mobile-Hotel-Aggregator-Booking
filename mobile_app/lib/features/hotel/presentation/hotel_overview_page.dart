@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/storage/user_library.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../candidates/domain/hotel_photo_repository.dart';
 import '../../search/domain/hotel_candidate.dart';
 import 'hotel_photo_header.dart';
@@ -41,7 +43,30 @@ class _HotelOverviewPageState extends State<HotelOverviewPage> {
     final hotel = arguments.hotel;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Hotel overview')),
+      appBar: AppBar(
+        title: const Text('Hotel overview'),
+        actions: [
+          ListenableBuilder(
+            listenable: UserLibrary.instance,
+            builder: (context, _) {
+              final saved = UserLibrary.instance.isSaved(hotel.id);
+              return IconButton(
+                tooltip: saved ? 'Remove from saved' : 'Save hotel',
+                onPressed: () => UserLibrary.instance.toggleSaved(LibraryHotel(
+                  id: hotel.id,
+                  name: hotel.name,
+                  address: hotel.address,
+                  rating: hotel.rating,
+                )),
+                icon: Icon(
+                  saved ? Icons.favorite : Icons.favorite_border,
+                  color: saved ? AppTheme.coral : null,
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
@@ -61,7 +86,9 @@ class _HotelOverviewPageState extends State<HotelOverviewPage> {
                 const Icon(Icons.star, color: Color(0xFFE09F1F)),
                 const SizedBox(width: 6),
                 Text(
-                  hotel.rating.toStringAsFixed(1),
+                  hotel.rating > 0
+                      ? hotel.rating.toStringAsFixed(1)
+                      : 'Not rated',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(width: 12),
@@ -105,7 +132,9 @@ class _HotelOverviewPageState extends State<HotelOverviewPage> {
                 visible: _tab == 1,
                 maintainState: true,
                 child: ReviewInsightsContent(
-                    hotelId: hotel.id, hotelName: hotel.name),
+                    hotelId: hotel.id,
+                    hotelName: hotel.name,
+                    rating: hotel.rating),
               ),
           ],
         ),
