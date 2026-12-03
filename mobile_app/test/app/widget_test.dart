@@ -62,7 +62,7 @@ void main() {
         tester.widget<HotelPhotoHeader>(find.byType(HotelPhotoHeader));
     expect(header.hotelId, 'grand-hyatt-kl');
     expect(header.repository, same(photos));
-    expect(photos.ids.where((id) => id == 'grand-hyatt-kl').length, 2);
+    expect(photos.ids.where((id) => id == 'grand-hyatt-kl').length, 3);
   });
 
   testWidgets('one search field submits with the keyboard on a small phone',

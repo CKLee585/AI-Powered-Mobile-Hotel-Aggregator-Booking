@@ -1,7 +1,9 @@
+import asyncio
 import base64
 import shutil
 import sqlite3
 from pathlib import Path
+from unittest.mock import AsyncMock
 
 import pytest
 from fastapi.testclient import TestClient
@@ -11,7 +13,10 @@ from app.api.v1.router import (
     get_cloud_vision_adapter,
     get_place_search_adapter,
 )
+from app.core.config import Settings, get_settings
 from app.main import app
+from app.schemas.dashboard import PlaceDetails, PlaceReview, ReviewAuthor
+from app.services import review_insights as review_service
 from app.services.catalog import HotelCatalog
 from app.services.places import (
     PlaceCandidate,
@@ -757,6 +762,106 @@ def test_local_osm_hotel_can_load_a_verified_google_photo():
         assert client.get(f"/api/v1/hotel-photos/{hotel.id}").status_code == 200
     finally:
         app.dependency_overrides.pop(get_place_search_adapter, None)
+
+
+@pytest.fixture
+def local_review_lookup(monkeypatch, tmp_path):
+    catalog = app.dependency_overrides[get_catalog]()
+    hotel = next(item for item in catalog.hotels if item.id.startswith("osm-"))
+    assert catalog.place_id_for(hotel.id) is None
+
+    settings = Settings(
+        _env_file=None,
+        o2_bundle=tmp_path,
+        google_hotel_place_ids={},
+        google_places_timeout_seconds=0.05,
+    )
+    places = StubGooglePlacesAdapter()
+    monkeypatch.setitem(app.dependency_overrides, get_settings, lambda: settings)
+    monkeypatch.setitem(app.dependency_overrides, get_place_search_adapter, lambda: places)
+    places.search_text = AsyncMock()
+    places.get_details = AsyncMock()
+    return catalog, hotel, places
+
+
+def test_review_insights_resolves_and_reuses_local_google_place_id(
+    local_review_lookup, monkeypatch
+):
+    catalog, hotel, places = local_review_lookup
+    place_id = "verified-review-place"
+    places.search_text.return_value = [PlaceCandidate(place_id, hotel.name, hotel.address)]
+    quote = "The room was spotless."
+    places.get_details.return_value = PlaceDetails(
+        place_id=place_id,
+        name=hotel.name,
+        address=hotel.address,
+        reviews=[
+            PlaceReview(
+                id="source-review-1",
+                original_text=quote,
+                original_language_code="en",
+                author=ReviewAuthor(display_name="Lee"),
+            )
+        ],
+    )
+
+    def predict(texts, **kwargs):
+        assert texts == [quote]
+        return [{"label": "cleanliness/positive"}]
+
+    monkeypatch.setattr(review_service, "classifier", lambda _: predict)
+
+    url = f"/api/v1/hotels/{hotel.id}/review-insights"
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.json() == {
+        "status": "ready",
+        "groups": [
+            {
+                "aspect": "cleanliness",
+                "polarity": "positive",
+                "count": 1,
+                "evidence": [
+                    {"review_id": "source-review-1", "quote": quote, "author": "Lee"}
+                ],
+            }
+        ],
+    }
+    assert catalog.place_id_for(hotel.id) == place_id
+    places.get_details.assert_awaited_once_with(place_id)
+    assert client.get(url).json() == response.json()
+    places.search_text.assert_awaited_once()
+    assert places.search_text.await_args.args == (f"{hotel.name}, {hotel.address}", 3)
+    context = places.search_text.await_args.kwargs["context"]
+    assert (context.latitude, context.longitude) == catalog.coordinates_for(hotel.id)
+
+
+@pytest.mark.parametrize("outcome", ["no_match", "ambiguous", "timeout"])
+def test_review_insights_skips_unresolved_local_hotel(local_review_lookup, outcome):
+    catalog, hotel, places = local_review_lookup
+    if outcome == "timeout":
+
+        async def slow_search(*args, **kwargs):
+            await asyncio.sleep(10)
+            pytest.fail("Place ID lookup should have been cancelled by the timeout")
+
+        places.search_text.side_effect = slow_search
+    elif outcome == "ambiguous":
+        places.search_text.return_value = [
+            PlaceCandidate(place_id, hotel.name, hotel.address)
+            for place_id in ("branch-a", "branch-b")
+        ]
+    else:
+        places.search_text.return_value = []
+
+    response = client.get(f"/api/v1/hotels/{hotel.id}/review-insights")
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == "no-store"
+    assert response.json() == {"status": "source_unavailable", "groups": []}
+    assert catalog.place_id_for(hotel.id) is None
+    places.search_text.assert_awaited_once()
+    places.get_details.assert_not_awaited()
 
 
 def test_photo_missing_from_search_is_retrieved_from_exact_place_details():

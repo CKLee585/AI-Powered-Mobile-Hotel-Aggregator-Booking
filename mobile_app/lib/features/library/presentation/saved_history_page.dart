@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../app/app.dart';
 import '../../../core/storage/user_library.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../candidates/domain/hotel_photo.dart';
+import '../../candidates/domain/hotel_photo_repository.dart';
 import '../../hotel/presentation/hotel_overview_page.dart';
 import '../../search/domain/hotel_candidate.dart';
 
@@ -54,10 +56,16 @@ String relativeTime(DateTime time, {DateTime? now}) {
 
 /// Shared "Saved & History" screen. [initialTab] 0 = saved, 1 = scan history.
 class SavedHistoryPage extends StatefulWidget {
-  const SavedHistoryPage({super.key, this.initialTab = 0, this.library});
+  const SavedHistoryPage({
+    super.key,
+    this.initialTab = 0,
+    this.library,
+    this.photoRepository,
+  });
 
   final int initialTab;
   final UserLibrary? library;
+  final HotelPhotoRepository? photoRepository;
 
   @override
   State<SavedHistoryPage> createState() => _SavedHistoryPageState();
@@ -145,7 +153,14 @@ class _SavedHistoryPageState extends State<SavedHistoryPage> {
                 padding: const EdgeInsets.all(12),
                 child: Row(
                   children: [
-                    const _Thumb(icon: Icons.apartment),
+                    HotelPhotoThumbnail(
+                      hotelId: hotel.id,
+                      hotelName: hotel.name,
+                      width: 64,
+                      height: 64,
+                      borderRadius: BorderRadius.circular(12),
+                      photoRepository: widget.photoRepository,
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -192,6 +207,15 @@ class _SavedHistoryPageState extends State<SavedHistoryPage> {
     ];
   }
 
+  String? _scanHotelId(ScanRecord scan) {
+    if (scan.hotelId != null) return scan.hotelId;
+    final target = scan.label.trim().toLowerCase();
+    for (final hotel in [..._library.saved, ..._library.recent]) {
+      if (hotel.name.trim().toLowerCase() == target) return hotel.id;
+    }
+    return null;
+  }
+
   List<Widget> _scanList(BuildContext context, List<ScanRecord> scans) {
     if (scans.isEmpty) {
       return const [
@@ -211,11 +235,22 @@ class _SavedHistoryPageState extends State<SavedHistoryPage> {
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  _Thumb(
-                    icon: scan.matches == 0
-                        ? Icons.image_not_supported_outlined
-                        : Icons.photo_camera_outlined,
-                  ),
+                  if (scan.matches > 0 && _scanHotelId(scan) != null)
+                    HotelPhotoThumbnail(
+                      hotelId: _scanHotelId(scan)!,
+                      hotelName: scan.label,
+                      width: 64,
+                      height: 64,
+                      borderRadius: BorderRadius.circular(12),
+                      fallbackIcon: Icons.photo_camera_outlined,
+                      photoRepository: widget.photoRepository,
+                    )
+                  else
+                    _Thumb(
+                      icon: scan.matches == 0
+                          ? Icons.image_not_supported_outlined
+                          : Icons.photo_camera_outlined,
+                    ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -259,6 +294,103 @@ class _SavedHistoryPageState extends State<SavedHistoryPage> {
           ),
         ),
     ];
+  }
+}
+
+class HotelPhotoThumbnail extends StatefulWidget {
+  const HotelPhotoThumbnail({
+    super.key,
+    required this.hotelId,
+    required this.hotelName,
+    required this.width,
+    required this.height,
+    this.borderRadius = BorderRadius.zero,
+    this.iconSize = 24,
+    this.fallbackIcon = Icons.apartment,
+    this.photoRepository,
+  });
+
+  final String hotelId;
+  final String hotelName;
+  final double width;
+  final double height;
+  final BorderRadius borderRadius;
+  final double iconSize;
+  final IconData fallbackIcon;
+  final HotelPhotoRepository? photoRepository;
+
+  @override
+  State<HotelPhotoThumbnail> createState() => _HotelPhotoThumbnailState();
+}
+
+class _HotelPhotoThumbnailState extends State<HotelPhotoThumbnail> {
+  static final _cache = Expando<Map<String, Future<HotelPhoto?>>>();
+  late Future<HotelPhoto?> _photo;
+
+  @override
+  void initState() {
+    super.initState();
+    _photo = _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant HotelPhotoThumbnail oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.hotelId != widget.hotelId ||
+        oldWidget.photoRepository != widget.photoRepository) {
+      _photo = _load();
+    }
+  }
+
+  Future<HotelPhoto?> _load() {
+    final repo = widget.photoRepository;
+    if (repo == null) return Future<HotelPhoto?>.value();
+    final repoCache = _cache[repo] ??= <String, Future<HotelPhoto?>>{};
+    return repoCache.putIfAbsent(widget.hotelId, () async {
+      final photo = await repo.findPhoto(widget.hotelId);
+      if (photo == null) repoCache.remove(widget.hotelId);
+      return photo;
+    });
+  }
+
+  Widget _placeholder() => Container(
+        width: widget.width,
+        height: widget.height,
+        color: AppTheme.softBlue,
+        child: Icon(widget.fallbackIcon,
+            color: AppTheme.brandBlue, size: widget.iconSize),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: widget.borderRadius,
+      child: SizedBox(
+        width: widget.width,
+        height: widget.height,
+        child: FutureBuilder<HotelPhoto?>(
+          future: _photo,
+          builder: (context, snapshot) {
+            final photo = snapshot.connectionState == ConnectionState.done
+                ? snapshot.data
+                : null;
+            if (photo == null) return _placeholder();
+            return Image.network(
+              photo.imageUrl.toString(),
+              width: widget.width,
+              height: widget.height,
+              cacheWidth: 440,
+              fit: BoxFit.cover,
+              filterQuality: FilterQuality.medium,
+              semanticLabel: '${widget.hotelName} hotel photo',
+              loadingBuilder: (_, child, progress) =>
+                  progress == null ? child : _placeholder(),
+              errorBuilder: (_, __, ___) => _placeholder(),
+            );
+          },
+        ),
+      ),
+    );
   }
 }
 

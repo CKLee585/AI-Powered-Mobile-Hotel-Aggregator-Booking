@@ -65,8 +65,14 @@ class HereWeGoApp extends StatelessWidget {
             return MaterialPageRoute<void>(
               settings: settings,
               builder: (_) => showEntryFlow
-                  ? _EntryGate(repository: hotelRepository)
-                  : AppShell(repository: hotelRepository),
+                  ? _EntryGate(
+                      repository: hotelRepository,
+                      photoRepository: photoRepository,
+                    )
+                  : AppShell(
+                      repository: hotelRepository,
+                      photoRepository: photoRepository,
+                    ),
             );
           case AppRoutes.cameraSearch:
             return MaterialPageRoute<void>(
@@ -121,9 +127,10 @@ class HereWeGoApp extends StatelessWidget {
 
 /// Chooses onboarding, sign-in or the app shell from the local session.
 class _EntryGate extends StatefulWidget {
-  const _EntryGate({required this.repository});
+  const _EntryGate({required this.repository, this.photoRepository});
 
   final HotelRepository repository;
+  final HotelPhotoRepository? photoRepository;
 
   @override
   State<_EntryGate> createState() => _EntryGateState();
@@ -149,7 +156,10 @@ class _EntryGateState extends State<_EntryGate> {
         }
         if (!session.onboardingDone) return const OnboardingPage();
         if (!session.signedIn) return const LoginPage();
-        return AppShell(repository: widget.repository);
+        return AppShell(
+          repository: widget.repository,
+          photoRepository: widget.photoRepository,
+        );
       },
     );
   }

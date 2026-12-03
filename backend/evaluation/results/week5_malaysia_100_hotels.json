@@ -9,8 +9,8 @@
     "top_1_accuracy": 1.0,
     "top_3_correct": 100,
     "top_3_accuracy": 1.0,
-    "average_latency_ms": 6.918,
-    "p95_latency_ms": 7.705,
+    "average_latency_ms": 6.585,
+    "p95_latency_ms": 7.162,
     "local_result_count": 100
   },
   "repeat_pass": {
@@ -19,8 +19,8 @@
     "top_1_accuracy": 1.0,
     "top_3_correct": 100,
     "top_3_accuracy": 1.0,
-    "average_latency_ms": 6.701,
-    "p95_latency_ms": 7.298,
+    "average_latency_ms": 6.362,
+    "p95_latency_ms": 6.747,
     "local_result_count": 100
   },
   "external_place_search_calls": 0,
@@ -41,7 +41,7 @@
         "traders-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 11.213,
+      "latency_ms": 26.192,
       "pass": "first"
     },
     {
@@ -58,7 +58,7 @@
         "osm-node-2647235055"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.048,
+      "latency_ms": 6.539,
       "pass": "first"
     },
     {
@@ -75,7 +75,7 @@
         "osm-node-1384060911"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.752,
+      "latency_ms": 6.537,
       "pass": "first"
     },
     {
@@ -92,7 +92,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.034,
+      "latency_ms": 6.096,
       "pass": "first"
     },
     {
@@ -109,7 +109,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.583,
+      "latency_ms": 6.178,
       "pass": "first"
     },
     {
@@ -126,7 +126,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.705,
+      "latency_ms": 7.109,
       "pass": "first"
     },
     {
@@ -143,7 +143,7 @@
         "osm-node-497185970"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.724,
+      "latency_ms": 6.279,
       "pass": "first"
     },
     {
@@ -160,7 +160,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.425,
+      "latency_ms": 6.025,
       "pass": "first"
     },
     {
@@ -177,7 +177,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.392,
+      "latency_ms": 6.049,
       "pass": "first"
     },
     {
@@ -194,7 +194,7 @@
         "osm-node-2006520307"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.871,
+      "latency_ms": 6.292,
       "pass": "first"
     },
     {
@@ -211,7 +211,7 @@
         "sunway-resort"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.117,
+      "latency_ms": 6.542,
       "pass": "first"
     },
     {
@@ -228,7 +228,7 @@
         "osm-node-2006520307"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.825,
+      "latency_ms": 6.461,
       "pass": "first"
     },
     {
@@ -245,7 +245,7 @@
         "osm-node-2125623080"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.115,
+      "latency_ms": 6.352,
       "pass": "first"
     },
     {
@@ -262,7 +262,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.689,
+      "latency_ms": 6.476,
       "pass": "first"
     },
     {
@@ -279,7 +279,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.247,
+      "latency_ms": 5.9,
       "pass": "first"
     },
     {
@@ -296,7 +296,7 @@
         "grand-hyatt-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.252,
+      "latency_ms": 6.645,
       "pass": "first"
     },
     {
@@ -313,7 +313,7 @@
         "osm-node-1822179465"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.723,
+      "latency_ms": 7.043,
       "pass": "first"
     },
     {
@@ -330,7 +330,7 @@
         "sunway-resort"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.928,
+      "latency_ms": 6.895,
       "pass": "first"
     },
     {
@@ -347,7 +347,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.281,
+      "latency_ms": 6.537,
       "pass": "first"
     },
     {
@@ -364,7 +364,7 @@
         "google-hilton-petaling-jaya-39ec15793a"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.177,
+      "latency_ms": 7.211,
       "pass": "first"
     },
     {
@@ -381,7 +381,7 @@
         "osm-node-2006520307"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.165,
+      "latency_ms": 7.717,
       "pass": "first"
     },
     {
@@ -398,7 +398,7 @@
         "osm-node-1801296858"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.833,
+      "latency_ms": 7.489,
       "pass": "first"
     },
     {
@@ -415,7 +415,7 @@
         "osm-node-2647235055"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.607,
+      "latency_ms": 6.871,
       "pass": "first"
     },
     {
@@ -432,7 +432,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.653,
+      "latency_ms": 7.162,
       "pass": "first"
     },
     {
@@ -449,7 +449,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.603,
+      "latency_ms": 6.448,
       "pass": "first"
     },
     {
@@ -466,7 +466,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.63,
+      "latency_ms": 6.522,
       "pass": "first"
     },
     {
@@ -483,7 +483,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.312,
+      "latency_ms": 6.05,
       "pass": "first"
     },
     {
@@ -500,7 +500,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.525,
+      "latency_ms": 6.002,
       "pass": "first"
     },
     {
@@ -517,7 +517,7 @@
         "osm-node-1384060911"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.06,
+      "latency_ms": 7.029,
       "pass": "first"
     },
     {
@@ -534,7 +534,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.673,
+      "latency_ms": 6.19,
       "pass": "first"
     },
     {
@@ -551,7 +551,7 @@
         "osm-node-1548385513"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.842,
+      "latency_ms": 6.72,
       "pass": "first"
     },
     {
@@ -568,7 +568,7 @@
         "hilton-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.357,
+      "latency_ms": 6.007,
       "pass": "first"
     },
     {
@@ -585,7 +585,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.3,
+      "latency_ms": 6.318,
       "pass": "first"
     },
     {
@@ -602,7 +602,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.716,
+      "latency_ms": 6.607,
       "pass": "first"
     },
     {
@@ -619,7 +619,7 @@
         "hilton-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.184,
+      "latency_ms": 6.532,
       "pass": "first"
     },
     {
@@ -632,11 +632,11 @@
       "top_3_correct": true,
       "returned_ids": [
         "osm-node-1681212497",
-        "osm-node-2647234990",
-        "osm-node-2746692720"
+        "google-bellagio-hotel-casino-910ff9f38c",
+        "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.244,
+      "latency_ms": 6.039,
       "pass": "first"
     },
     {
@@ -653,7 +653,7 @@
         "osm-node-2610750910"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.244,
+      "latency_ms": 6.0,
       "pass": "first"
     },
     {
@@ -670,7 +670,7 @@
         "osm-node-2404396145"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.479,
+      "latency_ms": 6.079,
       "pass": "first"
     },
     {
@@ -687,7 +687,7 @@
         "osm-node-2393752745"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.598,
+      "latency_ms": 6.197,
       "pass": "first"
     },
     {
@@ -704,7 +704,7 @@
         "osm-node-1812003919"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 8.009,
+      "latency_ms": 6.043,
       "pass": "first"
     },
     {
@@ -721,7 +721,7 @@
         "osm-node-1534141175"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.219,
+      "latency_ms": 6.046,
       "pass": "first"
     },
     {
@@ -738,7 +738,7 @@
         "osm-node-2610750910"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.995,
+      "latency_ms": 6.323,
       "pass": "first"
     },
     {
@@ -755,7 +755,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 10.256,
+      "latency_ms": 6.0,
       "pass": "first"
     },
     {
@@ -772,7 +772,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.347,
+      "latency_ms": 5.985,
       "pass": "first"
     },
     {
@@ -789,7 +789,7 @@
         "osm-node-1701046656"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.359,
+      "latency_ms": 6.44,
       "pass": "first"
     },
     {
@@ -806,7 +806,7 @@
         "osm-node-2430693043"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.885,
+      "latency_ms": 6.12,
       "pass": "first"
     },
     {
@@ -823,7 +823,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.88,
+      "latency_ms": 6.256,
       "pass": "first"
     },
     {
@@ -840,7 +840,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.376,
+      "latency_ms": 6.257,
       "pass": "first"
     },
     {
@@ -857,7 +857,7 @@
         "grand-hyatt-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 8.161,
+      "latency_ms": 6.319,
       "pass": "first"
     },
     {
@@ -874,7 +874,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.06,
+      "latency_ms": 6.18,
       "pass": "first"
     },
     {
@@ -891,7 +891,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.883,
+      "latency_ms": 6.317,
       "pass": "first"
     },
     {
@@ -908,7 +908,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.038,
+      "latency_ms": 6.289,
       "pass": "first"
     },
     {
@@ -925,7 +925,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.722,
+      "latency_ms": 6.086,
       "pass": "first"
     },
     {
@@ -942,7 +942,7 @@
         "aloft-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.203,
+      "latency_ms": 6.456,
       "pass": "first"
     },
     {
@@ -959,7 +959,7 @@
         "osm-node-1822179465"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.71,
+      "latency_ms": 6.399,
       "pass": "first"
     },
     {
@@ -976,7 +976,7 @@
         "osm-node-1701046656"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.087,
+      "latency_ms": 6.158,
       "pass": "first"
     },
     {
@@ -989,11 +989,11 @@
       "top_3_correct": true,
       "returned_ids": [
         "osm-node-2688305792",
-        "osm-node-2402982876",
-        "osm-node-2021291518"
+        "google-reykjavik-konsulat-hotel-curio-collection-by-hil-fa8dd8ab58",
+        "osm-node-2402982876"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.519,
+      "latency_ms": 6.15,
       "pass": "first"
     },
     {
@@ -1010,7 +1010,7 @@
         "osm-node-1701046656"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.167,
+      "latency_ms": 6.076,
       "pass": "first"
     },
     {
@@ -1027,7 +1027,7 @@
         "osm-node-2419955974"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.817,
+      "latency_ms": 6.376,
       "pass": "first"
     },
     {
@@ -1044,7 +1044,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.487,
+      "latency_ms": 6.25,
       "pass": "first"
     },
     {
@@ -1061,7 +1061,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.946,
+      "latency_ms": 6.507,
       "pass": "first"
     },
     {
@@ -1078,7 +1078,7 @@
         "osm-node-497185970"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.992,
+      "latency_ms": 6.486,
       "pass": "first"
     },
     {
@@ -1095,7 +1095,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.815,
+      "latency_ms": 6.523,
       "pass": "first"
     },
     {
@@ -1112,7 +1112,7 @@
         "osm-node-2106855829"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.906,
+      "latency_ms": 6.243,
       "pass": "first"
     },
     {
@@ -1129,7 +1129,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.215,
+      "latency_ms": 5.971,
       "pass": "first"
     },
     {
@@ -1146,7 +1146,7 @@
         "osm-node-2445479954"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.683,
+      "latency_ms": 6.587,
       "pass": "first"
     },
     {
@@ -1163,7 +1163,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.401,
+      "latency_ms": 5.943,
       "pass": "first"
     },
     {
@@ -1180,7 +1180,7 @@
         "osm-node-1746291484"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.847,
+      "latency_ms": 6.614,
       "pass": "first"
     },
     {
@@ -1197,7 +1197,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.514,
+      "latency_ms": 6.094,
       "pass": "first"
     },
     {
@@ -1214,7 +1214,7 @@
         "osm-node-1936235342"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.062,
+      "latency_ms": 6.476,
       "pass": "first"
     },
     {
@@ -1231,7 +1231,7 @@
         "osm-node-2404396145"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.7,
+      "latency_ms": 6.73,
       "pass": "first"
     },
     {
@@ -1248,7 +1248,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.264,
+      "latency_ms": 5.953,
       "pass": "first"
     },
     {
@@ -1265,7 +1265,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.267,
+      "latency_ms": 6.015,
       "pass": "first"
     },
     {
@@ -1282,7 +1282,7 @@
         "google-shangri-la-kuala-lumpur-f6ac8fa63c"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.112,
+      "latency_ms": 6.543,
       "pass": "first"
     },
     {
@@ -1299,7 +1299,7 @@
         "osm-node-2125623080"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.125,
+      "latency_ms": 6.527,
       "pass": "first"
     },
     {
@@ -1316,7 +1316,7 @@
         "osm-node-1633424575"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.52,
+      "latency_ms": 6.126,
       "pass": "first"
     },
     {
@@ -1333,7 +1333,7 @@
         "osm-node-1598668612"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.369,
+      "latency_ms": 6.02,
       "pass": "first"
     },
     {
@@ -1350,7 +1350,7 @@
         "google-shangri-la-kuala-lumpur-f6ac8fa63c"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.779,
+      "latency_ms": 6.262,
       "pass": "first"
     },
     {
@@ -1367,7 +1367,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.267,
+      "latency_ms": 6.415,
       "pass": "first"
     },
     {
@@ -1384,7 +1384,7 @@
         "osm-node-1718802806"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.992,
+      "latency_ms": 6.822,
       "pass": "first"
     },
     {
@@ -1401,7 +1401,7 @@
         "google-resorts-world-genting-865dc9d4a7"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.594,
+      "latency_ms": 5.96,
       "pass": "first"
     },
     {
@@ -1418,7 +1418,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.427,
+      "latency_ms": 6.278,
       "pass": "first"
     },
     {
@@ -1435,7 +1435,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.38,
+      "latency_ms": 6.433,
       "pass": "first"
     },
     {
@@ -1452,7 +1452,7 @@
         "osm-node-1534141175"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.143,
+      "latency_ms": 6.622,
       "pass": "first"
     },
     {
@@ -1469,7 +1469,7 @@
         "osm-node-2393752745"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.058,
+      "latency_ms": 6.209,
       "pass": "first"
     },
     {
@@ -1486,7 +1486,7 @@
         "osm-node-1384082371"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.012,
+      "latency_ms": 6.318,
       "pass": "first"
     },
     {
@@ -1503,7 +1503,7 @@
         "osm-node-1812003919"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.467,
+      "latency_ms": 7.548,
       "pass": "first"
     },
     {
@@ -1520,7 +1520,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.76,
+      "latency_ms": 6.128,
       "pass": "first"
     },
     {
@@ -1537,7 +1537,7 @@
         "osm-node-2649602409"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.539,
+      "latency_ms": 6.309,
       "pass": "first"
     },
     {
@@ -1554,7 +1554,7 @@
         "osm-node-2879770304"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.608,
+      "latency_ms": 6.008,
       "pass": "first"
     },
     {
@@ -1571,7 +1571,7 @@
         "osm-node-2879770304"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.087,
+      "latency_ms": 6.545,
       "pass": "first"
     },
     {
@@ -1588,7 +1588,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.899,
+      "latency_ms": 6.308,
       "pass": "first"
     },
     {
@@ -1605,7 +1605,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.559,
+      "latency_ms": 6.137,
       "pass": "first"
     },
     {
@@ -1622,7 +1622,7 @@
         "osm-node-1154464420"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.733,
+      "latency_ms": 6.406,
       "pass": "first"
     },
     {
@@ -1639,7 +1639,7 @@
         "osm-node-1613009459"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.522,
+      "latency_ms": 6.518,
       "pass": "first"
     },
     {
@@ -1656,7 +1656,7 @@
         "osm-node-2419955974"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.183,
+      "latency_ms": 6.076,
       "pass": "first"
     },
     {
@@ -1673,7 +1673,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.714,
+      "latency_ms": 6.83,
       "pass": "first"
     },
     {
@@ -1690,7 +1690,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.537,
+      "latency_ms": 6.188,
       "pass": "first"
     },
     {
@@ -1707,7 +1707,7 @@
         "sunway-resort"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.712,
+      "latency_ms": 6.424,
       "pass": "first"
     },
     {
@@ -1720,11 +1720,11 @@
       "top_3_correct": true,
       "returned_ids": [
         "osm-node-1496009260",
-        "osm-node-2098778225",
-        "osm-node-2787449912"
+        "google-thingholt-by-center-hotels-ca9468cfb8",
+        "osm-node-2098778225"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.821,
+      "latency_ms": 6.504,
       "pass": "first"
     }
   ],
@@ -1743,7 +1743,7 @@
         "traders-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.831,
+      "latency_ms": 6.242,
       "pass": "repeat"
     },
     {
@@ -1760,7 +1760,7 @@
         "osm-node-2647235055"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.76,
+      "latency_ms": 6.475,
       "pass": "repeat"
     },
     {
@@ -1777,7 +1777,7 @@
         "osm-node-1384060911"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.805,
+      "latency_ms": 6.331,
       "pass": "repeat"
     },
     {
@@ -1794,7 +1794,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.503,
+      "latency_ms": 6.645,
       "pass": "repeat"
     },
     {
@@ -1811,7 +1811,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.565,
+      "latency_ms": 8.561,
       "pass": "repeat"
     },
     {
@@ -1828,7 +1828,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.571,
+      "latency_ms": 7.773,
       "pass": "repeat"
     },
     {
@@ -1845,7 +1845,7 @@
         "osm-node-497185970"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.774,
+      "latency_ms": 6.747,
       "pass": "repeat"
     },
     {
@@ -1862,7 +1862,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.339,
+      "latency_ms": 6.085,
       "pass": "repeat"
     },
     {
@@ -1879,7 +1879,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.235,
+      "latency_ms": 6.022,
       "pass": "repeat"
     },
     {
@@ -1896,7 +1896,7 @@
         "osm-node-2006520307"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.978,
+      "latency_ms": 6.568,
       "pass": "repeat"
     },
     {
@@ -1913,7 +1913,7 @@
         "sunway-resort"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.91,
+      "latency_ms": 6.435,
       "pass": "repeat"
     },
     {
@@ -1930,7 +1930,7 @@
         "osm-node-2006520307"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.94,
+      "latency_ms": 7.019,
       "pass": "repeat"
     },
     {
@@ -1947,7 +1947,7 @@
         "osm-node-2125623080"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.976,
+      "latency_ms": 6.481,
       "pass": "repeat"
     },
     {
@@ -1964,7 +1964,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.657,
+      "latency_ms": 6.257,
       "pass": "repeat"
     },
     {
@@ -1981,7 +1981,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.494,
+      "latency_ms": 6.133,
       "pass": "repeat"
     },
     {
@@ -1998,7 +1998,7 @@
         "grand-hyatt-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.333,
+      "latency_ms": 5.822,
       "pass": "repeat"
     },
     {
@@ -2015,7 +2015,7 @@
         "osm-node-1822179465"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.948,
+      "latency_ms": 6.583,
       "pass": "repeat"
     },
     {
@@ -2032,7 +2032,7 @@
         "sunway-resort"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.215,
+      "latency_ms": 6.503,
       "pass": "repeat"
     },
     {
@@ -2049,7 +2049,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.553,
+      "latency_ms": 5.977,
       "pass": "repeat"
     },
     {
@@ -2066,7 +2066,7 @@
         "google-hilton-petaling-jaya-39ec15793a"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.03,
+      "latency_ms": 6.804,
       "pass": "repeat"
     },
     {
@@ -2083,7 +2083,7 @@
         "osm-node-2006520307"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.099,
+      "latency_ms": 6.652,
       "pass": "repeat"
     },
     {
@@ -2100,7 +2100,7 @@
         "osm-node-1801296858"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.88,
+      "latency_ms": 6.507,
       "pass": "repeat"
     },
     {
@@ -2117,7 +2117,7 @@
         "osm-node-2647235055"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.722,
+      "latency_ms": 6.57,
       "pass": "repeat"
     },
     {
@@ -2134,7 +2134,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.641,
+      "latency_ms": 6.206,
       "pass": "repeat"
     },
     {
@@ -2151,7 +2151,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.812,
+      "latency_ms": 6.455,
       "pass": "repeat"
     },
     {
@@ -2168,7 +2168,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.507,
+      "latency_ms": 6.318,
       "pass": "repeat"
     },
     {
@@ -2185,7 +2185,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.407,
+      "latency_ms": 5.877,
       "pass": "repeat"
     },
     {
@@ -2202,7 +2202,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.244,
+      "latency_ms": 6.218,
       "pass": "repeat"
     },
     {
@@ -2219,7 +2219,7 @@
         "osm-node-1384060911"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.822,
+      "latency_ms": 6.559,
       "pass": "repeat"
     },
     {
@@ -2236,7 +2236,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.51,
+      "latency_ms": 6.359,
       "pass": "repeat"
     },
     {
@@ -2253,7 +2253,7 @@
         "osm-node-1548385513"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.822,
+      "latency_ms": 6.481,
       "pass": "repeat"
     },
     {
@@ -2270,7 +2270,7 @@
         "hilton-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.415,
+      "latency_ms": 6.0,
       "pass": "repeat"
     },
     {
@@ -2287,7 +2287,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.372,
+      "latency_ms": 6.215,
       "pass": "repeat"
     },
     {
@@ -2304,7 +2304,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.798,
+      "latency_ms": 6.287,
       "pass": "repeat"
     },
     {
@@ -2321,7 +2321,7 @@
         "hilton-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.298,
+      "latency_ms": 6.586,
       "pass": "repeat"
     },
     {
@@ -2334,11 +2334,11 @@
       "top_3_correct": true,
       "returned_ids": [
         "osm-node-1681212497",
-        "osm-node-2647234990",
-        "osm-node-2746692720"
+        "google-bellagio-hotel-casino-910ff9f38c",
+        "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.275,
+      "latency_ms": 6.282,
       "pass": "repeat"
     },
     {
@@ -2355,7 +2355,7 @@
         "osm-node-2610750910"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.418,
+      "latency_ms": 6.064,
       "pass": "repeat"
     },
     {
@@ -2372,7 +2372,7 @@
         "osm-node-2404396145"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.569,
+      "latency_ms": 6.33,
       "pass": "repeat"
     },
     {
@@ -2389,7 +2389,7 @@
         "osm-node-2393752745"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.382,
+      "latency_ms": 6.02,
       "pass": "repeat"
     },
     {
@@ -2406,7 +2406,7 @@
         "osm-node-1812003919"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.473,
+      "latency_ms": 5.989,
       "pass": "repeat"
     },
     {
@@ -2423,7 +2423,7 @@
         "osm-node-1534141175"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.497,
+      "latency_ms": 6.644,
       "pass": "repeat"
     },
     {
@@ -2440,7 +2440,7 @@
         "osm-node-2610750910"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.453,
+      "latency_ms": 6.12,
       "pass": "repeat"
     },
     {
@@ -2457,7 +2457,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.59,
+      "latency_ms": 5.992,
       "pass": "repeat"
     },
     {
@@ -2474,7 +2474,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.32,
+      "latency_ms": 6.214,
       "pass": "repeat"
     },
     {
@@ -2491,7 +2491,7 @@
         "osm-node-1701046656"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.743,
+      "latency_ms": 6.189,
       "pass": "repeat"
     },
     {
@@ -2508,7 +2508,7 @@
         "osm-node-2430693043"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.858,
+      "latency_ms": 6.292,
       "pass": "repeat"
     },
     {
@@ -2525,7 +2525,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.374,
+      "latency_ms": 6.068,
       "pass": "repeat"
     },
     {
@@ -2542,7 +2542,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.79,
+      "latency_ms": 6.333,
       "pass": "repeat"
     },
     {
@@ -2559,7 +2559,7 @@
         "grand-hyatt-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.892,
+      "latency_ms": 6.607,
       "pass": "repeat"
     },
     {
@@ -2576,7 +2576,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.594,
+      "latency_ms": 5.975,
       "pass": "repeat"
     },
     {
@@ -2593,7 +2593,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.49,
+      "latency_ms": 6.113,
       "pass": "repeat"
     },
     {
@@ -2610,7 +2610,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.553,
+      "latency_ms": 6.475,
       "pass": "repeat"
     },
     {
@@ -2627,7 +2627,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.435,
+      "latency_ms": 5.989,
       "pass": "repeat"
     },
     {
@@ -2644,7 +2644,7 @@
         "aloft-kl"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.999,
+      "latency_ms": 6.631,
       "pass": "repeat"
     },
     {
@@ -2661,7 +2661,7 @@
         "osm-node-1822179465"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.947,
+      "latency_ms": 6.213,
       "pass": "repeat"
     },
     {
@@ -2678,7 +2678,7 @@
         "osm-node-1701046656"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.648,
+      "latency_ms": 6.113,
       "pass": "repeat"
     },
     {
@@ -2691,11 +2691,11 @@
       "top_3_correct": true,
       "returned_ids": [
         "osm-node-2688305792",
-        "osm-node-2402982876",
-        "osm-node-2021291518"
+        "google-reykjavik-konsulat-hotel-curio-collection-by-hil-fa8dd8ab58",
+        "osm-node-2402982876"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.724,
+      "latency_ms": 6.264,
       "pass": "repeat"
     },
     {
@@ -2712,7 +2712,7 @@
         "osm-node-1701046656"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.492,
+      "latency_ms": 5.82,
       "pass": "repeat"
     },
     {
@@ -2729,7 +2729,7 @@
         "osm-node-2419955974"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.893,
+      "latency_ms": 6.692,
       "pass": "repeat"
     },
     {
@@ -2746,7 +2746,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.971,
+      "latency_ms": 6.478,
       "pass": "repeat"
     },
     {
@@ -2763,7 +2763,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.765,
+      "latency_ms": 6.318,
       "pass": "repeat"
     },
     {
@@ -2780,7 +2780,7 @@
         "osm-node-497185970"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.827,
+      "latency_ms": 6.53,
       "pass": "repeat"
     },
     {
@@ -2797,7 +2797,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.833,
+      "latency_ms": 6.356,
       "pass": "repeat"
     },
     {
@@ -2814,7 +2814,7 @@
         "osm-node-2106855829"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.928,
+      "latency_ms": 6.152,
       "pass": "repeat"
     },
     {
@@ -2831,7 +2831,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.442,
+      "latency_ms": 6.281,
       "pass": "repeat"
     },
     {
@@ -2848,7 +2848,7 @@
         "osm-node-2445479954"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.608,
+      "latency_ms": 6.257,
       "pass": "repeat"
     },
     {
@@ -2865,7 +2865,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.5,
+      "latency_ms": 5.989,
       "pass": "repeat"
     },
     {
@@ -2882,7 +2882,7 @@
         "osm-node-1746291484"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.716,
+      "latency_ms": 6.709,
       "pass": "repeat"
     },
     {
@@ -2899,7 +2899,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.163,
+      "latency_ms": 5.996,
       "pass": "repeat"
     },
     {
@@ -2916,7 +2916,7 @@
         "osm-node-1936235342"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.932,
+      "latency_ms": 6.627,
       "pass": "repeat"
     },
     {
@@ -2933,7 +2933,7 @@
         "osm-node-2404396145"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.117,
+      "latency_ms": 6.428,
       "pass": "repeat"
     },
     {
@@ -2950,7 +2950,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.338,
+      "latency_ms": 5.914,
       "pass": "repeat"
     },
     {
@@ -2967,7 +2967,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.193,
+      "latency_ms": 6.217,
       "pass": "repeat"
     },
     {
@@ -2984,7 +2984,7 @@
         "google-shangri-la-kuala-lumpur-f6ac8fa63c"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.876,
+      "latency_ms": 6.268,
       "pass": "repeat"
     },
     {
@@ -3001,7 +3001,7 @@
         "osm-node-2125623080"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.257,
+      "latency_ms": 6.722,
       "pass": "repeat"
     },
     {
@@ -3018,7 +3018,7 @@
         "osm-node-1633424575"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.302,
+      "latency_ms": 6.09,
       "pass": "repeat"
     },
     {
@@ -3035,7 +3035,7 @@
         "osm-node-1598668612"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.391,
+      "latency_ms": 6.335,
       "pass": "repeat"
     },
     {
@@ -3052,7 +3052,7 @@
         "google-shangri-la-kuala-lumpur-f6ac8fa63c"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.504,
+      "latency_ms": 6.586,
       "pass": "repeat"
     },
     {
@@ -3069,7 +3069,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.569,
+      "latency_ms": 6.444,
       "pass": "repeat"
     },
     {
@@ -3086,7 +3086,7 @@
         "osm-node-1718802806"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.349,
+      "latency_ms": 6.977,
       "pass": "repeat"
     },
     {
@@ -3103,7 +3103,7 @@
         "google-resorts-world-genting-865dc9d4a7"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.3,
+      "latency_ms": 6.359,
       "pass": "repeat"
     },
     {
@@ -3120,7 +3120,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.571,
+      "latency_ms": 5.912,
       "pass": "repeat"
     },
     {
@@ -3137,7 +3137,7 @@
         "osm-node-1327998442"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.626,
+      "latency_ms": 6.623,
       "pass": "repeat"
     },
     {
@@ -3154,7 +3154,7 @@
         "osm-node-1534141175"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.808,
+      "latency_ms": 6.455,
       "pass": "repeat"
     },
     {
@@ -3171,7 +3171,7 @@
         "osm-node-2393752745"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.685,
+      "latency_ms": 6.12,
       "pass": "repeat"
     },
     {
@@ -3188,7 +3188,7 @@
         "osm-node-1384082371"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.741,
+      "latency_ms": 6.628,
       "pass": "repeat"
     },
     {
@@ -3205,7 +3205,7 @@
         "osm-node-1812003919"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.508,
+      "latency_ms": 6.076,
       "pass": "repeat"
     },
     {
@@ -3222,7 +3222,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.472,
+      "latency_ms": 6.239,
       "pass": "repeat"
     },
     {
@@ -3239,7 +3239,7 @@
         "osm-node-2649602409"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.384,
+      "latency_ms": 6.362,
       "pass": "repeat"
     },
     {
@@ -3256,7 +3256,7 @@
         "osm-node-2879770304"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.508,
+      "latency_ms": 6.065,
       "pass": "repeat"
     },
     {
@@ -3273,7 +3273,7 @@
         "osm-node-2879770304"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.881,
+      "latency_ms": 6.731,
       "pass": "repeat"
     },
     {
@@ -3290,7 +3290,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.455,
+      "latency_ms": 6.174,
       "pass": "repeat"
     },
     {
@@ -3307,7 +3307,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.432,
+      "latency_ms": 6.064,
       "pass": "repeat"
     },
     {
@@ -3324,7 +3324,7 @@
         "osm-node-1154464420"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.783,
+      "latency_ms": 6.527,
       "pass": "repeat"
     },
     {
@@ -3341,7 +3341,7 @@
         "osm-node-1613009459"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.603,
+      "latency_ms": 6.437,
       "pass": "repeat"
     },
     {
@@ -3358,7 +3358,7 @@
         "osm-node-2419955974"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 6.129,
+      "latency_ms": 6.043,
       "pass": "repeat"
     },
     {
@@ -3375,7 +3375,7 @@
         "osm-node-2647234990"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.266,
+      "latency_ms": 6.463,
       "pass": "repeat"
     },
     {
@@ -3392,7 +3392,7 @@
         "osm-node-2746692720"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.495,
+      "latency_ms": 6.209,
       "pass": "repeat"
     },
     {
@@ -3409,7 +3409,7 @@
         "sunway-resort"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.389,
+      "latency_ms": 6.597,
       "pass": "repeat"
     },
     {
@@ -3422,11 +3422,11 @@
       "top_3_correct": true,
       "returned_ids": [
         "osm-node-1496009260",
-        "osm-node-2098778225",
-        "osm-node-2787449912"
+        "google-thingholt-by-center-hotels-ca9468cfb8",
+        "osm-node-2098778225"
       ],
       "top_match_confidence": 0.99,
-      "latency_ms": 7.347,
+      "latency_ms": 6.252,
       "pass": "repeat"
     }
   ]

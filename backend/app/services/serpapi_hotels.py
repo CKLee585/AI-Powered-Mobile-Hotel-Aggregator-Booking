@@ -8,7 +8,7 @@ import re
 import sqlite3
 import unicodedata
 from datetime import datetime, timedelta, timezone
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import Decimal, DecimalException, InvalidOperation, ROUND_HALF_UP
 from urllib.parse import parse_qs, urlsplit
 from weakref import WeakValueDictionary
 
@@ -308,6 +308,42 @@ def _stay_quote_link(value, key, stay):
     return link
 
 
+def _quote_link_breakdown(
+    direct: str, key: str, quoted_total: Decimal
+) -> OfferPriceBreakdown | None:
+    params = parse_qs(urlsplit(direct).query, keep_blank_values=True)
+    currency_keys, total_key, tax_key = {
+        "booking": (("selected_currency", "xfc"), "ext_price_total", "ext_price_tax"),
+        "agoda": (("Currency", "PartnerCurrency"), "PriceTotal", "PriceTax"),
+        "trip": (("curr",), "br", "tf"),
+    }[key]
+    currencies = [value for name in currency_keys for value in params.get(name, [])]
+    if not currencies or any(value.upper() != "MYR" for value in currencies):
+        return None
+    if key == "trip" and params.get("display") != ["incavg"]:
+        return None
+    try:
+        (total_value,) = params.get(total_key, [])
+        (tax_value,) = params.get(tax_key, [])
+        (fee_value,) = params.get("PriceFee", ["0"]) if key == "agoda" else ["0"]
+        total, tax, fee = map(Decimal, (total_value, tax_value, fee_value))
+        if not (total.is_finite() and tax.is_finite() and fee.is_finite()):
+            return None
+        taxes_and_fees = tax + fee
+        if not (
+            0 <= taxes_and_fees < total
+            and abs(total - quoted_total) <= Decimal("2.00")
+        ):
+            return None
+        return OfferPriceBreakdown(
+            base_amount=_money(total - taxes_and_fees),
+            taxes_and_fees=_money(taxes_and_fees),
+            total_amount=_money(total),
+        )
+    except (DecimalException, ValueError):
+        return None
+
+
 def _offer(
     row,
     key,
@@ -359,6 +395,12 @@ def _offer(
             total_amount=_money(inclusive),
         )
     direct = _stay_quote_link(row.get("link"), key, stay)
+    quote_breakdown = None
+    if direct and breakdown is None and taxes == "unknown" and full is not None:
+        quote_breakdown = _quote_link_breakdown(direct, key, full)
+        if quote_breakdown is not None:
+            breakdown = quote_breakdown
+            taxes = "included"
     remarks = _strings(row.get("discount_remarks"))
     conditions = remarks + _strings(row.get("inclusions"))
     has_discount = bool(row.get("_has_discount") or remarks)
@@ -383,6 +425,8 @@ def _offer(
         "excluded": "Google Hotels reports taxes and fees extra.",
         "unknown": "Tax inclusion was not supplied by Google Hotels.",
     }[taxes]
+    if quote_breakdown is not None:
+        note = "The provider quote link reports taxes and fees included."
     offer = ProviderOffer(
         id=f"{hotel.id}-serpapi-{key}",
         hotel_id=hotel.id,
@@ -569,7 +613,7 @@ async def compare_google_hotel_offers(cfg, hotel, stay, client):
     cache_key = hashlib.sha256(
         json.dumps(
             {
-                "version": 4,
+                "version": 5,
                 "identity": identity,
                 "stay": quote_stay.model_dump(mode="json"),
                 "currency": "MYR",

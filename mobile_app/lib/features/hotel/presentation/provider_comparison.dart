@@ -355,9 +355,46 @@ class _ProviderComparisonState extends State<ProviderComparison> {
             '${_adults == 1 ? 'adult' : 'adults'}, $_rooms '
             '${_rooms == 1 ? 'room' : 'rooms'}, ${_dates.duration.inDays} '
             '${_dates.duration.inDays == 1 ? 'night' : 'nights'}.'),
-        const Text('Compared by displayed nightly amount. Taxes, room types '
-            'and cancellation terms can differ. Member/app discounts may require '
-            'eligibility. Confirm the final total on the provider.'),
+        Container(
+          key: const ValueKey('price-update-notice'),
+          margin: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: AppTheme.softBlue,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: const Color(0xFFD6DAEE)),
+          ),
+          child: const Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(Icons.info_outline, size: 18, color: AppTheme.brandBlue),
+              SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Prices may update on the provider website',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.navy,
+                      ),
+                    ),
+                    SizedBox(height: 2),
+                    Text(
+                      'Shown rates are snapshots compared by nightly amount. '
+                      'Live prices can update on Booking.com, Agoda, or Trip.com '
+                      'based on real-time room availability; taxes, room types '
+                      'and cancellation terms can differ. Confirm the final '
+                      'total before booking.',
+                      style: TextStyle(fontSize: 12),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
         if (ranking.comparable.any((rate) => rate.unverifiedFilters.isNotEmpty))
           const Padding(
             padding: EdgeInsets.only(top: 8),

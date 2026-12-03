@@ -2,13 +2,21 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../../../core/config/app_config.dart';
+import '../../../core/navigation/safe_external_redirection.dart';
 import '../../../core/theme/app_theme.dart';
+import '../data/provider_repository.dart';
+import '../domain/provider_website_links.dart';
 
 /// Full-screen wrapper kept for existing callers and tests.
 class ReviewInsightsPage extends StatelessWidget {
-  const ReviewInsightsPage(
-      {super.key, required this.hotelId, required this.hotelName, this.client});
-  final String hotelId, hotelName;
+  const ReviewInsightsPage({
+    super.key,
+    required this.hotelId,
+    required this.hotelName,
+    this.address = '',
+    this.client,
+  });
+  final String hotelId, hotelName, address;
   final http.Client? client;
 
   @override
@@ -19,19 +27,24 @@ class ReviewInsightsPage extends StatelessWidget {
         Text(hotelName, style: Theme.of(context).textTheme.headlineSmall),
         const SizedBox(height: 12),
         ReviewInsightsContent(
-            hotelId: hotelId, hotelName: hotelName, client: client),
+            hotelId: hotelId,
+            hotelName: hotelName,
+            address: address,
+            client: client),
       ])));
 }
 
 /// The review-insight loading and evidence logic, usable inside a tab.
 class ReviewInsightsContent extends StatefulWidget {
-  const ReviewInsightsContent(
-      {super.key,
-      required this.hotelId,
-      required this.hotelName,
-      this.client,
-      this.rating = 0});
-  final String hotelId, hotelName;
+  const ReviewInsightsContent({
+    super.key,
+    required this.hotelId,
+    required this.hotelName,
+    this.address = '',
+    this.client,
+    this.rating = 0,
+  });
+  final String hotelId, hotelName, address;
   final http.Client? client;
 
   /// Source (Google Places) rating shown beside the analysed-review count.
@@ -42,8 +55,10 @@ class ReviewInsightsContent extends StatefulWidget {
 
 class _ReviewInsightsState extends State<ReviewInsightsContent> {
   late final client = widget.client ?? http.Client();
+  late final _providerRepo = ProviderRepository(client: client);
   late Future<Map<String, dynamic>> result = load();
   String _aspect = 'all';
+  String? _openingProvider;
   Future<Map<String, dynamic>> load() async {
     final uri = Uri.parse(AppConfig.apiBaseUrl).replace(pathSegments: [
       'api',
@@ -94,6 +109,7 @@ class _ReviewInsightsState extends State<ReviewInsightsContent> {
                 TextButton(
                     onPressed: () => setState(() => result = load()),
                     child: const Text('Retry')),
+                _platformReviewLinks(context),
               ]);
         }
         final groups = snapshot.data!['groups'] as List;
@@ -109,8 +125,94 @@ class _ReviewInsightsState extends State<ReviewInsightsContent> {
           _aspectChips(groups),
           for (final polarity in ['positive', 'negative'])
             _section(context, polarity, groups),
+          _platformReviewLinks(context),
         ]);
       });
+
+  Future<void> _openPlatformReviews(ProviderWebsiteLink website) async {
+    if (_openingProvider != null) return;
+    setState(() => _openingProvider = website.provider);
+    final today = DateUtils.dateOnly(DateTime.now());
+    final checkin = today.add(const Duration(days: 1));
+    final checkout = today.add(const Duration(days: 2));
+    var destination = website.url;
+    var matched = false;
+    try {
+      final resolved = await _providerRepo.resolvePropertyLink(
+        provider: website.provider,
+        hotelName: widget.hotelName,
+        hotelId: widget.hotelId,
+        checkin: checkin,
+        checkout: checkout,
+        adults: 2,
+        rooms: 1,
+      );
+      if (resolved != null) {
+        destination = resolved;
+        matched = true;
+      }
+    } catch (_) {
+      // Keep the validated hotel-name search link if property resolution fails.
+    } finally {
+      if (mounted) setState(() => _openingProvider = null);
+    }
+    if (!mounted) return;
+    await showSafeRedirectionDialog(
+      context,
+      website.provider,
+      widget.hotelName,
+      destination.toString(),
+      propertyLinkAvailable: matched,
+    );
+  }
+
+  Widget _platformReviewLinks(BuildContext context) {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final websites = buildProviderWebsiteLinks(
+      hotelName: widget.hotelName,
+      address: widget.address,
+      checkin: today.add(const Duration(days: 1)),
+      checkout: today.add(const Duration(days: 2)),
+      adults: 2,
+      rooms: 1,
+    );
+    return Padding(
+      padding: const EdgeInsets.only(top: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Read more guest reviews',
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          const Text(
+              'Open this hotel on Booking.com, Agoda, or Trip.com to inspect '
+              'additional real guest comments on each platform.'),
+          const SizedBox(height: 10),
+          for (final website in websites)
+            Card(
+              margin: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                key: ValueKey('review-link-${website.provider}'),
+                leading: const Icon(Icons.reviews_outlined,
+                    color: AppTheme.brandBlue),
+                title: Text(website.provider,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w700, color: AppTheme.navy)),
+                subtitle: Text('Read guest reviews on ${website.provider}'),
+                trailing: _openingProvider == website.provider
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.open_in_new, size: 18),
+                onTap: _openingProvider != null
+                    ? null
+                    : () => _openPlatformReviews(website),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 
   int _reviewCount(List groups) => {
         for (final g in groups)
@@ -190,11 +292,13 @@ class _ReviewInsightsState extends State<ReviewInsightsContent> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('"${e['quote']}"'),
-                        const SizedBox(height: 8),
                         Text('${e['author']} · Google Places',
                             style: const TextStyle(
-                                fontSize: 12, fontWeight: FontWeight.w600)),
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.navy)),
+                        const SizedBox(height: 6),
+                        Text('"${e['quote']}"'),
                       ]),
                 ),
               ),
@@ -264,9 +368,15 @@ class _ReviewInsightsState extends State<ReviewInsightsContent> {
                   ),
                   for (final e in g['evidence'])
                     ListTile(
-                        title: Text(e['quote']),
-                        subtitle: Text(
-                            "${e['author']} · Google Places\nReview ID: ${e['review_id']}"))
+                        title: Text('${e['author']} · Google Places',
+                            style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.navy)),
+                        subtitle: Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(e['quote']),
+                        ))
                 ]),
           ),
       ]),

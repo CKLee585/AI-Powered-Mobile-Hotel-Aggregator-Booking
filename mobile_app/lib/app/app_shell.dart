@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../core/storage/user_library.dart';
 import '../core/theme/app_theme.dart';
+import '../features/candidates/domain/hotel_photo_repository.dart';
 import '../features/library/presentation/saved_history_page.dart';
 import '../features/search/domain/hotel_repository.dart';
 import '../features/search/presentation/discovery_page.dart';
@@ -11,9 +13,14 @@ import '../features/settings/presentation/settings_page.dart';
 /// Home is the unchanged [DiscoveryPage]. The other tabs are built the first
 /// time they are opened and then kept alive.
 class AppShell extends StatefulWidget {
-  const AppShell({super.key, required this.repository});
+  const AppShell({
+    super.key,
+    required this.repository,
+    this.photoRepository,
+  });
 
   final HotelRepository repository;
+  final HotelPhotoRepository? photoRepository;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -23,10 +30,25 @@ class _AppShellState extends State<AppShell> {
   int _index = 0;
   final _opened = <int>{0};
 
+  @override
+  void initState() {
+    super.initState();
+    UserLibrary.instance.load();
+  }
+
   Widget _page(int i) => switch (i) {
-        0 => DiscoveryPage(repository: widget.repository),
-        1 => const SavedHistoryPage(initialTab: 0),
-        2 => const SavedHistoryPage(initialTab: 1),
+        0 => DiscoveryPage(
+            repository: widget.repository,
+            photoRepository: widget.photoRepository,
+          ),
+        1 => SavedHistoryPage(
+            initialTab: 0,
+            photoRepository: widget.photoRepository,
+          ),
+        2 => SavedHistoryPage(
+            initialTab: 1,
+            photoRepository: widget.photoRepository,
+          ),
         _ => const SettingsPage(),
       };
 

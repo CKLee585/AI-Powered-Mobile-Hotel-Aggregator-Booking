@@ -2,6 +2,8 @@
 
 import json
 import re
+import subprocess
+from pathlib import Path
 from functools import lru_cache
 
 ASPECTS = ("cleanliness", "location", "value", "safety", "service", "noise")
@@ -10,6 +12,17 @@ LABELS = {f"{a}/{p}" for a in ASPECTS for p in ("positive", "negative", "neutral
 
 @lru_cache(maxsize=1)
 def classifier(bundle):
+    if bundle and (bundle / "candidate.joblib").is_file():
+        def predict(texts, **kwargs):
+            try:
+                result = subprocess.run(
+                    [str(bundle/".venv/bin/python"), "-I", str(Path(__file__).with_name("frozen_o2_worker.py")), str(bundle)],
+                    input=json.dumps(texts), capture_output=True, text=True, timeout=30, check=True,
+                )
+            except subprocess.SubprocessError as exc:
+                raise RuntimeError("Frozen review model unavailable.") from exc
+            return json.loads(result.stdout)
+        return predict
     if not bundle or json.loads((bundle / "metrics.json").read_text()).get("demo") is not False:
         raise ValueError("A study export is required.")
     from transformers import pipeline

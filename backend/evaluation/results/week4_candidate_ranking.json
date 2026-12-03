@@ -1,11 +1,11 @@
 {
   "dataset": "herewego Week 4 controlled candidate-ranking cases",
   "dataset_version": "1.0",
-  "ranking_version": "week4-rapidfuzz-vision-v4",
+  "ranking_version": "week5-identity-first-vision-v6",
   "scope": "Controlled local readiness evidence only. This report does not claim the Objective 1 comparison against existing platforms.",
   "comparison_to_existing_platforms": "not_evaluated_in_week_4",
   "catalogue": {
-    "curated_hotels": 5,
+    "curated_hotels": 105,
     "controlled_disambiguation_distractors": 2
   },
   "metrics": {
@@ -53,15 +53,15 @@
           },
           {
             "rank": 2,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.6304
+            "hotel_id": "osm-node-2609399589",
+            "name": "MH Sentral Sungai Siput",
+            "match_confidence": 0.7339
           },
           {
             "rank": 3,
-            "hotel_id": "evaluation-hilton-petaling-jaya",
-            "name": "Hilton Petaling Jaya",
-            "match_confidence": 0.6304
+            "hotel_id": "osm-node-2074051042",
+            "name": "Sunrise Village Resort",
+            "match_confidence": 0.7339
           }
         ]
       },
@@ -82,15 +82,15 @@
           },
           {
             "rank": 2,
-            "hotel_id": "grand-hyatt-kl",
-            "name": "Grand Hyatt Kuala Lumpur",
-            "match_confidence": 0.7902
+            "hotel_id": "osm-node-2746692720",
+            "name": "RH Hotel",
+            "match_confidence": 0.89
           },
           {
             "rank": 3,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.7191
+            "hotel_id": "osm-node-2647234990",
+            "name": "NH Hotel",
+            "match_confidence": 0.8521
           }
         ]
       },
@@ -111,15 +111,15 @@
           },
           {
             "rank": 2,
-            "hotel_id": "grand-hyatt-kl",
-            "name": "Grand Hyatt Kuala Lumpur",
-            "match_confidence": 0.6543
+            "hotel_id": "osm-node-1784328411",
+            "name": "OYO 1026 Hotel Lutana",
+            "match_confidence": 0.702
           },
           {
             "rank": 3,
-            "hotel_id": "traders-kl",
-            "name": "Traders Hotel Kuala Lumpur",
-            "match_confidence": 0.6121
+            "hotel_id": "osm-node-2706193099",
+            "name": "Purnama Hotel",
+            "match_confidence": 0.6676
           }
         ]
       },
@@ -169,15 +169,15 @@
           },
           {
             "rank": 2,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.7564
+            "hotel_id": "osm-node-2454068885",
+            "name": "GoldenHill",
+            "match_confidence": 0.84
           },
           {
             "rank": 3,
-            "hotel_id": "aloft-kl",
-            "name": "Aloft Kuala Lumpur Sentral",
-            "match_confidence": 0.7564
+            "hotel_id": "osm-node-1718983876",
+            "name": "The Crown Borneo Hotel",
+            "match_confidence": 0.84
           }
         ]
       },
@@ -233,9 +233,9 @@
           },
           {
             "rank": 3,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.7718
+            "hotel_id": "osm-node-2746692720",
+            "name": "RH Hotel",
+            "match_confidence": 0.8632
           }
         ]
       },
@@ -291,9 +291,9 @@
           },
           {
             "rank": 3,
-            "hotel_id": "grand-hyatt-kl",
-            "name": "Grand Hyatt Kuala Lumpur",
-            "match_confidence": 0.8467
+            "hotel_id": "osm-node-1770397776",
+            "name": "Royale Chulan Kuala Lumpur",
+            "match_confidence": 0.8569
           }
         ]
       },
@@ -320,9 +320,9 @@
           },
           {
             "rank": 3,
-            "hotel_id": "traders-kl",
-            "name": "Traders Hotel Kuala Lumpur",
-            "match_confidence": 0.6747
+            "hotel_id": "osm-node-1635661887",
+            "name": "Le M\u00e9ridien Kuala Lumpur",
+            "match_confidence": 0.784
           }
         ]
       },
@@ -394,7 +394,7 @@
             "rank": 1,
             "hotel_id": "aloft-kl",
             "name": "Aloft Kuala Lumpur Sentral",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
@@ -425,7 +425,7 @@
             "rank": 1,
             "hotel_id": "grand-hyatt-kl",
             "name": "Grand Hyatt Kuala Lumpur",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
@@ -456,7 +456,7 @@
             "rank": 1,
             "hotel_id": "hilton-kl",
             "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
@@ -466,9 +466,9 @@
           },
           {
             "rank": 3,
-            "hotel_id": "evaluation-hilton-shah-alam",
-            "name": "Hilton Shah Alam Glenmarie",
-            "match_confidence": 0.7739
+            "hotel_id": "osm-node-2098778225",
+            "name": "Batang Ai Longhouse Resort, Managed by Hilton",
+            "match_confidence": 0.9415
           }
         ]
       },
@@ -487,7 +487,7 @@
             "rank": 1,
             "hotel_id": "sunway-resort",
             "name": "Sunway Resort Hotel",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
@@ -497,9 +497,9 @@
           },
           {
             "rank": 3,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.6429
+            "hotel_id": "osm-node-2445473960",
+            "name": "360 Xpress Citycenter",
+            "match_confidence": 0.68
           }
         ]
       },
@@ -518,7 +518,7 @@
             "rank": 1,
             "hotel_id": "traders-kl",
             "name": "Traders Hotel Kuala Lumpur",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
@@ -585,7 +585,7 @@
             "rank": 1,
             "hotel_id": "sunway-resort",
             "name": "Sunway Resort Hotel",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
@@ -660,9 +660,9 @@
           },
           {
             "rank": 3,
-            "hotel_id": "evaluation-hilton-shah-alam",
-            "name": "Hilton Shah Alam Glenmarie",
-            "match_confidence": 0.8608
+            "hotel_id": "osm-node-2098778225",
+            "name": "Batang Ai Longhouse Resort, Managed by Hilton",
+            "match_confidence": 0.8843
           }
         ]
       },
@@ -715,19 +715,19 @@
             "rank": 1,
             "hotel_id": "sunway-resort",
             "name": "Sunway Resort Hotel",
-            "match_confidence": 0.96
+            "match_confidence": 0.99
           },
           {
             "rank": 2,
-            "hotel_id": "evaluation-hilton-petaling-jaya",
-            "name": "Hilton Petaling Jaya",
-            "match_confidence": 0.5967
+            "hotel_id": "osm-node-1822179465",
+            "name": "D'Coconut Lagoon Island Resort",
+            "match_confidence": 0.906
           },
           {
             "rank": 3,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.5712
+            "hotel_id": "osm-node-2098778225",
+            "name": "Batang Ai Longhouse Resort, Managed by Hilton",
+            "match_confidence": 0.68
           }
         ]
       },
@@ -751,14 +751,14 @@
           },
           {
             "rank": 2,
-            "hotel_id": "hilton-kl",
-            "name": "Hilton Kuala Lumpur",
-            "match_confidence": 0.68
+            "hotel_id": "osm-node-2125621281",
+            "name": "Hard Rock Hotel Penang",
+            "match_confidence": 0.7039
           },
           {
             "rank": 3,
-            "hotel_id": "aloft-kl",
-            "name": "Aloft Kuala Lumpur Sentral",
+            "hotel_id": "hilton-kl",
+            "name": "Hilton Kuala Lumpur",
             "match_confidence": 0.68
           }
         ]

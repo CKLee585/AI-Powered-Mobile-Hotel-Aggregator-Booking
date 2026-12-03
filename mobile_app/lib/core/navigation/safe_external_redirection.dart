@@ -40,8 +40,10 @@ Future<void> showSafeRedirectionDialog(BuildContext context,
                   ],
                   const SizedBox(height: 12),
                   Text('You are leaving herewego to complete your reservation '
-                      'on $providerName. Check the hotel, dates, guests and final '
-                      'price on the provider before booking.'),
+                      'on $providerName. Prices update in real time on the '
+                      'provider website and may differ from the snapshot shown '
+                      'here. Check the hotel, dates, guests and final price '
+                      'before booking.'),
                   const SizedBox(height: 12),
                   const Text('This prototype does not process payments, create '
                       'reservations or handle cancellations.'),

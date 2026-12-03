@@ -943,9 +943,15 @@ async def review_insights(place_id: str, response: Response,
         raise HTTPException(422, "Invalid hotel ID.")
     if not settings.o2_bundle:
         return {"status": "model_unavailable", "groups": []}
-    google_id = (catalog.place_id_for(place_id) or settings.google_hotel_place_ids.get(place_id)
-                 if catalog.find(place_id) else place_id)
-    if not google_id or places.source_name != "google_places":
+    if places.source_name != "google_places":
+        return {"status": "source_unavailable", "groups": []}
+    hotel = catalog.find(place_id)
+    google_id = (
+        await _resolve_google_place_id(hotel, settings, catalog, places)
+        if hotel is not None
+        else place_id
+    )
+    if not google_id:
         return {"status": "source_unavailable", "groups": []}
     try:
         details = await asyncio.wait_for(places.get_details(google_id), settings.google_places_timeout_seconds)
@@ -1059,6 +1065,52 @@ async def provider_property_link(
         return await resolve_property_link(settings, hotel, request, client)
 
 
+async def _resolve_google_place_id(
+    hotel: HotelRecord,
+    settings: Settings,
+    catalog: HotelCatalog,
+    places: PlaceSearchAdapter,
+) -> str | None:
+    if places.source_name != "google_places":
+        return None
+    known_id = catalog.place_id_for(hotel.id) or settings.google_hotel_place_ids.get(
+        hotel.id
+    )
+    if known_id:
+        return known_id
+
+    coordinates = catalog.coordinates_for(hotel.id)
+    location = detect_image_location(VisionEvidence(web_clues=(hotel.name, hotel.address)))
+    try:
+        candidates = await asyncio.wait_for(
+            places.search_text(
+                f"{hotel.name}, {hotel.address}",
+                3,
+                context=PlaceSearchContext(
+                    region_code=location.region_code,
+                    latitude=coordinates[0] if coordinates else None,
+                    longitude=coordinates[1] if coordinates else None,
+                ),
+            ),
+            settings.google_places_timeout_seconds,
+        )
+    except (PlaceSearchError, asyncio.TimeoutError):
+        return None
+
+    matches = [
+        candidate
+        for candidate in candidates
+        if _best_photo_candidate(hotel, [candidate], coordinates=coordinates) is not None
+    ]
+    if len(matches) != 1:
+        return None
+    place_id = matches[0].place_id
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,255}", place_id):
+        return None
+    catalog.remember_place_id(hotel.id, place_id)
+    return place_id
+
+
 async def _offers_for_hotel(
     hotel: HotelRecord,
     request: OfferSearch,
@@ -1066,37 +1118,7 @@ async def _offers_for_hotel(
     catalog: HotelCatalog,
     places: PlaceSearchAdapter,
 ) -> list[ProviderResult]:
-    if places.source_name == "google_places" and not (
-        catalog.place_id_for(hotel.id) or settings.google_hotel_place_ids.get(hotel.id)
-    ):
-        coordinates = catalog.coordinates_for(hotel.id)
-        location = detect_image_location(
-            VisionEvidence(web_clues=(hotel.name, hotel.address))
-        )
-        try:
-            candidates = await asyncio.wait_for(
-                places.search_text(
-                    f"{hotel.name}, {hotel.address}",
-                    3,
-                    context=PlaceSearchContext(
-                        region_code=location.region_code,
-                        latitude=coordinates[0] if coordinates else None,
-                        longitude=coordinates[1] if coordinates else None,
-                    ),
-                ),
-                settings.google_places_timeout_seconds,
-            )
-            matches = [
-                candidate
-                for candidate in candidates
-                if _best_photo_candidate(hotel, [candidate], coordinates=coordinates)
-                is not None
-            ]
-            if len(matches) == 1:
-                match = matches[0]
-                catalog.remember_place_id(hotel.id, match.place_id)
-        except (PlaceSearchError, asyncio.TimeoutError):
-            pass
+    await _resolve_google_place_id(hotel, settings, catalog, places)
     identity, business_status = await current_offer_identity(
         settings, catalog, hotel, places
     )

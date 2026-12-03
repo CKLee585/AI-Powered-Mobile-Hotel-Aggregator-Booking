@@ -5,15 +5,21 @@ import '../../../app/app.dart';
 import '../../../core/session/app_session.dart';
 import '../../../core/storage/user_library.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../candidates/domain/hotel_photo_repository.dart';
 import '../../library/presentation/saved_history_page.dart';
 import '../../candidates/presentation/candidate_confirmation_page.dart';
 import '../domain/hotel_repository.dart';
 import '../domain/stay_filters.dart';
 
 class DiscoveryPage extends StatefulWidget {
-  const DiscoveryPage({super.key, required this.repository});
+  const DiscoveryPage({
+    super.key,
+    required this.repository,
+    this.photoRepository,
+  });
 
   final HotelRepository repository;
+  final HotelPhotoRepository? photoRepository;
 
   @override
   State<DiscoveryPage> createState() => _DiscoveryPageState();
@@ -208,6 +214,7 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
                 return _RecentComparisons(
                   hotels: recent,
                   filters: _selectedFilters,
+                  photoRepository: widget.photoRepository,
                 );
               },
             ),
@@ -251,10 +258,15 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
 }
 
 class _RecentComparisons extends StatelessWidget {
-  const _RecentComparisons({required this.hotels, required this.filters});
+  const _RecentComparisons({
+    required this.hotels,
+    required this.filters,
+    this.photoRepository,
+  });
 
   final List<LibraryHotel> hotels;
   final Set<String> filters;
+  final HotelPhotoRepository? photoRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -266,7 +278,7 @@ class _RecentComparisons extends StatelessWidget {
             style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 12),
         SizedBox(
-          height: 176,
+          height: 196,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             itemCount: hotels.length,
@@ -283,12 +295,13 @@ class _RecentComparisons extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Container(
-                          height: 64,
+                        HotelPhotoThumbnail(
+                          hotelId: hotel.id,
+                          hotelName: hotel.name,
                           width: double.infinity,
-                          color: AppTheme.softBlue,
-                          child: const Icon(Icons.apartment,
-                              color: AppTheme.brandBlue, size: 32),
+                          height: 84,
+                          iconSize: 32,
+                          photoRepository: photoRepository,
                         ),
                         Padding(
                           padding: const EdgeInsets.all(12),

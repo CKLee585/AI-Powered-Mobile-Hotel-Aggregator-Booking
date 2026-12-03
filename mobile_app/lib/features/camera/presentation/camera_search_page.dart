@@ -235,6 +235,8 @@ class _CameraSearchPageState extends State<CameraSearchPage>
       );
       if (!mounted) return;
       UserLibrary.instance.addScan(ScanRecord(
+        hotelId:
+            result.candidates.isEmpty ? null : result.candidates.first.id,
         label: result.candidates.isEmpty
             ? 'Unknown Scan'
             : result.candidates.first.name,

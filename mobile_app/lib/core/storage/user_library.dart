@@ -44,14 +44,17 @@ class ScanRecord {
     required this.scannedAt,
     required this.matches,
     required this.source,
+    this.hotelId,
   });
 
   final String label;
   final DateTime scannedAt;
   final int matches;
   final String source;
+  final String? hotelId;
 
   Map<String, dynamic> toJson() => {
+        if (hotelId != null) 'id': hotelId,
         'label': label,
         'scannedAt': scannedAt.toIso8601String(),
         'matches': matches,
@@ -60,11 +63,13 @@ class ScanRecord {
 
   static ScanRecord? tryParse(Object? raw) {
     if (raw is! Map) return null;
+    final id = raw['id'];
     final label = raw['label'];
     final at = DateTime.tryParse('${raw['scannedAt']}');
     final matches = raw['matches'];
     if (label is! String || at == null || matches is! int) return null;
     return ScanRecord(
+      hotelId: id is String && id.isNotEmpty ? id : null,
       label: label,
       scannedAt: at,
       matches: matches,

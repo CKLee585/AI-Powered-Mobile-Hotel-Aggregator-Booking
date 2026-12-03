@@ -36,21 +36,13 @@ def trusted_provider_url(url: str, provider: str) -> str:
 
 
 def canonical_provider_url(url: str, provider: str) -> str:
-    """Normalize a known Trip locale without allowing regional hosts in the app."""
+    """Normalize Trip country hosts to the app's allowlisted host."""
     if isinstance(url, str) and not re.search(r"[\x00-\x20\x7f\\]", url):
         parts = urlsplit(url)
         if (
             provider == "trip"
             and parts.scheme == "https"
-            and parts.netloc
-            in {
-                "mx.trip.com",
-                "my.trip.com",
-                "uk.trip.com",
-                "us.trip.com",
-                "hk.trip.com",
-                "sg.trip.com",
-            }
+            and re.fullmatch(r"[a-z]{2}\.trip\.com", parts.netloc)
             and parts.path.startswith("/hotels/")
         ):
             url = urlunsplit(parts._replace(netloc="www.trip.com"))
@@ -112,6 +104,11 @@ def build_booking_links(
         "agoda": ("checkIn", "checkOut", "adults", "rooms"),
         "trip": ("checkin", "checkout", "adult", "crn"),
     }
+    currency_keys = {
+        "booking": "selected_currency",
+        "agoda": "currencyCode",
+        "trip": "curr",
+    }
     direct = {}
     for key, value in (direct_property_urls or {}).items():
         normalized = key.casefold().removesuffix(".com")
@@ -124,6 +121,7 @@ def build_booking_links(
         params = dict(
             zip(keys[provider], (start.isoformat(), end.isoformat(), adults, rooms))
         )
+        params[currency_keys[provider]] = "MYR"
         if provider == "agoda":
             params["los"] = (end - start).days
         if provider not in direct:

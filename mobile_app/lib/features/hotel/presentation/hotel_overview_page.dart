@@ -134,6 +134,7 @@ class _HotelOverviewPageState extends State<HotelOverviewPage> {
                 child: ReviewInsightsContent(
                     hotelId: hotel.id,
                     hotelName: hotel.name,
+                    address: hotel.address,
                     rating: hotel.rating),
               ),
           ],

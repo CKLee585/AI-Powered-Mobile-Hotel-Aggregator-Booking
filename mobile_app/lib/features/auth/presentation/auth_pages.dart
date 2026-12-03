@@ -3,15 +3,6 @@ import 'package:flutter/material.dart';
 import '../../../core/session/app_session.dart';
 import '../../../core/theme/app_theme.dart';
 
-void _googleNotice(BuildContext context) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('Google sign-in is not part of this prototype. '
-          'Use email or continue as guest.'),
-    ),
-  );
-}
-
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
 class _BrandMark extends StatelessWidget {
@@ -177,26 +168,7 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: _submit,
                   child: const Text('Sign In'),
                 ),
-                const SizedBox(height: 16),
-                const Row(children: [
-                  Expanded(child: Divider()),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    child: Text('Or continue with',
-                        style: TextStyle(fontSize: 12)),
-                  ),
-                  Expanded(child: Divider()),
-                ]),
-                const SizedBox(height: 16),
-                OutlinedButton.icon(
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    shape: const StadiumBorder(),
-                  ),
-                  onPressed: () => _googleNotice(context),
-                  icon: const Icon(Icons.g_mobiledata, size: 28),
-                  label: const Text('Login with Google'),
-                ),
+                const SizedBox(height: 12),
                 TextButton(
                   onPressed: AppSession.instance.continueAsGuest,
                   child: const Text('Continue as guest'),
@@ -330,25 +302,6 @@ class _SignUpPageState extends State<SignUpPage> {
                     FilledButton(
                       onPressed: _submit,
                       child: const Text('Create Account'),
-                    ),
-                    const SizedBox(height: 16),
-                    const Row(children: [
-                      Expanded(child: Divider()),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 10),
-                        child: Text('OR', style: TextStyle(fontSize: 12)),
-                      ),
-                      Expanded(child: Divider()),
-                    ]),
-                    const SizedBox(height: 16),
-                    OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(0, 48),
-                        shape: const StadiumBorder(),
-                      ),
-                      onPressed: () => _googleNotice(context),
-                      icon: const Icon(Icons.g_mobiledata, size: 28),
-                      label: const Text('Sign up with Google'),
                     ),
                   ]),
                   const SizedBox(height: 16),
