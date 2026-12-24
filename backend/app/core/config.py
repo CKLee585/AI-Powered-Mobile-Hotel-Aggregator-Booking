@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     database_path: Path = (
         Path(__file__).resolve().parents[1] / "data" / "herewego.db"
     )
+    accounts_database_path: Path = (
+        Path(__file__).resolve().parents[1] / "data" / "user_accounts.db"
+    )
     allowed_origins: str = "http://localhost,http://127.0.0.1"
     google_places_api_key: SecretStr | None = None
     google_places_endpoint: str = (

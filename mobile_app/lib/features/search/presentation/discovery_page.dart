@@ -121,9 +121,23 @@ class _DiscoveryPageState extends State<DiscoveryPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'herewego',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/images/herewego_mark.png',
+              key: const Key('appBarLogo'),
+              height: 28,
+              width: 28,
+              fit: BoxFit.contain,
+              semanticLabel: 'herewego logo',
+            ),
+            const SizedBox(width: 8),
+            const Text(
+              'herewego',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ],
         ),
       ),
       body: SafeArea(

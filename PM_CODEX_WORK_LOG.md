@@ -240,3 +240,145 @@
   - `CP2_Final_Report.md` — Complete Markdown source (Front Matter, Chapters 1–5, IEEE References `[1]–[38]`, Appendices A–D).
   - `Lee_Chun_Kit_22070593_CP2_Final_Report.docx` — Formatted Sunway University CP2 Word document (3 sections: Cover Page, Roman-numeral front matter `ii+`, Arabic-numeral body `1+`; 12 Heading 1 sections, 36 Heading 2 subsections, 18 styled tables, 9 numbered figures with 15 embedded high-DPI PNGs, and 3 highlighted `[PENDING REAL DATA]` callout boxes for O1 platform baseline, O2 `final_blind_03`, and O3 SUS pilot).
   - `figures/` — 12 fresh live Pixel 3a emulator screenshots (`1080×2220`) covering Home, Top-3 Candidates, Hotel Overview, Live MYR Offers + Base/Tax Breakdown + Price-Update Banner, Safe External Redirect Dialog, AI Review Insights, Expanded Real Google Places Quotes, Booking.com/Agoda/Trip.com Review Links, Saved Hotels, Scan History, and Settings, plus 3 matplotlib charts generated directly from verified JSON evaluation results.
+---
+
+## Session 10 — 2026-12-05 (16:37 MYT · SQLite Multi-Account Authentication & Isolated Per-Account Saved/Search History)
+
+- **User Request:** Add a real database behind Login / Sign Up so different user accounts keep completely separate Saved Hotels, Recent Comparisons, and Scan History.
+- **Backend Changes (`backend/`):**
+  - `backend/app/schemas/accounts.py` *(new)* — Strict `extra="forbid"` Pydantic request/response schemas (`SignUpRequest`, `LoginRequest`, `AuthSessionResponse`, `LibraryHotelPayload`, `ScanRecordPayload`, `UserLibraryResponse`).
+  - `backend/app/services/user_accounts.py` *(new)* — SQLite `UserAccountStore` (`backend/app/data/user_accounts.db`, separate from `herewego.db` so dataset regeneration never wipes accounts) managing 5 tables (`users`, `user_sessions`, `user_saved_hotels`, `user_recent_hotels`, `user_scan_history`), salted `PBKDF2-HMAC-SHA256` password hashing (200,000 iterations, constant-time verification), SHA-256-hashed 30-day opaque bearer tokens, and strict `user_id` isolation.
+  - `backend/app/core/config.py` — Added `accounts_database_path` setting; added `backend/app/data/user_accounts.db*` to `.gitignore`.
+  - `backend/app/api/v1/router.py` — Added `POST /api/v1/auth/signup`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/library`, `PUT/DELETE /api/v1/library/saved/{hotel_id}`, `POST /api/v1/library/recent`, `POST /api/v1/library/scans`, and `DELETE /api/v1/library/history` (all enforcing `Cache-Control: no-store`).
+  - `backend/tests/api/test_accounts.py` *(new)* — Verified password/token non-plaintext storage in SQLite, 409 duplicate signup, 401 invalid login, token revocation on logout, `extra="forbid"` 422, and strict cross-account saved/recent/scan isolation.
+- **Mobile Changes (`mobile_app/`):**
+  - `mobile_app/lib/features/auth/data/account_repository.dart` *(new)* — `AccountRepository`, `RemoteAccountRepository`, and `AccountTokenStore` (persists only opaque bearer token, never passwords).
+  - `mobile_app/lib/core/storage/user_library.dart` — Added `switchAccount()` & `clearInMemory()`, syncing signed-in accounts directly with the SQLite backend while scoping guest/offline local storage per account and preserving all 8 `MASVS-STORAGE-2` allowlisted fields.
+  - `mobile_app/lib/features/auth/presentation/auth_pages.dart`, `mobile_app/lib/app/app.dart`, `mobile_app/lib/app/app_shell.dart`, `mobile_app/lib/features/settings/presentation/settings_page.dart` — Wired Sign Up, Sign In (with loading indicators and inline server error banners), Guest mode, session restore on startup, and Sign Out token revocation + library clearing.
+  - `mobile_app/test/app/account_isolation_test.dart` *(new)* & `mobile_app/test/app/app_shell_test.dart` — Added full multi-account widget isolation test (Account A vs. Account B + wrong-password check + Account A restore) and updated Data Sharing notice assertion.
+- **Verification & Deployment:**
+  - `backend/.venv/bin/python -m pytest backend/tests -q` → **254 passed, 0 failed** (including all 5 OWASP MASVS checks PASS).
+  - `flutter analyze` → **0 issues**; `flutter test` → **109 passed, 0 failed**.
+  - Deployed updated backend files to `/Users/leechunkit/Library/Application Support/herewego/backend/app/` and restarted `com.herewego.backend`; verified live multi-account SQLite isolation smoke test against `http://127.0.0.1:8000` (and cleaned up smoke-test rows).
+  - Built updated `android-arm64` debug APK (`mobile_app/build/app/outputs/flutter-apk/app-debug.apk`, `45.6s`).
+  - Updated `CP2_Final_Report.md` and regenerated `Lee_Chun_Kit_22070593_CP2_Final_Report.docx`.
+---
+
+## Session 11 — 2026-12-06 (14:33 MYT · CP2 Final Report Page Separation Polish & Fresh Live O3 Metrics)
+
+- **User Request:** Polish the CP2 Final Report Word document so every page and section separates cleanly and clearly.
+- **Live Verification Refresh:**
+  - Re-ran `backend/scripts/run_o3_evaluation.py --live-url http://127.0.0.1:8000` → **OVERALL PASS** (6 Dec 2026): **8/8 functional checks** (`sunway-resort` live review insights: 11 groups, 51 evidence rows), **6/6 live latency benchmarks** (Health p50 `0.803 ms`, Plain Search `6.659 ms`, Filtered Search `1.788 ms`, Photos `434.753 ms`, Offers `22.673 ms`, Live O2 Review Insights `2,294.884 ms`), and **5/5 OWASP MASVS checks** (`54` mobile files scanned, `0` credential findings).
+- **Report Layout & Content Upgrades (`CP2_Final_Report.md` & `Lee_Chun_Kit_22070593_CP2_Final_Report.docx`):**
+  - Fixed cover-page title line wrap (`"Computer Vision and Sentiment Analysis..."`) and balanced cover-page typography.
+  - Replaced bare empty page-break paragraphs with native `page_break_before = True` so zero blank top lines or orphan pages occur.
+  - Added Word auto-update fields (`<w:updateFields w:val="true"/>`) and compact 48-entry multi-level Table of Contents (all chapters + subsections fitting cleanly on 1 page), plus dedicated pages for Abstract (`ii`), TOC (`iii`), List of Figures (`iv`), List of Tables (`v`), and List of Abbreviations (`vi`).
+  - Added subtle running header (`herewego — Capstone Project 2 Final Report`) on all Arabic-numbered body pages (`1+`).
+  - Added fresh live Pixel 3a Login screenshot (`fig_ui_login.png`), separated all 7 live UI Figures (Figures 4.1–4.7) onto clean dedicated pages sized (`2.22 in` paired / `4.75 in` portrait height) with explanatory paragraphs beneath each caption, updated Cycle count (`nine` refinement cycles, Cycles 1–9), regenerated `fig_chart_o3_latency.png` from the 6 Dec 2026 live JSON, and separated every major Chapter 4 evaluation section (`4.2`, `4.2.2`, `4.3`, `4.4`, `4.4.2`, `4.4.3`, `4.5`, `4.5.3`, `4.5.4`, `4.6`) and every Appendix (`Appendix A`, `B`, `C`, `D`) onto its own clean page.
+  - Audited generated `.docx`: **16 embedded PNGs**, **10 Figures**, **18 Tables**, **48 TOC entries**, **0 formatting/markdown leaks**.
+---
+
+## Session 12 — 2026-12-06 (16:03 MYT · CP2 Final Report Degree-Level Readability Rewrite)
+
+- **User Request:** Rewrite the CP2 Final Report so it is easy to understand and pitched cleanly at Bachelor of Software Engineering (Hons) degree level.
+- **Changes Made (`CP2_Final_Report.md` & `Lee_Chun_Kit_22070593_CP2_Final_Report.docx`):**
+  - Rewrote Abstract and Chapters 1–5 into clear, natural undergraduate Bachelor's academic English (shorter sentences, technical terms explained briefly in plain language, raw code filenames/function identifiers kept out of running prose and placed cleanly in tables/appendices).
+  - Preserved 100% of verified real metrics (254/254 backend tests, 109/109 Flutter tests, 8/8 functional, 6/6 live latency, 5/5 OWASP MASVS, Week 4 24/24, Week 5 100/100, O2 HAMOS 0.4258 → 0.7592 / 4-fold CV 0.7240 / external OpinRank 0.3831, live 3-hotel quotes), exact unchanged CP1 Objectives (O1–O3), all 38 IEEE references, all 30 clean page breaks, 10 Figures (16 embedded PNGs), 18 Tables, and 3 honest `[PENDING REAL DATA]` boxes.
+  - Audited rebuilt `.docx`: **48 TOC entries**, **10 Figures**, **18 Tables**, **16 embedded PNGs**, **30 clean native page breaks**, **0 formatting leaks**.
+
+---
+
+## Session 13 — 2026-12-06 (17:00 MYT · CP2 Supervisor Meeting Logbook — Weeks 5, 7 & 9)
+
+- **User Request:** Complete Weeks 5, 7, and 9 in `ChunKit_CP2_Meeting_Log.docx` on Sunway OneDrive/SharePoint matching the existing Week 3 template.
+- **SharePoint Word Online Status:**
+  - Read the full existing document (`Page 6 of 6`, `703 words`: Page 1 Student Information, Week 3 `12 Oct – 18 Oct 2026` completed, Week 5 `26 Oct – 31 Oct 2026` empty template, Weeks 7 & 9 not yet present) via the authenticated browser pane.
+  - Direct automated editing inside Word Online's cross-origin editor iframe (`word-edit.officeapps.live.com`) was blocked by browser sandbox frame-input restrictions (`UNSUPPORTED_IN_CROSS_ORIGIN_FRAME`), leaving the SharePoint file untouched.
+- **Deliverables Created (`/Users/leechunkit/Desktop/Codex AI Skill/CP2/CP2_Final_Report/`):**
+  - `ChunKit_CP2_Meeting_Log.docx` (46.6 KB, 2,950 words, 9 tables, 4 native page breaks, 0 formatting leaks) — Ready-to-upload Sunway FET/SCAI CP2 Logbook preserving Page 1 and Week 3 verbatim, with completed, chronologically verified, degree-level entries for **Week 5** (`26 Oct – 31 Oct 2026`), **Week 7** (`9 Nov – 15 Nov 2026`), and **Week 9** (`23 Nov – 29 Nov 2026`), blank `Supervisor's Feedback (if any):` sections, and aligned non-splitting signature blocks.
+  - `Meeting_Log_Weeks_5_7_9.md` — Clean copy-paste reference of Weeks 5, 7, and 9.
+
+---
+
+## Session 14 — 2026-12-07 (11:09 MYT · Independent SQLite Guest Accounts & Startup Isolation Fix)
+
+- **User Question & Request:** Check whether the guest user account has an independent database; if not, make the guest user account independent.
+- **Root Causes Found:**
+  1. Guest mode (`Continue as guest`) previously bypassed `user_accounts.db` and wrote to device-local `SharedPreferences`.
+  2. `UserLibrary._scopedKey()` mapped `'guest@local'` to bare unscoped keys (`library.saved`, `library.recent`, `library.scans`), causing Guest to share storage with legacy pre-SQLite data (`scope == null`).
+  3. `_EntryGate` mounted `AppShell` as soon as `AppSession.instance.load()` completed — before `UserLibrary.instance.switchAccount(...)` finished — briefly calling `UserLibrary.load()` with `_accountScope == null`.
+- **Backend Changes (`backend/`):**
+  - `backend/app/schemas/accounts.py` & `backend/app/schemas/__init__.py` — Added strict `extra="forbid"` `GuestSessionRequest`, added `is_guest` on `UserProfileResponse` and `guest_key` on `AuthSessionResponse`, and blocked reserved `@guest.local` / `guest@local` addresses from `signup` and `login`.
+  - `backend/app/services/user_accounts.py` — Added `is_guest` and `guest_key_hash` columns to `users` (with safe idempotent `ALTER TABLE` migration + partial unique index so existing registered accounts stay intact), blocked password login on `is_guest = 1` rows, and added `create_or_resume_guest()` issuing unique per-device SQLite guest accounts (`guest-<16hex>@guest.local`) with SHA-256-hashed `guest_key` and 30-day bearer token.
+  - `backend/app/api/v1/router.py` — Added `POST /api/v1/auth/guest` with `Cache-Control: no-store`.
+- **Flutter Changes (`mobile_app/`):**
+  - `mobile_app/lib/core/session/app_session.dart` — Added `isGuest` getter and optional `email` parameter on `continueAsGuest()` (preserving `MASVS-STORAGE-2` key allowlist).
+  - `mobile_app/lib/core/storage/user_library.dart` — Removed `'guest@local'` bare-key fallback in `_scopedKey()` so offline/mock guest uses `library.*.guest@local`, never bare legacy keys.
+  - `mobile_app/lib/features/auth/data/account_repository.dart` — Added `continueAsGuest()` and opaque `auth.guest_key` persistence in `AccountTokenStore`.
+  - `mobile_app/lib/features/auth/presentation/auth_pages.dart` — Wired `LoginPage._continueAsGuest()` to `POST /api/v1/auth/guest` when backend is enabled (with scoped local fallback in mock/offline tests).
+  - `mobile_app/lib/app/app.dart` — Added `_restoring` guard in `_EntryGate` to eliminate the startup hydration race and automatically migrate legacy local `'guest@local'` sessions into independent SQLite guest accounts.
+  - `mobile_app/lib/features/settings/presentation/settings_page.dart` — Displayed `'Guest account (independent)'` subtitle and updated Data Sharing disclosure.
+- **Verification & Deployment:**
+  - Added tests in `backend/tests/api/test_accounts.py` (+2 tests: multi-guest/user isolation, reserved email rejection, logout/resume, and legacy DB migration) and `mobile_app/test/app/account_isolation_test.dart` (+2 tests: remote guest DB isolation from users & legacy keys, and offline `guest@local` key scoping).
+  - **Backend `pytest`:** **256/256 PASS** (including `MASVS-STORAGE-2`).
+  - **Flutter:** **`flutter analyze` 0 issues**, **`flutter test` 111/111 PASS**.
+  - Synced updated backend files to `/Users/leechunkit/Library/Application Support/herewego/backend/app/`, restarted LaunchAgent `com.herewego.backend`, verified live 2-guest SQLite smoke test (`existing_registered_users=1` intact, smoke rows deleted).
+  - Rebuilt Android ARM64 debug APK (`mobile_app/build/app/outputs/flutter-apk/app-debug.apk`, 47.3 s). Note: no emulator was currently booted via `adb devices`, so install with `adb install -r` once the emulator is started.
+
+---
+
+## Session 15 — 2026-12-07 (11:29 MYT · Apply Official HERE WE GO App Logo & Android Adaptive Icons)
+
+- **User Request:** Set the uploaded **HERE WE GO** split-shield compass logo as the app logo, including on the Android emulator launcher icon.
+- **Asset Generation:**
+  - Faithfully upscaled the uploaded `150 × 76` PNG (`#0D2039` deep navy + `#5A93B3` steel blue, exact split-shield H/globe/compass + `HERE WE GO` wordmark with stemless 3-bar `E`) to `1376 × 768` and verified exact geometric fidelity side-by-side.
+  - Removed only exterior white via border flood-fill (preserving the solid white lower-left facet inside the compass needle) and generated:
+    - Flutter assets (`mobile_app/assets/images/herewego_logo.png` `1024×429`, `herewego_mark.png` `512×512`).
+    - Android legacy launcher icons (`mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png`, `48–192 px`, 68% padded on `#FFFFFF`).
+    - Android API 26+ adaptive icons (`mipmap-anydpi-v26/ic_launcher.xml`, `ic_launcher_round.xml`, `values/ic_launcher_background.xml`, and `ic_launcher_foreground.png` `108–432 px`, 42% fill ratio centered safely inside the circular mask).
+    - Android splash logos (`drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/launch_logo.png` + updated `launch_background.xml` / `drawable-v21/launch_background.xml`).
+- **App Integration:**
+  - `mobile_app/pubspec.yaml` — Registered `assets/images/herewego_logo.png` and `assets/images/herewego_mark.png`.
+  - `mobile_app/android/app/src/main/AndroidManifest.xml` — Added `android:roundIcon="@mipmap/ic_launcher_round"`.
+  - `mobile_app/lib/features/auth/presentation/auth_pages.dart` — Replaced `_BrandMark` placeholder icon with the full `herewego_logo.png` lockup on Login & Sign Up and added it to the Onboarding header.
+  - `mobile_app/lib/features/search/presentation/discovery_page.dart` — Added `herewego_mark.png` (`Key('appBarLogo')`) next to the `herewego` title in the Home AppBar.
+  - `mobile_app/test/app/app_shell_test.dart` — Scoped Home photo cache assertion to `HotelPhotoThumbnail` and asserted `Key('appBarLogo')`.
+- **Verification & Live Emulator Deployment:**
+  - `flutter analyze`: **0 issues**; `flutter test`: **111/111 PASS**; `test_o3_evaluation.py` (OWASP MASVS): **PASS**.
+  - Built `android-arm64` debug APK (`61.8 s`, contains both the new logo and Session 14 independent SQLite guest accounts), booted `Pixel_3a_API_34_extension_level_7_arm64-v8a`, installed with `adb install -r` (`Success`), cold-launched (`2.52 s`), and visually verified crisp circular launcher icon on Home Screen, App Drawer, and Home AppBar (plus confirmed clean independent guest Home state with zero legacy leakage).
+
+---
+
+## Session 16 — 2026-12-07 (12:02 MYT · Fix Intermittent Image Scan 422s, Improve Photo Reliability & Add Scanned Image Preview)
+
+- **User Issue:** Image scan sometimes worked and sometimes failed (`422`), and needed to return accurate hotel matches while reliably displaying images.
+- **Live Diagnostic Across All 13 Emulator Gallery Photos (`7/13` → `13/13` = 100%):**
+  1. **Missing Malaysian states/destinations + no GPS fallback (`image_location.py` & `router.py`):** Addresses in Pahang (`Genting Highlands`, `Tanah Rata` / `Cameron Highlands`) returned `address_region = None`, causing `_visual_location_matches()` to reject exact #1 matches (`Genting SkyWorlds Hotel`, `Hotel De'la Ferns`). Expanded `_REGION_RULES["MY"]` to all Malaysian states & key tourist hubs, added `MO`/`AU`/`VN`/`GB`/`AE`, and added `coordinates_region()` GPS fallback when country text is absent.
+  2. **Generic Web Detection / YouTube listicle noise hijacking `_build_place_query()` (`router.py`):** Pure category labels (`Hotel`, `Resort`, `commercial building`) and clickbait titles (`THE 10 BEST Hotels...`, `China's 5-Star Hotels...`) outscored real hotel names (`The Lakehouse Cameron Highlands`, `First World Hotel`, `GRAND HYATT`, `MGM Shanghai West Bund`, `Kowloon Shangri-La`). Added `_GENERIC_VISUAL_TOKENS` + `_LISTICLE_TITLE_PATTERN` filtering, distinctive-token requirement, OCR/logo anchor boosting, regional entity mismatch filtering, secondary fallback query retry, and visual cache bump (`v7`).
+  3. **Listicle location bias (`image_location.py`):** Per-clue scoring now down-weights generic listicle titles and boosts entities matching OCR/logo anchor tokens so `295683727.jpg` resolves cleanly to `HK` (`Kowloon Shangri-La, Hong Kong`) instead of `CN`.
+  4. **Tie-breaking & multi-word brand signboards (`router.py`):** Added `_primary_visual_affinity()` so `Genting SkyWorlds Hotel` ranks #1 over `Resorts World Genting` and `Kowloon Shangri-La` ranks #1 over `Island Shangri-La`. Multi-word brand signboards without city clues (`>= 2` distinctive core tokens, e.g. `GRAND HYATT`) now surface honest candidate branches capped at `<= 0.78` similarity while single generic chain words (`HILTON`) and `THE HOTEL` remain rejected (`422`).
+  5. **Verified multi-photo fallback + TTL cache (`places.py` & `router.py`):** Added `GooglePlacesAdapter.get_photos(place_id, limit=4)` (same single Place Details API call), trying up to 4 verified property photos if the first photo returns `None`/fails, plus a 15-minute in-memory TTL cache for live `GooglePlacesAdapter` responses.
+- **Flutter UI Changes (`mobile_app/`):**
+  - `camera_search_page.dart` — Keeps scanned image bytes strictly in memory (`_previewImageBytes`, never saved to disk/DB) to display the photo inside the `"Analyzing hotel image..."` card, inside failure dialogs (`"Could not match image"`), and passes it to `Confirm hotel`.
+  - `candidate_confirmation_page.dart` — Displays the user's scanned image (`Key('scannedImagePreview')`) side-by-side with Cloud Vision clues & candidate hotel photos, plus loading spinner and 1-time automatic `Image.network` error retry on `_HotelThumbnail`.
+  - `remote_hotel_photo_repository.dart` — Added a 250 ms retry backoff before the bounded single retry on transient 5xx/timeout errors.
+- **Verification & Deployment:**
+  - Added 6 backend regression tests (`test_image_location.py`, `test_api.py`) and 1 Flutter widget test (`candidate_confirmation_test.dart`).
+  - **Backend `pytest`:** **262/262 PASS** (including OWASP MASVS).
+  - **Flutter:** `flutter analyze` **0 issues**, `flutter test` **112/112 PASS**.
+  - Deployed to `/Users/leechunkit/Library/Application Support/herewego/backend/app/`, restarted `com.herewego.backend`, verified **6/6 previously-failing gallery photos live** (`13/13` total) all return their exact #1 hotel AND HTTP `200 OK` Google Places photos.
+  - Rebuilt ARM64 debug APK (`47.9 s`) and installed onto live Pixel 3a emulator (`adb install -r`).
+
+---
+
+## Session 17 — 2026-12-07 (18:34 MYT · Live O2 Worker Path Hardening, Live O3 Re-Verification & CP2 Final Report Rebuild)
+
+- **Live O2 Worker Fix:** Discovered during live `run_o3_evaluation.py` execution that both the deployed and repository `backend/.runtime/o2-frozen/.venv` interpreters still symlinked into `/private/tmp/herewego-o2-grid/bin/python` (which macOS cleared after reboot), causing live review insights to return `status=model_unavailable`. Repaired both `.venv` symlinks and `pyvenv.cfg` to use the persistent Xcode system Python 3.9 interpreter, verified all 6 SHA-256 frozen artifacts match, and restarted `com.herewego.backend`.
+- **Re-Verified Full System & Live O3 Suite (7 Dec 2026):**
+  - `backend/.venv/bin/python -m pytest backend/tests -q`: **262/262 PASS**.
+  - `flutter analyze`: **0 issues**; `flutter test`: **112/112 PASS**.
+  - `run_o3_evaluation.py --live-url http://127.0.0.1:8000`: **O3 technical evaluation PASS** — **8/8** functional checks PASS (`sunway-resort` HTTP 200, `status=ready`, 11 groups, 51 evidence rows), **6/6** live latency checks PASS (`1.301 ms` `/health`, `7.137 ms` text search, `2.037 ms` filtered search, `230.701 ms` cached photos, `21.348 ms` cached offers, `2,102.171 ms` live O2 review insights), and **5/5** OWASP MASVS checks PASS (**57** mobile files scanned, 0 findings).
+- **Updated Screenshots & CP2 Final Report (`CP2_Final_Report/`):**
+  - Captured and visually inspected live Pixel 3a emulator screenshots (`fig_ui_launcher.png`, `fig_ui_login.png`, `fig_ui_home_top.png`, `fig_ui_home.png`, `fig_ui_scan_candidates.png`, `fig_ui_settings.png`) and regenerated `fig_chart_o3_latency.png` from the Dec 7 evaluation JSON.
+  - Updated `CP2_Final_Report.md` across Abstract, Chapter 3, Chapter 4 (new Figures 4.1–4.11, Cycles 10–12 in Table 4.2, O1 13/13 live gallery scan results, Dec 7 O2/O3 Tables 4.7–4.10), and Chapter 5 (`262/262`, `112/112`, `13/13`, clear degree-level prose, honest `[PENDING REAL DATA]` human-study gates preserved).
+  - Rebuilt `Lee_Chun_Kit_22070593_CP2_Final_Report.docx` (`7,992,301 bytes`; 48 TOC entries, 11 indexed figures, 18 indexed tables, 18 embedded PNG images, `<w:updateFields w:val="true"/>`, 0 XML formatting leaks).

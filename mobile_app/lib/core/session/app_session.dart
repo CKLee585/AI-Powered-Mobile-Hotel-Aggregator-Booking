@@ -22,6 +22,11 @@ class AppSession extends ChangeNotifier {
   bool get loaded => _loaded;
   bool get onboardingDone => _onboardingDone;
   bool get signedIn => _email != null;
+  bool get isGuest {
+    final current = _email?.toLowerCase();
+    return current == 'guest@local' ||
+        (current != null && current.endsWith('@guest.local'));
+  }
   String get displayName =>
       (_name == null || _name!.isEmpty) ? 'Guest' : _name!;
   String get firstName => displayName.split(' ').first;
@@ -61,8 +66,9 @@ class AppSession extends ChangeNotifier {
     });
   }
 
-  Future<void> continueAsGuest() async {
-    _email = 'guest@local';
+  Future<void> continueAsGuest({String? email}) async {
+    final cleaned = email?.trim();
+    _email = (cleaned != null && cleaned.isNotEmpty) ? cleaned : 'guest@local';
     _name = 'Guest';
     notifyListeners();
     await _save((p) async {

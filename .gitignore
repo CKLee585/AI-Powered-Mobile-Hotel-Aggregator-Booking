@@ -8,6 +8,7 @@
 **/*.egg-info/
 backend/.venv/
 backend/.runtime/
+backend/app/data/user_accounts.db*
 **/.env
 **/.env.*
 !**/.env.example

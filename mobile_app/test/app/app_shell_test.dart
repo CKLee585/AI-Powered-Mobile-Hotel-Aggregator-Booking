@@ -4,6 +4,7 @@ import 'package:cp2/app/app_shell.dart';
 import 'package:cp2/core/storage/user_library.dart';
 import 'package:cp2/features/candidates/domain/hotel_photo.dart';
 import 'package:cp2/features/candidates/domain/hotel_photo_repository.dart';
+import 'package:cp2/features/library/presentation/saved_history_page.dart';
 import 'package:cp2/features/search/data/mock_hotel_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,7 +65,7 @@ void main() {
     final dialog = find.byType(AlertDialog);
     const notices = {
       'Data Sharing':
-          'Saved hotels, scan history and your profile stay on this device.',
+          'Signed-in accounts store saved hotels, recent comparisons and scan history separately per account in the herewego backend database',
       'External Provider Notices': 'happen on the provider website you open.',
       'Terms of Service': 'Always confirm details with the provider.',
     };
@@ -120,7 +121,14 @@ void main() {
     });
     final photos = _CountingPhotoRepository();
     await _openShell(tester, photoRepository: photos);
-    expect(find.byType(Image), findsOneWidget);
+    expect(find.byKey(const Key('appBarLogo')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(HotelPhotoThumbnail),
+        matching: find.byType(Image),
+      ),
+      findsOneWidget,
+    );
     expect(photos.requestedIds, [hotel.id]);
 
     await _selectTab(tester, 'Saved');

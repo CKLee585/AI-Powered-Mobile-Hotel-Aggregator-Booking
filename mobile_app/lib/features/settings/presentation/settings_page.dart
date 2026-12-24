@@ -3,9 +3,22 @@ import 'package:flutter/material.dart';
 import '../../../core/session/app_session.dart';
 import '../../../core/storage/user_library.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../auth/data/account_repository.dart';
 
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
+  const SettingsPage({super.key, this.accountRepository});
+
+  final AccountRepository? accountRepository;
+
+  Future<void> _signOut() async {
+    final token = await AccountTokenStore.read();
+    if (token != null && accountRepository != null) {
+      await accountRepository!.logout(token);
+    }
+    await AccountTokenStore.clear();
+    UserLibrary.instance.clearInMemory();
+    await AppSession.instance.signOut();
+  }
 
   void _info(BuildContext context, String title, String body) {
     showDialog<void>(
@@ -64,7 +77,9 @@ class SettingsPage extends StatelessWidget {
                   ),
                 ),
                 title: session.displayName.toUpperCase(),
-                subtitle: session.email,
+                subtitle: session.isGuest
+                    ? 'Guest account (independent)'
+                    : session.email,
               ),
               const _Section('Preferences'),
               const _Tile(
@@ -86,7 +101,7 @@ class SettingsPage extends StatelessWidget {
                   'Data Sharing',
                   'Search text and hotel photos are sent to the herewego backend. '
                       'Photos are analysed with Google Cloud Vision and are not stored by this app. '
-                      'Saved hotels, scan history and your profile stay on this device. '
+                      'Signed-in accounts store saved hotels, recent comparisons and scan history separately per account in the herewego backend database (passwords are salted and hashed on the server), and each guest device gets its own isolated guest account in the database. '
                       'No payment details or travel documents are collected.',
                 ),
               ),
@@ -125,7 +140,7 @@ class SettingsPage extends StatelessWidget {
               const SizedBox(height: 20),
               FilledButton.icon(
                 key: const Key('signOutButton'),
-                onPressed: session.signOut,
+                onPressed: _signOut,
                 icon: const Icon(Icons.logout),
                 label: const Text('Sign Out'),
               ),

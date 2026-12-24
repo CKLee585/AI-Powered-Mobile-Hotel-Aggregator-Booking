@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/storage/user_library.dart';
 import '../core/theme/app_theme.dart';
+import '../features/auth/data/account_repository.dart';
 import '../features/candidates/domain/hotel_photo_repository.dart';
 import '../features/library/presentation/saved_history_page.dart';
 import '../features/search/domain/hotel_repository.dart';
@@ -17,10 +18,12 @@ class AppShell extends StatefulWidget {
     super.key,
     required this.repository,
     this.photoRepository,
+    this.accountRepository,
   });
 
   final HotelRepository repository;
   final HotelPhotoRepository? photoRepository;
+  final AccountRepository? accountRepository;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -49,7 +52,7 @@ class _AppShellState extends State<AppShell> {
             initialTab: 1,
             photoRepository: widget.photoRepository,
           ),
-        _ => const SettingsPage(),
+        _ => SettingsPage(accountRepository: widget.accountRepository),
       };
 
   @override

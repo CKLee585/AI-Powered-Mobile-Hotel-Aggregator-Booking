@@ -95,10 +95,50 @@ _REGION_RULES = (
             r"\bkuala\s+lumpur\b",
             r"\bselangor\b",
             r"\bpenang\b",
-            r"\bjohor\s+bahru\b",
+            r"\bgeorge\s*town\b",
+            r"\bjohor(?:\s+bahru)?\b",
             r"\bpetaling\s+jaya\b",
+            r"\bsubang(?:\s+jaya)?\b",
+            r"\bshah\s+alam\b",
+            r"\bbandar\s+sunway\b",
             r"\bputrajaya\b",
+            r"\bcyberjaya\b",
+            r"\bsepang\b",
             r"\blangkawi\b",
+            r"\bpahang\b",
+            r"\bgenting(?:\s+highlands?)?\b",
+            r"\bbentong\b",
+            r"\bcameron\s+highlands?\b",
+            r"\btanah\s+rata\b",
+            r"\bbrinchang\b",
+            r"\bringlet\b",
+            r"\bkuantan\b",
+            r"\bcherating\b",
+            r"\btioman\b",
+            r"\bsabah\b",
+            r"\bkota\s+kinabalu\b",
+            r"\bsandakan\b",
+            r"\bsarawak\b",
+            r"\bkuching\b",
+            r"\bmiri\b",
+            r"\bmelaka\b",
+            r"\bmalacca\b",
+            r"\bperak\b",
+            r"\bipoh\b",
+            r"\btaiping\b",
+            r"\bpangkor\b",
+            r"\bkedah\b",
+            r"\bkelantan\b",
+            r"\bkota\s+bharu\b",
+            r"\bterengganu\b",
+            r"\bredang\b",
+            r"\bperhentian\b",
+            r"\bnegeri\s+sembilan\b",
+            r"\bport\s+dickson\b",
+            r"\bseremban\b",
+            r"\bperlis\b",
+            r"\blabuan\b",
+            r"\bdesaru\b",
             r"\+60\b",
             r"\bmyr\b",
         ),
@@ -106,6 +146,74 @@ _REGION_RULES = (
             (0.80, 7.60, 99.45, 104.70),
             (0.80, 7.60, 109.40, 119.50),
         ),
+    ),
+    _RegionRule(
+        "MO",
+        "Macau",
+        (
+            r"\bmacau\b",
+            r"\bmacao\b",
+            r"\bcotai\b",
+            r"\+853\b",
+            r"澳門|澳门",
+        ),
+        ((22.10, 22.22, 113.52, 113.60),),
+    ),
+    _RegionRule(
+        "AU",
+        "Australia",
+        (
+            r"\baustralia\b",
+            r"\bsydney\b",
+            r"\bmelbourne\b",
+            r"\bbrisbane\b",
+            r"\bperth\b",
+            r"\bgold\s+coast\b",
+            r"\bsurfers\s+paradise\b",
+            r"\+61\b",
+            r"\baud\b",
+        ),
+        ((-44.0, -10.0, 112.0, 154.0),),
+    ),
+    _RegionRule(
+        "VN",
+        "Vietnam",
+        (
+            r"\bvietnam\b",
+            r"\bhanoi\b",
+            r"\bho\s+chi\s+minh\b",
+            r"\bda\s+nang\b",
+            r"\bnha\s+trang\b",
+            r"\bphu\s+quoc\b",
+            r"\+84\b",
+            r"\bvnd\b",
+        ),
+        ((8.2, 23.4, 102.1, 109.6),),
+    ),
+    _RegionRule(
+        "GB",
+        "United Kingdom",
+        (
+            r"\bunited\s+kingdom\b",
+            r"\blondon\b",
+            r"\bmanchester\b",
+            r"\bedinburgh\b",
+            r"\+44\b",
+            r"\bgbp\b",
+        ),
+        ((49.8, 60.9, -8.2, 1.8),),
+    ),
+    _RegionRule(
+        "AE",
+        "United Arab Emirates",
+        (
+            r"\bunited\s+arab\s+emirates\b",
+            r"\bdubai\b",
+            r"\babu\s+dhabi\b",
+            r"\+971\b",
+            r"\baed\b",
+        ),
+        ((22.5, 26.2, 51.4, 56.5),),
     ),
     _RegionRule(
         "JP",
@@ -205,10 +313,61 @@ def detect_image_location(evidence: VisionEvidence) -> ImageLocationContext:
     return textual_location
 
 
+_GENERIC_LISTICLE_PATTERN = re.compile(
+    r"(?:\b(?:top|best)\s+\d+\b|\b\d+\s+best\b|\b5[\s-]?star\s+hotels\b|"
+    r"\bfive[\s-]?star\s+hotels\b|\b(?:china|luxury|best)\s+5[\s-]?star\s+hotel\b|"
+    r"\bhow\s+to\b|\bideas\s*[-|]\s*pinterest\b|\bwill\s+leave\s+you\b|"
+    r"\bshocked\s+by\b|\bwhat\s+\$\d+\s+gets\b|"
+    r"\bcommercial\s+(?:metal\s+)?building\b)",
+    re.IGNORECASE,
+)
+
+_BRAND_STOP_WORDS = {
+    "the",
+    "and",
+    "for",
+    "hotel",
+    "hotels",
+    "resort",
+    "resorts",
+    "inn",
+    "lodge",
+    "motel",
+    "suite",
+    "suites",
+    "hostel",
+    "building",
+    "tower",
+    "plaza",
+    "china",
+    "hong",
+    "kong",
+    "malaysia",
+    "singapore",
+    "japan",
+    "thailand",
+    "taiwan",
+    "korea",
+    "indonesia",
+    "macau",
+    "australia",
+    "vietnam",
+}
+
+
+def _ocr_logo_anchor_tokens(evidence: VisionEvidence) -> set[str]:
+    tokens: set[str] = set()
+    for clue in (*evidence.logo_clues, *evidence.text_clues):
+        for token in re.findall(r"[a-z0-9]+", clue.casefold()):
+            if len(token) >= 3 and token not in _BRAND_STOP_WORDS:
+                tokens.add(token)
+    return tokens
+
+
 def _detect_textual_location(
     evidence: VisionEvidence,
 ) -> tuple[ImageLocationContext, int]:
-
+    anchor_tokens = _ocr_logo_anchor_tokens(evidence)
     weighted_sources = (
         (evidence.landmark_clues, 5, "landmark_name"),
         (evidence.web_clues, 4, "web_detection"),
@@ -219,20 +378,47 @@ def _detect_textual_location(
     scores = {rule.code: 0 for rule in _REGION_RULES}
     strongest_source: dict[str, tuple[int, str]] = {}
     for clues, weight, source_name in weighted_sources:
-        source_text = " ".join(clues).casefold()
-        if not source_text:
+        if not clues:
             continue
-        for rule in _REGION_RULES:
-            matched_patterns = sum(
-                bool(re.search(pattern, source_text, re.IGNORECASE))
-                for pattern in rule.patterns
-            )
-            if not matched_patterns:
+        if source_name in ("web_detection", "matching_web_page"):
+            for clue in clues:
+                clue_text = clue.casefold()
+                if not clue_text:
+                    continue
+                is_listicle = bool(_GENERIC_LISTICLE_PATTERN.search(clue_text))
+                clue_tokens = set(re.findall(r"[a-z0-9]+", clue_text))
+                matches_brand = bool(anchor_tokens and anchor_tokens.intersection(clue_tokens))
+                effective_weight = weight
+                if is_listicle and not matches_brand:
+                    effective_weight = 1
+                elif matches_brand:
+                    effective_weight = weight + 3
+                for rule in _REGION_RULES:
+                    matched_patterns = sum(
+                        bool(re.search(pattern, clue_text, re.IGNORECASE))
+                        for pattern in rule.patterns
+                    )
+                    if not matched_patterns:
+                        continue
+                    scores[rule.code] += effective_weight * min(matched_patterns, 2)
+                    previous = strongest_source.get(rule.code)
+                    if previous is None or effective_weight > previous[0]:
+                        strongest_source[rule.code] = (effective_weight, source_name)
+        else:
+            source_text = " ".join(clues).casefold()
+            if not source_text:
                 continue
-            scores[rule.code] += weight * matched_patterns
-            previous = strongest_source.get(rule.code)
-            if previous is None or weight > previous[0]:
-                strongest_source[rule.code] = (weight, source_name)
+            for rule in _REGION_RULES:
+                matched_patterns = sum(
+                    bool(re.search(pattern, source_text, re.IGNORECASE))
+                    for pattern in rule.patterns
+                )
+                if not matched_patterns:
+                    continue
+                scores[rule.code] += weight * matched_patterns
+                previous = strongest_source.get(rule.code)
+                if previous is None or weight > previous[0]:
+                    strongest_source[rule.code] = (weight, source_name)
 
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)
     if not ranked or ranked[0][1] < 3:
@@ -257,6 +443,11 @@ def address_region(address: str) -> str | None:
     """Use address text for conflict checks, not fuzzy hotel-name similarity."""
     location, _ = _detect_textual_location(VisionEvidence(web_clues=(address,)))
     return location.region_code
+
+
+def coordinates_region(latitude: float, longitude: float) -> str | None:
+    """Infer region code from verified coordinates when address lacks country text."""
+    return _region_for_coordinates(latitude, longitude)
 
 
 def _region_for_coordinates(latitude: float, longitude: float) -> str | None:

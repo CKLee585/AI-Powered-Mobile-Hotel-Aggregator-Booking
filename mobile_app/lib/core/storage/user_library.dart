@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/auth/data/account_repository.dart';
+
 /// A hotel the user saved or recently opened. Only identity fields are kept;
 /// prices are never stored because they must always be re-checked live.
 class LibraryHotel {
@@ -78,10 +80,12 @@ class ScanRecord {
   }
 }
 
-/// Device-local saved hotels, recent comparisons and scan history.
+/// Per-account saved hotels, recent comparisons and scan history.
 ///
-/// Falls back to memory when platform storage is unavailable (for example in
-/// widget tests), so no caller ever has to handle storage failures.
+/// Both registered accounts and remote guest sessions sync with the FastAPI
+/// SQLite backend so every account (including guest) keeps its own isolated
+/// saved hotels and history. Offline/mock sessions stay scoped per account on
+/// the device without sharing legacy unscoped keys.
 class UserLibrary extends ChangeNotifier {
   UserLibrary._();
 
@@ -97,6 +101,9 @@ class UserLibrary extends ChangeNotifier {
   final _recent = <LibraryHotel>[];
   final _scans = <ScanRecord>[];
   bool _loaded = false;
+  String? _accountScope;
+  AccountRepository? _remote;
+  String? _token;
 
   List<LibraryHotel> get saved => List.unmodifiable(_saved);
   List<LibraryHotel> get recent => List.unmodifiable(_recent);
@@ -104,20 +111,79 @@ class UserLibrary extends ChangeNotifier {
 
   bool isSaved(String hotelId) => _saved.any((h) => h.id == hotelId);
 
+  String _scopedKey(String base) {
+    final scope = _accountScope;
+    if (scope == null || scope.isEmpty) {
+      return base;
+    }
+    return '$base.$scope';
+  }
+
+  /// Switches the active account, clearing any previous user's in-memory data
+  /// and hydrating either from the SQLite backend or from account-scoped local
+  /// storage.
+  Future<void> switchAccount({
+    String? accountEmail,
+    AccountRepository? remote,
+    String? token,
+  }) async {
+    final normalized = accountEmail?.trim().toLowerCase();
+    _accountScope = (normalized == null || normalized.isEmpty)
+        ? null
+        : normalized;
+    _remote = (token != null && token.isNotEmpty) ? remote : null;
+    _token = (token != null && token.isNotEmpty) ? token : null;
+    _saved.clear();
+    _recent.clear();
+    _scans.clear();
+    _loaded = false;
+    notifyListeners();
+    await load();
+  }
+
+  /// Clears in-memory items when signing out so the next user starts clean.
+  void clearInMemory() {
+    _saved.clear();
+    _recent.clear();
+    _scans.clear();
+    _loaded = false;
+    _accountScope = null;
+    _remote = null;
+    _token = null;
+    notifyListeners();
+  }
+
   Future<void> load() async {
     if (_loaded) return;
     _loaded = true;
+    final remote = _remote;
+    final token = _token;
+    if (remote != null && token != null) {
+      final snapshot = await remote.fetchLibrary(token);
+      _saved
+        ..clear()
+        ..addAll(snapshot.saved);
+      _recent
+        ..clear()
+        ..addAll(snapshot.recent);
+      _scans
+        ..clear()
+        ..addAll(snapshot.scans);
+      notifyListeners();
+      return;
+    }
     try {
       final prefs = await SharedPreferences.getInstance();
       _saved
         ..clear()
-        ..addAll(_readList(prefs, _savedKey, LibraryHotel.tryParse));
+        ..addAll(_readList(prefs, _scopedKey(_savedKey), LibraryHotel.tryParse));
       _recent
         ..clear()
-        ..addAll(_readList(prefs, _recentKey, LibraryHotel.tryParse));
+        ..addAll(
+            _readList(prefs, _scopedKey(_recentKey), LibraryHotel.tryParse));
       _scans
         ..clear()
-        ..addAll(_readList(prefs, _scansKey, ScanRecord.tryParse));
+        ..addAll(_readList(prefs, _scopedKey(_scansKey), ScanRecord.tryParse));
       notifyListeners();
     } catch (_) {
       // Storage unavailable: keep working in memory.
@@ -126,13 +192,29 @@ class UserLibrary extends ChangeNotifier {
 
   Future<void> toggleSaved(LibraryHotel hotel) async {
     final index = _saved.indexWhere((h) => h.id == hotel.id);
-    if (index >= 0) {
+    final removed = index >= 0;
+    if (removed) {
       _saved.removeAt(index);
     } else {
       _saved.insert(0, hotel);
     }
     notifyListeners();
-    await _write(_savedKey, _saved.map((h) => h.toJson()).toList());
+    final remote = _remote;
+    final token = _token;
+    if (remote != null && token != null) {
+      try {
+        if (removed) {
+          await remote.removeSavedHotel(token, hotel.id);
+        } else {
+          await remote.saveHotel(token, hotel);
+        }
+      } catch (_) {
+        // Keep UI responsive if backend temporarily fails.
+      }
+      return;
+    }
+    await _write(
+        _scopedKey(_savedKey), _saved.map((h) => h.toJson()).toList());
   }
 
   Future<void> addRecent(LibraryHotel hotel) async {
@@ -142,7 +224,18 @@ class UserLibrary extends ChangeNotifier {
       _recent.removeRange(_maxRecent, _recent.length);
     }
     notifyListeners();
-    await _write(_recentKey, _recent.map((h) => h.toJson()).toList());
+    final remote = _remote;
+    final token = _token;
+    if (remote != null && token != null) {
+      try {
+        await remote.addRecentHotel(token, hotel);
+      } catch (_) {
+        // Memory copy is already updated.
+      }
+      return;
+    }
+    await _write(
+        _scopedKey(_recentKey), _recent.map((h) => h.toJson()).toList());
   }
 
   Future<void> addScan(ScanRecord scan) async {
@@ -151,15 +244,36 @@ class UserLibrary extends ChangeNotifier {
       _scans.removeRange(_maxScans, _scans.length);
     }
     notifyListeners();
-    await _write(_scansKey, _scans.map((s) => s.toJson()).toList());
+    final remote = _remote;
+    final token = _token;
+    if (remote != null && token != null) {
+      try {
+        await remote.addScan(token, scan);
+      } catch (_) {
+        // Memory copy is already updated.
+      }
+      return;
+    }
+    await _write(
+        _scopedKey(_scansKey), _scans.map((s) => s.toJson()).toList());
   }
 
   Future<void> clearHistory() async {
     _scans.clear();
     _recent.clear();
     notifyListeners();
-    await _write(_scansKey, const []);
-    await _write(_recentKey, const []);
+    final remote = _remote;
+    final token = _token;
+    if (remote != null && token != null) {
+      try {
+        await remote.clearHistory(token);
+      } catch (_) {
+        // Memory copy is already cleared.
+      }
+      return;
+    }
+    await _write(_scopedKey(_scansKey), const []);
+    await _write(_scopedKey(_recentKey), const []);
   }
 
   @visibleForTesting
@@ -168,6 +282,9 @@ class UserLibrary extends ChangeNotifier {
     _recent.clear();
     _scans.clear();
     _loaded = false;
+    _accountScope = null;
+    _remote = null;
+    _token = null;
   }
 
   List<T> _readList<T>(

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../../../app/app.dart';
@@ -19,6 +21,7 @@ class CandidatePageArguments {
     this.detectedLocation,
     this.detectedRegionCode,
     this.locationEvidenceSource = 'not_detected',
+    this.scannedImageBytes,
   });
 
   factory CandidatePageArguments.text({
@@ -43,6 +46,7 @@ class CandidatePageArguments {
     String? detectedLocation,
     String? detectedRegionCode,
     String locationEvidenceSource = 'not_detected',
+    Uint8List? scannedImageBytes,
   }) {
     return CandidatePageArguments(
       source: source,
@@ -54,6 +58,7 @@ class CandidatePageArguments {
       detectedLocation: detectedLocation,
       detectedRegionCode: detectedRegionCode,
       locationEvidenceSource: locationEvidenceSource,
+      scannedImageBytes: scannedImageBytes,
     );
   }
 
@@ -66,6 +71,10 @@ class CandidatePageArguments {
   final String? detectedLocation;
   final String? detectedRegionCode;
   final String locationEvidenceSource;
+
+  /// Optional in-memory copy of the just-scanned photo for visual side-by-side
+  /// confirmation; never written to device storage or database.
+  final Uint8List? scannedImageBytes;
 }
 
 class CandidateConfirmationPage extends StatelessWidget {
@@ -97,7 +106,9 @@ class CandidateConfirmationPage extends StatelessWidget {
               arguments.inputDescription,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
-            if (arguments.detectedClues.isNotEmpty) ...[
+            if (arguments.detectedClues.isNotEmpty ||
+                (arguments.scannedImageBytes != null &&
+                    arguments.scannedImageBytes!.isNotEmpty)) ...[
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.all(12),
@@ -105,35 +116,61 @@ class CandidateConfirmationPage extends StatelessWidget {
                   color: AppTheme.softBlue,
                   borderRadius: BorderRadius.circular(16),
                 ),
-                child: Column(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Possible clues from Google Cloud Vision',
-                      style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    if (arguments.detectedLocation != null) ...[
-                      const SizedBox(height: 6),
-                      Row(
+                    if (arguments.scannedImageBytes != null &&
+                        arguments.scannedImageBytes!.isNotEmpty) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(12),
+                        child: Image.memory(
+                          arguments.scannedImageBytes!,
+                          key: const Key('scannedImagePreview'),
+                          width: 82,
+                          height: 82,
+                          fit: BoxFit.cover,
+                          semanticLabel: 'Your scanned hotel image',
+                          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                    ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(Icons.location_on_outlined, size: 18),
-                          const SizedBox(width: 4),
-                          Expanded(
-                            child: Text(
-                              'Possible location: ${arguments.detectedLocation}',
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w700),
+                          const Text(
+                            'Possible clues from Google Cloud Vision',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          if (arguments.detectedLocation != null) ...[
+                            const SizedBox(height: 6),
+                            Row(
+                              children: [
+                                const Icon(Icons.location_on_outlined,
+                                    size: 18),
+                                const SizedBox(width: 4),
+                                Expanded(
+                                  child: Text(
+                                    'Possible location: ${arguments.detectedLocation}',
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w700),
+                                  ),
+                                ),
+                              ],
                             ),
+                          ],
+                          if (arguments.detectedClues.isNotEmpty) ...[
+                            const SizedBox(height: 6),
+                            Text(arguments.detectedClues.take(6).join('  |  ')),
+                          ],
+                          const SizedBox(height: 6),
+                          const Text(
+                            'Image clues may be incomplete or incorrect. Similarity scores are not a guarantee of hotel identity.',
+                            style: TextStyle(fontSize: 12),
                           ),
                         ],
                       ),
-                    ],
-                    const SizedBox(height: 6),
-                    Text(arguments.detectedClues.take(6).join('  |  ')),
-                    const SizedBox(height: 6),
-                    const Text(
-                      'Image clues may be incomplete or incorrect. Similarity scores are not a guarantee of hotel identity.',
-                      style: TextStyle(fontSize: 12),
                     ),
                   ],
                 ),
@@ -321,6 +358,8 @@ class _HotelThumbnail extends StatefulWidget {
 
 class _HotelThumbnailState extends State<_HotelThumbnail> {
   late Future<HotelPhoto?> _photo;
+  int _revision = 0;
+  bool _autoRetried = false;
 
   @override
   void initState() {
@@ -333,6 +372,7 @@ class _HotelThumbnailState extends State<_HotelThumbnail> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.hotelId != widget.hotelId ||
         oldWidget.repository != widget.repository) {
+      _autoRetried = false;
       _photo = _loadPhoto();
     }
   }
@@ -345,7 +385,16 @@ class _HotelThumbnailState extends State<_HotelThumbnail> {
 
   void _retryPhoto() {
     setState(() {
+      _revision++;
       _photo = _loadPhoto();
+    });
+  }
+
+  void _handleImageLoadError() {
+    if (_autoRetried || widget.repository == null || !mounted) return;
+    _autoRetried = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _retryPhoto();
     });
   }
 
@@ -383,13 +432,25 @@ class _HotelThumbnailState extends State<_HotelThumbnail> {
                 borderRadius: BorderRadius.circular(12),
                 child: Image.network(
                   photo.imageUrl.toString(),
+                  key: ValueKey('${widget.hotelId}:${photo.imageUrl}:$_revision'),
                   width: 88,
-                  height: 74,
+                  height: 76,
                   cacheWidth: 264,
                   fit: BoxFit.cover,
                   filterQuality: FilterQuality.medium,
                   semanticLabel: '${widget.hotelName} photo',
-                  errorBuilder: (_, __, ___) => _fallbackFrame(),
+                  loadingBuilder: (_, child, progress) => progress == null
+                      ? child
+                      : _frame(
+                          const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
+                  errorBuilder: (_, __, ___) {
+                    _handleImageLoadError();
+                    return _fallbackFrame();
+                  },
                 ),
               ),
               const SizedBox(height: 4),
@@ -438,7 +499,7 @@ class _HotelThumbnailState extends State<_HotelThumbnail> {
   Widget _frame(Widget child) {
     return Container(
       width: 88,
-      height: 74,
+      height: 76,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: AppTheme.softBlue,

@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-02T05:19:05.618111+00:00",
+  "generated_at_utc": "2026-12-07T10:22:12.470117+00:00",
   "mode": "live",
   "passed": true,
   "functional": [
@@ -11,7 +11,7 @@
     {
       "check": "Text search and typo tolerance",
       "status": "PASS",
-      "detail": "'Sunway' HTTP 200, ranks ['sunway-resort', 'osm-node-2609399589', 'osm-node-2074051042']. 'Sunwey Resor Hotel' HTTP 200, ranks ['sunway-resort', 'osm-node-2746692720', 'osm-node-2647234990']"
+      "detail": "'Sunway' HTTP 200, ranks ['sunway-resort', 'google-the-lakehouse-cameron-highlands-62a278bf85', 'osm-node-2609399589']. 'Sunwey Resor Hotel' HTTP 200, ranks ['sunway-resort', 'osm-node-2746692720', 'osm-node-2647234990']"
     },
     {
       "check": "Stay-quality filter enforcement",
@@ -41,7 +41,7 @@
     {
       "check": "Review insights traceability",
       "status": "PASS",
-      "detail": "HTTP 200, status=ready, 6 groups, 45 evidence rows, live response fields, contract matched=True"
+      "detail": "HTTP 200, status=ready, 11 groups, 51 evidence rows, live response fields, contract matched=True"
     }
   ],
   "latency": [
@@ -51,11 +51,11 @@
       "path": "/health",
       "json_body": null,
       "samples_ms": [
-        1.81,
-        1.205,
-        0.976,
-        1.012,
-        0.951
+        1.748,
+        1.331,
+        1.301,
+        1.144,
+        1.286
       ],
       "outcomes": [
         200,
@@ -65,10 +65,10 @@
         200
       ],
       "status": "PASS",
-      "min_ms": 0.951,
-      "p50_ms": 1.012,
-      "p95_ms": 1.81,
-      "max_ms": 1.81
+      "min_ms": 1.144,
+      "p50_ms": 1.301,
+      "p95_ms": 1.748,
+      "max_ms": 1.748
     },
     {
       "request": "POST text search (plain)",
@@ -79,11 +79,11 @@
         "limit": 3
       },
       "samples_ms": [
-        8.023,
-        7.077,
-        6.766,
-        6.923,
-        6.826
+        9.946,
+        7.426,
+        7.137,
+        7.024,
+        6.881
       ],
       "outcomes": [
         200,
@@ -93,10 +93,10 @@
         200
       ],
       "status": "PASS",
-      "min_ms": 6.766,
-      "p50_ms": 6.923,
-      "p95_ms": 8.023,
-      "max_ms": 8.023
+      "min_ms": 6.881,
+      "p50_ms": 7.137,
+      "p95_ms": 9.946,
+      "max_ms": 9.946
     },
     {
       "request": "POST text search (filtered)",
@@ -111,11 +111,11 @@
         "limit": 3
       },
       "samples_ms": [
-        2.146,
-        1.827,
-        1.942,
-        1.81,
-        1.861
+        2.027,
+        2.016,
+        2.092,
+        2.135,
+        2.037
       ],
       "outcomes": [
         200,
@@ -125,10 +125,10 @@
         200
       ],
       "status": "PASS",
-      "min_ms": 1.81,
-      "p50_ms": 1.861,
-      "p95_ms": 2.146,
-      "max_ms": 2.146
+      "min_ms": 2.016,
+      "p50_ms": 2.037,
+      "p95_ms": 2.135,
+      "max_ms": 2.135
     },
     {
       "request": "GET Sunway Resort photos",
@@ -136,42 +136,42 @@
       "path": "/api/v1/hotel-photos/sunway-resort",
       "json_body": null,
       "samples_ms": [
-        441.326,
-        507.619
+        455.687,
+        5.715
       ],
       "outcomes": [
         200,
         200
       ],
       "status": "PASS",
-      "min_ms": 441.326,
-      "p50_ms": 474.472,
-      "p95_ms": 507.619,
-      "max_ms": 507.619
+      "min_ms": 5.715,
+      "p50_ms": 230.701,
+      "p95_ms": 455.687,
+      "max_ms": 455.687
     },
     {
       "request": "POST Sunway Resort offers",
       "method": "POST",
       "path": "/api/v1/provider-offers/sunway-resort/search",
       "json_body": {
-        "checkin": "2026-12-16",
-        "checkout": "2026-12-18",
+        "checkin": "2026-12-21",
+        "checkout": "2026-12-23",
         "adults": 2,
         "rooms": 1
       },
       "samples_ms": [
-        29.504,
-        19.97
+        24.197,
+        18.499
       ],
       "outcomes": [
         200,
         200
       ],
       "status": "PASS",
-      "min_ms": 19.97,
-      "p50_ms": 24.737,
-      "p95_ms": 29.504,
-      "max_ms": 29.504
+      "min_ms": 18.499,
+      "p50_ms": 21.348,
+      "p95_ms": 24.197,
+      "max_ms": 24.197
     },
     {
       "request": "GET Sunway Resort review insights",
@@ -179,25 +179,25 @@
       "path": "/api/v1/hotels/sunway-resort/review-insights",
       "json_body": null,
       "samples_ms": [
-        2031.44,
-        2031.311
+        2111.297,
+        2093.046
       ],
       "outcomes": [
         200,
         200
       ],
       "status": "PASS",
-      "min_ms": 2031.311,
-      "p50_ms": 2031.375,
-      "p95_ms": 2031.44,
-      "max_ms": 2031.44
+      "min_ms": 2093.046,
+      "p50_ms": 2102.171,
+      "p95_ms": 2111.297,
+      "max_ms": 2111.297
     }
   ],
   "security_privacy": [
     {
       "check": "MASVS-STORAGE-1",
       "status": "PASS",
-      "detail": "53 mobile text files scanned, 0 credential pattern findings, backend/.env ignored=True"
+      "detail": "57 mobile text files scanned, 0 credential pattern findings, backend/.env ignored=True"
     },
     {
       "check": "MASVS-STORAGE-2",

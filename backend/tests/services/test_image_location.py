@@ -107,3 +107,66 @@ def test_unknown_foreign_landmark_coordinates_still_block_local_results() -> Non
     assert location.region_code is None
     assert location.source == "landmark_coordinates"
     assert not _matches_local_malaysian_hotel(location)
+
+
+def test_malaysian_pahang_and_highland_addresses_match_malaysia() -> None:
+    genting_loc = detect_image_location(
+        VisionEvidence(
+            web_clues=("genting skyworlds hotel", "Resorts World Genting"),
+            landmark_locations=(
+                VisionLandmarkLocation("Genting Highlands", 3.4233, 101.7928),
+            ),
+        )
+    )
+    assert genting_loc.region_code == "MY"
+    assert _visual_location_matches(
+        "Genting Highlands, 69000 Genting Highlands, Pahang",
+        genting_loc,
+        coordinates=(3.4218, 101.7936),
+    )
+    assert _visual_location_matches(
+        "Batu 39, Jalan Besar, Tanah Rata, 39000 Tanah Rata, Pahang",
+        genting_loc,
+        coordinates=(4.4813, 101.3771),
+    )
+
+
+def test_coordinate_fallback_matches_region_when_address_has_no_country() -> None:
+    my_loc = detect_image_location(
+        VisionEvidence(web_clues=("Cameron Highlands Resort",))
+    )
+    assert my_loc.region_code == "MY"
+    assert _visual_location_matches(
+        "Lot 12, Rural Hilltop Road",
+        my_loc,
+        coordinates=(4.4813, 101.3771),
+    )
+    assert not _visual_location_matches(
+        "Lot 12, Rural Hilltop Road",
+        my_loc,
+        coordinates=None,
+    )
+
+
+def test_brand_anchored_hong_kong_entity_beats_china_listicle_titles() -> None:
+    location = detect_image_location(
+        VisionEvidence(
+            text_clues=("Shangri-La", "香格里拉"),
+            logo_clues=("Shangri-La Hotels and Resorts",),
+            web_clues=(
+                "china 5 star hotel",
+                "Kowloon Shangri-La, Hong Kong",
+                "The Peninsula Hong Kong",
+                "Hotel",
+                "Nadaman at Kowloon Shangri-La, Hong Kong",
+                "Sheraton Grand Shanghai Pudong Hotel & Residences",
+            ),
+            matching_page_titles=(
+                "China's 5-Star Hotels Will Leave You Speechless! - YouTube",
+                "What $100 Gets You in a Chinese 5-Star Hotel - YouTube",
+                "The 65 Best China 5-Star and Luxury Hotels",
+            ),
+        )
+    )
+    assert location.region_code == "HK"
+    assert location.label == "Hong Kong"

@@ -710,6 +710,115 @@ def test_generic_the_and_hotel_words_are_not_identity_evidence():
     assert response.status_code == 422
 
 
+def test_build_place_query_skips_generic_category_and_listicle_noise():
+    from app.api.v1.router import _build_place_query
+    from app.services.image_location import detect_image_location
+
+    lakehouse_ev = VisionEvidence(
+        web_clues=("lakehouse cameron highlands", "The Lakehouse Cameron Highlands", "Hotel", "Resort", "Tripadvisor"),
+    )
+    lakehouse_q = _build_place_query(lakehouse_ev, detect_image_location(lakehouse_ev))
+    assert "lakehouse" in lakehouse_q.casefold()
+    assert lakehouse_q.strip().casefold() != "hotel"
+
+    first_world_ev = VisionEvidence(
+        text_clues=("First World Hotel",),
+        web_clues=("commercial building", "Commercial property", "Building", "Real Estate", "Office"),
+        matching_page_titles=("HOW TO DESIGN A COMMERCIAL BUILDING. - YouTube", "84 Commercial building ideas - Pinterest"),
+    )
+    first_world_q = _build_place_query(first_world_ev, detect_image_location(first_world_ev))
+    assert "first world hotel" in first_world_q.casefold()
+    assert "commercial" not in first_world_q.casefold()
+
+    ferns_ev = VisionEvidence(
+        web_clues=("cameron highland hotel", "Hotel De'la Ferns Cameron Highlands", "Hotel"),
+        matching_page_titles=(
+            "THE 10 BEST Hotels in Cameron Highlands 2026 (from RM 58)",
+            "The Best Hotel in Cameron Highlands Malaysia - YouTube",
+        ),
+    )
+    ferns_q = _build_place_query(ferns_ev, detect_image_location(ferns_ev))
+    assert "ferns" in ferns_q.casefold()
+    assert "youtube" not in ferns_q.casefold()
+
+
+def test_multi_word_brand_signboard_surfaces_branches_with_honest_cap():
+    class GrandHyattPlaces:
+        source_name = "google_places"
+
+        async def search_text(self, query, limit, *, context=None):
+            assert "grand hyatt" in query.casefold()
+            return [
+                PlaceCandidate(
+                    "gh-kl-test",
+                    "Grand Hyatt Kuala Lumpur",
+                    "12 Jalan Pinang, Kuala Lumpur, Malaysia",
+                    rating=4.7,
+                    types=("hotel",),
+                    query_relevance=1.0,
+                ),
+            ]
+
+    response = _post_cloud_vision_image(
+        ["GRAND HYATT"],
+        logo_clues=("Hyatt",),
+        web_clues=("commercial building", "Commercial property", "Building"),
+        places_adapter=GrandHyattPlaces(),
+    )
+    assert response.status_code == 200
+    cand = response.json()["candidates"][0]
+    assert cand["name"] == "Grand Hyatt Kuala Lumpur"
+    assert 0.58 <= cand["match_confidence"] <= 0.78
+
+    # Single generic chain word alone must still be rejected.
+    single = _post_cloud_vision_image(["HILTON"])
+    assert single.status_code == 422
+
+
+def test_hotel_photo_tries_next_verified_photo_if_first_resolution_fails(tmp_path):
+    import shutil
+    from app.core.config import get_settings
+    from app.services.catalog import HotelCatalog
+    from app.services.places import PlacePhoto, ResolvedPlacePhoto
+
+    class MultiPhotoPlaces:
+        source_name = "google_places"
+
+        def __init__(self):
+            self.resolved_names = []
+
+        async def get_photos(self, place_id, *, limit=4):
+            return [
+                PlacePhoto(f"places/{place_id}/photos/broken-1"),
+                PlacePhoto(f"places/{place_id}/photos/working-2"),
+            ]
+
+        async def get_photo(self, place_id):
+            return PlacePhoto(f"places/{place_id}/photos/broken-1")
+
+        async def resolve_photo(self, photo, *, max_width):
+            self.resolved_names.append(photo.name)
+            if photo.name.endswith("broken-1"):
+                return None
+            return ResolvedPlacePhoto(photo_uri="https://lh3.googleusercontent.com/working-2.jpg")
+
+    copy_db = tmp_path / "herewego.db"
+    shutil.copy2(get_settings().database_path, copy_db)
+    catalog = HotelCatalog(copy_db)
+    catalog.remember_place_id("sunway-resort", "test-multi-photo-place")
+    places = MultiPhotoPlaces()
+    app.dependency_overrides[get_catalog] = lambda: catalog
+    app.dependency_overrides[get_place_search_adapter] = lambda: places
+    try:
+        res = client.get("/api/v1/hotel-photos/sunway-resort")
+    finally:
+        app.dependency_overrides.pop(get_catalog, None)
+        app.dependency_overrides.pop(get_place_search_adapter, None)
+    assert res.status_code == 200
+    assert res.json()["image_url"] == "https://lh3.googleusercontent.com/working-2.jpg"
+    assert len(places.resolved_names) == 2
+
+
 def test_photo_lookup_uses_exact_stored_place_id():
     catalog = app.dependency_overrides[get_catalog]()
     catalog.save_place_search(

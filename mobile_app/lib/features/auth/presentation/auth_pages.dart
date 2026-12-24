@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/session/app_session.dart';
+import '../../../core/storage/user_library.dart';
 import '../../../core/theme/app_theme.dart';
+import '../data/account_repository.dart';
 
 final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
 
@@ -9,14 +11,14 @@ class _BrandMark extends StatelessWidget {
   const _BrandMark();
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: 56,
-        height: 56,
-        decoration: BoxDecoration(
-          color: AppTheme.navy,
-          borderRadius: BorderRadius.circular(14),
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Image.asset(
+          'assets/images/herewego_logo.png',
+          height: 62,
+          fit: BoxFit.contain,
+          semanticLabel: 'herewego logo',
         ),
-        child: const Icon(Icons.location_city, color: Colors.white),
       );
 }
 
@@ -68,7 +70,9 @@ class _FieldLabel extends StatelessWidget {
 }
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({super.key});
+  const LoginPage({super.key, this.accountRepository});
+
+  final AccountRepository? accountRepository;
 
   @override
   State<LoginPage> createState() => _LoginPageState();
@@ -79,6 +83,8 @@ class _LoginPageState extends State<LoginPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   bool _hidden = true;
+  bool _submitting = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -88,8 +94,78 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
-    await AppSession.instance.signIn(email: _email.text);
+    if (_submitting || !_formKey.currentState!.validate()) return;
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+    try {
+      final repo = widget.accountRepository;
+      if (repo != null) {
+        final result = await repo.login(
+          email: _email.text,
+          password: _password.text,
+        );
+        await AccountTokenStore.write(result.token);
+        await UserLibrary.instance.switchAccount(
+          accountEmail: result.email,
+          remote: repo,
+          token: result.token,
+        );
+        await AppSession.instance.signIn(
+          email: result.email,
+          name: result.name,
+        );
+      } else {
+        await UserLibrary.instance.switchAccount(accountEmail: _email.text);
+        await AppSession.instance.signIn(email: _email.text);
+      }
+    } on AccountApiException catch (exc) {
+      if (mounted) {
+        setState(() => _error = exc.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
+    }
+  }
+
+  Future<void> _continueAsGuest() async {
+    if (_submitting) return;
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+    try {
+      final repo = widget.accountRepository;
+      if (repo != null) {
+        final guestKey = await AccountTokenStore.readGuestKey();
+        final result = await repo.continueAsGuest(guestKey: guestKey);
+        if (result.guestKey != null && result.guestKey!.isNotEmpty) {
+          await AccountTokenStore.writeGuestKey(result.guestKey!);
+        }
+        await AccountTokenStore.write(result.token);
+        await UserLibrary.instance.switchAccount(
+          accountEmail: result.email,
+          remote: repo,
+          token: result.token,
+        );
+        await AppSession.instance.continueAsGuest(email: result.email);
+      } else {
+        await AccountTokenStore.clear();
+        await UserLibrary.instance.switchAccount(accountEmail: 'guest@local');
+        await AppSession.instance.continueAsGuest();
+      }
+    } on AccountApiException catch (exc) {
+      if (mounted) {
+        setState(() => _error = exc.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
+    }
   }
 
   @override
@@ -161,16 +237,43 @@ class _LoginPageState extends State<LoginPage> {
                   validator: (v) =>
                       (v == null || v.isEmpty) ? 'Enter your password.' : null,
                 ),
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFEE2E2),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      _error!,
+                      style: const TextStyle(
+                        color: Color(0xFF991B1B),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 20),
                 FilledButton(
                   key: const Key('signInButton'),
                   style: FilledButton.styleFrom(backgroundColor: AppTheme.navy),
-                  onPressed: _submit,
-                  child: const Text('Sign In'),
+                  onPressed: _submitting ? null : _submit,
+                  child: _submitting
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                      : const Text('Sign In'),
                 ),
                 const SizedBox(height: 12),
                 TextButton(
-                  onPressed: AppSession.instance.continueAsGuest,
+                  onPressed: _submitting ? null : _continueAsGuest,
                   child: const Text('Continue as guest'),
                 ),
                 Row(
@@ -180,7 +283,8 @@ class _LoginPageState extends State<LoginPage> {
                     GestureDetector(
                       onTap: () => Navigator.of(context).push(
                         MaterialPageRoute<void>(
-                            builder: (_) => const SignUpPage()),
+                            builder: (_) => SignUpPage(
+                                accountRepository: widget.accountRepository)),
                       ),
                       child: const Text('Sign Up',
                           style: TextStyle(
@@ -199,7 +303,9 @@ class _LoginPageState extends State<LoginPage> {
 }
 
 class SignUpPage extends StatefulWidget {
-  const SignUpPage({super.key});
+  const SignUpPage({super.key, this.accountRepository});
+
+  final AccountRepository? accountRepository;
 
   @override
   State<SignUpPage> createState() => _SignUpPageState();
@@ -211,6 +317,8 @@ class _SignUpPageState extends State<SignUpPage> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
+  bool _submitting = false;
+  String? _error;
 
   @override
   void dispose() {
@@ -222,9 +330,46 @@ class _SignUpPageState extends State<SignUpPage> {
   }
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
-    await AppSession.instance.signIn(email: _email.text, name: _name.text);
-    if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+    if (_submitting || !_formKey.currentState!.validate()) return;
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+    try {
+      final repo = widget.accountRepository;
+      if (repo != null) {
+        final result = await repo.signUp(
+          name: _name.text,
+          email: _email.text,
+          password: _password.text,
+        );
+        await AccountTokenStore.write(result.token);
+        await UserLibrary.instance.switchAccount(
+          accountEmail: result.email,
+          remote: repo,
+          token: result.token,
+        );
+        await AppSession.instance.signIn(
+          email: result.email,
+          name: result.name,
+        );
+      } else {
+        await UserLibrary.instance.switchAccount(accountEmail: _email.text);
+        await AppSession.instance.signIn(
+          email: _email.text,
+          name: _name.text,
+        );
+      }
+      if (mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+    } on AccountApiException catch (exc) {
+      if (mounted) {
+        setState(() => _error = exc.message);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
+    }
   }
 
   @override
@@ -298,10 +443,37 @@ class _SignUpPageState extends State<SignUpPage> {
                           ? 'Passwords do not match.'
                           : null,
                     ),
+                    if (_error != null) ...[
+                      const SizedBox(height: 12),
+                      Container(
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFEE2E2),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        child: Text(
+                          _error!,
+                          style: const TextStyle(
+                            color: Color(0xFF991B1B),
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 20),
                     FilledButton(
-                      onPressed: _submit,
-                      child: const Text('Create Account'),
+                      onPressed: _submitting ? null : _submit,
+                      child: _submitting
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text('Create Account'),
                     ),
                   ]),
                   const SizedBox(height: 16),
@@ -320,7 +492,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   ),
                   const SizedBox(height: 8),
                   const Text(
-                    'Prototype account: details stay on this device. No payment or travel documents are requested.',
+                    'Each account stores its own saved hotels and history in the herewego backend database. No payment or travel documents are requested.',
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12),
                   ),
@@ -378,9 +550,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(onPressed: _finish, child: const Text('Skip')),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Image.asset(
+                    'assets/images/herewego_logo.png',
+                    height: 30,
+                    fit: BoxFit.contain,
+                    semanticLabel: 'herewego logo',
+                  ),
+                  TextButton(onPressed: _finish, child: const Text('Skip')),
+                ],
+              ),
             ),
             Expanded(
               child: PageView.builder(

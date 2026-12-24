@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/config/app_config.dart';
 import '../core/session/app_session.dart';
 import '../core/storage/user_library.dart';
+import '../features/auth/data/account_repository.dart';
 import '../features/auth/presentation/auth_pages.dart';
 import 'app_shell.dart';
 import '../core/theme/app_theme.dart';
@@ -30,12 +31,14 @@ class HereWeGoApp extends StatelessWidget {
     this.repository,
     this.visualSearchRepository,
     this.hotelPhotoRepository,
+    this.accountRepository,
     this.showEntryFlow = false,
   });
 
   final HotelRepository? repository;
   final VisualSearchRepository? visualSearchRepository;
   final HotelPhotoRepository? hotelPhotoRepository;
+  final AccountRepository? accountRepository;
 
   /// When true, onboarding and sign-in are shown before the app shell.
   /// Off by default so tests and embedded uses open directly on Home.
@@ -53,6 +56,10 @@ class HereWeGoApp extends StatelessWidget {
         (repository == null && AppConfig.usesRemoteApi
             ? RemoteHotelPhotoRepository(baseUrl: AppConfig.apiBaseUrl)
             : null);
+    final accounts = accountRepository ??
+        (repository == null && AppConfig.usesRemoteApi
+            ? RemoteAccountRepository(baseUrl: AppConfig.apiBaseUrl)
+            : null);
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -68,10 +75,12 @@ class HereWeGoApp extends StatelessWidget {
                   ? _EntryGate(
                       repository: hotelRepository,
                       photoRepository: photoRepository,
+                      accountRepository: accounts,
                     )
                   : AppShell(
                       repository: hotelRepository,
                       photoRepository: photoRepository,
+                      accountRepository: accounts,
                     ),
             );
           case AppRoutes.cameraSearch:
@@ -125,23 +134,82 @@ class HereWeGoApp extends StatelessWidget {
   }
 }
 
-/// Chooses onboarding, sign-in or the app shell from the local session.
+/// Chooses onboarding, sign-in or the app shell from the active session.
 class _EntryGate extends StatefulWidget {
-  const _EntryGate({required this.repository, this.photoRepository});
+  const _EntryGate({
+    required this.repository,
+    this.photoRepository,
+    this.accountRepository,
+  });
 
   final HotelRepository repository;
   final HotelPhotoRepository? photoRepository;
+  final AccountRepository? accountRepository;
 
   @override
   State<_EntryGate> createState() => _EntryGateState();
 }
 
 class _EntryGateState extends State<_EntryGate> {
+  bool _restoring = true;
+
   @override
   void initState() {
     super.initState();
-    AppSession.instance.load();
-    UserLibrary.instance.load();
+    _restoreSession();
+  }
+
+  Future<void> _restoreSession() async {
+    try {
+      await AppSession.instance.load();
+      final session = AppSession.instance;
+      if (!session.signedIn) return;
+      final repo = widget.accountRepository;
+      if (repo != null) {
+        var token = await AccountTokenStore.read();
+        if (token == null && session.isGuest) {
+          // Seamlessly migrate legacy local guest sessions into an independent SQLite guest account.
+          try {
+            final guestKey = await AccountTokenStore.readGuestKey();
+            final guest = await repo.continueAsGuest(guestKey: guestKey);
+            if (guest.guestKey != null && guest.guestKey!.isNotEmpty) {
+              await AccountTokenStore.writeGuestKey(guest.guestKey!);
+            }
+            await AccountTokenStore.write(guest.token);
+            await session.continueAsGuest(email: guest.email);
+            token = guest.token;
+          } on AccountApiException {
+            UserLibrary.instance.clearInMemory();
+            await session.signOut();
+            return;
+          }
+        }
+        if (token == null) {
+          UserLibrary.instance.clearInMemory();
+          await session.signOut();
+          return;
+        }
+        try {
+          await UserLibrary.instance.switchAccount(
+            accountEmail: session.email,
+            remote: repo,
+            token: token,
+          );
+        } on AccountApiException catch (exc) {
+          if (exc.statusCode == 401) {
+            await AccountTokenStore.clear();
+            UserLibrary.instance.clearInMemory();
+            await session.signOut();
+          }
+        }
+      } else {
+        await UserLibrary.instance.switchAccount(accountEmail: session.email);
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _restoring = false);
+      }
+    }
   }
 
   @override
@@ -150,15 +218,18 @@ class _EntryGateState extends State<_EntryGate> {
       listenable: AppSession.instance,
       builder: (context, _) {
         final session = AppSession.instance;
-        if (!session.loaded) {
+        if (!session.loaded || _restoring) {
           return const Scaffold(
               body: Center(child: CircularProgressIndicator()));
         }
         if (!session.onboardingDone) return const OnboardingPage();
-        if (!session.signedIn) return const LoginPage();
+        if (!session.signedIn) {
+          return LoginPage(accountRepository: widget.accountRepository);
+        }
         return AppShell(
           repository: widget.repository,
           photoRepository: widget.photoRepository,
+          accountRepository: widget.accountRepository,
         );
       },
     );

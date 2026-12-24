@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
@@ -33,6 +34,7 @@ class _CameraSearchPageState extends State<CameraSearchPage>
   bool _appActive = true;
   bool _flashEnabled = false;
   String? _cameraError;
+  Uint8List? _previewImageBytes;
   int _cameraGeneration = 0;
   Future<void> _cameraWork = Future<void>.value();
 
@@ -228,6 +230,9 @@ class _CameraSearchPageState extends State<CameraSearchPage>
         );
       }
       final imageBytes = await image.readAsBytes();
+      if (mounted) {
+        setState(() => _previewImageBytes = imageBytes);
+      }
       final result = await widget.repository.searchImage(
         imageBytes,
         filename: image.name,
@@ -260,6 +265,7 @@ class _CameraSearchPageState extends State<CameraSearchPage>
           detectedLocation: result.detectedLocation,
           detectedRegionCode: result.detectedRegionCode,
           locationEvidenceSource: result.locationEvidenceSource,
+          scannedImageBytes: imageBytes,
         ),
       );
     } on VisualSearchException catch (error) {
@@ -269,6 +275,7 @@ class _CameraSearchPageState extends State<CameraSearchPage>
         error,
         image: image,
         source: source,
+        previewBytes: _previewImageBytes,
       );
     } catch (_) {
       if (!mounted) return;
@@ -279,7 +286,12 @@ class _CameraSearchPageState extends State<CameraSearchPage>
         ),
       );
     } finally {
-      if (mounted) setState(() => _isProcessing = false);
+      if (mounted) {
+        setState(() {
+          _isProcessing = false;
+          _previewImageBytes = null;
+        });
+      }
     }
   }
 
@@ -287,13 +299,33 @@ class _CameraSearchPageState extends State<CameraSearchPage>
     VisualSearchException error, {
     required XFile image,
     required CandidateSource source,
+    Uint8List? previewBytes,
   }) async {
     final action = await showDialog<_ImageFailureAction>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.cloud_off_outlined),
-        title: const Text('Image search unavailable'),
-        content: Text(error.userMessage),
+        icon: const Icon(Icons.image_search_outlined),
+        title: const Text('Could not match image'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (previewBytes != null && previewBytes.isNotEmpty) ...[
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.memory(
+                  previewBytes,
+                  width: 190,
+                  height: 112,
+                  fit: BoxFit.cover,
+                  semanticLabel: 'Selected hotel photo',
+                  errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+            Text(error.userMessage),
+          ],
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(
@@ -446,29 +478,52 @@ class _CameraSearchPageState extends State<CameraSearchPage>
           ),
           if (_isProcessing)
             ColoredBox(
-              color: Colors.black.withValues(alpha: 0.6),
-              child: const Center(
-                child: Card(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 14),
-                        Text(
-                          'Analyzing hotel image...',
-                          style: TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        SizedBox(height: 4),
-                        Text('Google Cloud Vision checks text and landmarks.'),
-                        SizedBox(height: 4),
-                        Text(
-                          'The image is sent through the protected herewego API. Google credentials remain on the backend.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 12),
-                        ),
-                      ],
+              color: Colors.black.withValues(alpha: 0.68),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 20),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_previewImageBytes != null &&
+                              _previewImageBytes!.isNotEmpty) ...[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(12),
+                              child: Image.memory(
+                                _previewImageBytes!,
+                                width: 170,
+                                height: 108,
+                                fit: BoxFit.cover,
+                                semanticLabel: 'Scanning hotel photo',
+                                errorBuilder: (_, __, ___) =>
+                                    const SizedBox.shrink(),
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                          ],
+                          const CircularProgressIndicator(),
+                          const SizedBox(height: 14),
+                          const Text(
+                            'Analyzing hotel image...',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Google Cloud Vision checks text, landmarks and web matches.',
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'The image is sent through the protected herewego API. Google credentials remain on the backend.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(fontSize: 12),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

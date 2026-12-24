@@ -5,26 +5,42 @@ import hashlib
 from dataclasses import replace
 import math
 import re
+import time
 from functools import lru_cache
 from pathlib import Path
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from rapidfuzz import fuzz
 
 from app.core.config import Settings, get_settings
 from app.schemas import (
+    AuthSessionResponse,
     CandidateRequest,
     CandidateSearchResponse,
+    GuestSessionRequest,
     HotelCandidate,
     HotelPhotoResponse,
     HotelRecord,
     ImageSearchRequest,
+    LibraryHotelPayload,
+    LoginRequest,
     PhotoAttribution,
     ProviderOffer,
+    ScanRecordPayload,
     SearchQuery,
+    SignUpRequest,
+    UserLibraryResponse,
+    UserProfileResponse,
 )
 from app.services.catalog import HotelCatalog
+from app.services.user_accounts import (
+    AccountExistsError,
+    AuthenticatedUser,
+    InvalidCredentialsError,
+    InvalidSessionError,
+    UserAccountStore,
+)
 from app.schemas.dashboard import HotelDashboard
 from app.services.booking_links import resolve_stay_dates
 from app.services.dashboard import build_dashboard
@@ -46,6 +62,7 @@ from app.services.provider_offers import (
 from app.services.image_location import (
     ImageLocationContext,
     address_region,
+    coordinates_region,
     detect_image_location,
 )
 from app.services.places import (
@@ -69,11 +86,236 @@ router = APIRouter()
 
 VISUAL_PLACE_CANDIDATE_POOL_SIZE = 12
 VISUAL_MIN_PLACE_RELEVANCE = 0.58
+VISUAL_CACHE_VERSION = "v7"
+_PHOTO_URL_CACHE_TTL_SECONDS = 900.0
+_photo_url_cache: dict[str, tuple[float, HotelPhotoResponse]] = {}
 
 
 @lru_cache
 def _catalog_for_path(database_path: str) -> HotelCatalog:
     return HotelCatalog(Path(database_path))
+
+
+@lru_cache
+def _accounts_for_path(database_path: str) -> UserAccountStore:
+    return UserAccountStore(Path(database_path))
+
+
+def get_account_store(
+    settings: Settings = Depends(get_settings),
+) -> UserAccountStore:
+    return _accounts_for_path(str(settings.accounts_database_path.resolve()))
+
+
+def _extract_bearer_token(authorization: str | None) -> str:
+    if not authorization:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required.",
+        )
+    parts = authorization.strip().split(" ", 1)
+    if len(parts) != 2 or parts[0].lower() != "bearer" or not parts[1].strip():
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid authorization header.",
+        )
+    return parts[1].strip()
+
+
+def get_current_user(
+    authorization: str | None = Header(default=None),
+    store: UserAccountStore = Depends(get_account_store),
+) -> AuthenticatedUser:
+    token = _extract_bearer_token(authorization)
+    try:
+        return store.resolve_session(token)
+    except InvalidSessionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+        ) from exc
+
+
+@router.post(
+    "/auth/signup",
+    response_model=AuthSessionResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def signup_account(
+    request: SignUpRequest,
+    response: Response,
+    store: UserAccountStore = Depends(get_account_store),
+) -> AuthSessionResponse:
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        user, token = store.create_user(
+            name=request.name,
+            email=request.email,
+            password=request.password,
+        )
+    except AccountExistsError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        ) from exc
+    return AuthSessionResponse(
+        user=UserProfileResponse(
+            id=user.id, name=user.name, email=user.email, is_guest=user.is_guest
+        ),
+        token=token,
+    )
+
+
+@router.post("/auth/login", response_model=AuthSessionResponse)
+def login_account(
+    request: LoginRequest,
+    response: Response,
+    store: UserAccountStore = Depends(get_account_store),
+) -> AuthSessionResponse:
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        user, token = store.authenticate(
+            email=request.email,
+            password=request.password,
+        )
+    except InvalidCredentialsError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail=str(exc),
+        ) from exc
+    return AuthSessionResponse(
+        user=UserProfileResponse(
+            id=user.id, name=user.name, email=user.email, is_guest=user.is_guest
+        ),
+        token=token,
+    )
+
+
+@router.post("/auth/guest", response_model=AuthSessionResponse)
+def guest_account(
+    response: Response,
+    request: GuestSessionRequest | None = None,
+    store: UserAccountStore = Depends(get_account_store),
+) -> AuthSessionResponse:
+    response.headers["Cache-Control"] = "no-store"
+    user, token, resolved_guest_key = store.create_or_resume_guest(
+        guest_key=request.guest_key if request else None
+    )
+    return AuthSessionResponse(
+        user=UserProfileResponse(
+            id=user.id, name=user.name, email=user.email, is_guest=True
+        ),
+        token=token,
+        guest_key=resolved_guest_key,
+    )
+
+
+@router.post("/auth/logout")
+def logout_account(
+    response: Response,
+    authorization: str | None = Header(default=None),
+    store: UserAccountStore = Depends(get_account_store),
+) -> dict[str, str]:
+    response.headers["Cache-Control"] = "no-store"
+    if authorization:
+        parts = authorization.strip().split(" ", 1)
+        if len(parts) == 2 and parts[0].lower() == "bearer":
+            store.revoke_session(parts[1].strip())
+    return {"status": "ok"}
+
+
+@router.get("/library", response_model=UserLibraryResponse)
+def get_user_library(
+    response: Response,
+    user: AuthenticatedUser = Depends(get_current_user),
+    store: UserAccountStore = Depends(get_account_store),
+) -> UserLibraryResponse:
+    response.headers["Cache-Control"] = "no-store"
+    return UserLibraryResponse(**store.get_library(user.id))
+
+
+@router.put("/library/saved/{hotel_id}", response_model=UserLibraryResponse)
+def save_user_hotel(
+    hotel_id: str,
+    payload: LibraryHotelPayload,
+    response: Response,
+    user: AuthenticatedUser = Depends(get_current_user),
+    store: UserAccountStore = Depends(get_account_store),
+) -> UserLibraryResponse:
+    response.headers["Cache-Control"] = "no-store"
+    if payload.id != hotel_id:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Hotel ID in path and body must match.",
+        )
+    store.save_hotel(
+        user.id,
+        hotel_id=payload.id,
+        name=payload.name,
+        address=payload.address,
+        rating=payload.rating,
+    )
+    return UserLibraryResponse(**store.get_library(user.id))
+
+
+@router.delete("/library/saved/{hotel_id}", response_model=UserLibraryResponse)
+def delete_user_saved_hotel(
+    hotel_id: str,
+    response: Response,
+    user: AuthenticatedUser = Depends(get_current_user),
+    store: UserAccountStore = Depends(get_account_store),
+) -> UserLibraryResponse:
+    response.headers["Cache-Control"] = "no-store"
+    store.remove_saved_hotel(user.id, hotel_id)
+    return UserLibraryResponse(**store.get_library(user.id))
+
+
+@router.post("/library/recent", response_model=UserLibraryResponse)
+def add_user_recent_hotel(
+    payload: LibraryHotelPayload,
+    response: Response,
+    user: AuthenticatedUser = Depends(get_current_user),
+    store: UserAccountStore = Depends(get_account_store),
+) -> UserLibraryResponse:
+    response.headers["Cache-Control"] = "no-store"
+    store.add_recent_hotel(
+        user.id,
+        hotel_id=payload.id,
+        name=payload.name,
+        address=payload.address,
+        rating=payload.rating,
+    )
+    return UserLibraryResponse(**store.get_library(user.id))
+
+
+@router.post("/library/scans", response_model=UserLibraryResponse)
+def add_user_scan_record(
+    payload: ScanRecordPayload,
+    response: Response,
+    user: AuthenticatedUser = Depends(get_current_user),
+    store: UserAccountStore = Depends(get_account_store),
+) -> UserLibraryResponse:
+    response.headers["Cache-Control"] = "no-store"
+    store.add_scan(
+        user.id,
+        hotel_id=payload.id,
+        label=payload.label,
+        scanned_at=payload.scannedAt,
+        matches=payload.matches,
+        source=payload.source,
+    )
+    return UserLibraryResponse(**store.get_library(user.id))
+
+
+@router.delete("/library/history", response_model=UserLibraryResponse)
+def clear_user_history(
+    response: Response,
+    user: AuthenticatedUser = Depends(get_current_user),
+    store: UserAccountStore = Depends(get_account_store),
+) -> UserLibraryResponse:
+    response.headers["Cache-Control"] = "no-store"
+    store.clear_history(user.id)
+    return UserLibraryResponse(**store.get_library(user.id))
 
 
 def get_catalog(
@@ -241,10 +483,11 @@ async def search_image(
         )
 
     location = detect_image_location(evidence)
-    place_query = _build_place_query(evidence, location)
+    place_queries = _build_place_queries(evidence, location)
+    place_query = place_queries[0] if place_queries else ""
     evidence_key = hashlib.sha256(repr(evidence).encode("utf-8")).hexdigest()[:24]
     cache_query = location.cache_key(
-        f"visual {ranking.ranking_version} {place_query} {evidence_key}"
+        f"visual {ranking.ranking_version} {VISUAL_CACHE_VERSION} {place_query} {evidence_key}"
     )
     cached_matches = catalog.cached_search(cache_query, request.limit)
     local_candidates = ranking.rank_visual_candidates(clues, len(catalog.hotels))
@@ -257,7 +500,21 @@ async def search_image(
             location,
             coordinates=catalog.coordinates_for(candidate.id),
         )
-    ][: request.limit]
+    ]
+    if len(candidates) > 1:
+        # Prefer the specific hotel matching the strongest primary OCR / best-guess Web clue
+        # (e.g., Genting SkyWorlds Hotel over parent complex Resorts World Genting, or
+        # Kowloon Shangri-La over Island Shangri-La).
+        candidates.sort(
+            key=lambda c: (
+                c.match_confidence >= 0.95,
+                _primary_visual_affinity(c.name, evidence),
+                c.match_confidence,
+                c.rating,
+            ),
+            reverse=True,
+        )
+    candidates = candidates[: request.limit]
     if candidates and not cached_matches:
         return CandidateSearchResponse(
             mode=settings.data_mode,
@@ -291,39 +548,47 @@ async def search_image(
     place_candidates = []
     persisted_count = 0
     candidates = []
-    if place_query and places.source_name == "google_places":
-        try:
-            place_candidates = await places.search_text(
-                place_query,
-                max(request.limit, VISUAL_PLACE_CANDIDATE_POOL_SIZE),
-                context=PlaceSearchContext(
-                    region_code=location.region_code,
-                    latitude=location.latitude,
-                    longitude=location.longitude,
-                ),
+    if place_queries and places.source_name == "google_places":
+        search_context = PlaceSearchContext(
+            region_code=location.region_code,
+            latitude=location.latitude,
+            longitude=location.longitude,
+        )
+        for query_variant in place_queries:
+            try:
+                raw_places = await places.search_text(
+                    query_variant,
+                    max(request.limit, VISUAL_PLACE_CANDIDATE_POOL_SIZE),
+                    context=search_context,
+                )
+            except PlaceSearchError as error:
+                if place_candidates:
+                    break
+                raise HTTPException(
+                    status_code=status.HTTP_502_BAD_GATEWAY,
+                    detail="Hotel lookup is temporarily unavailable. Please retry; no unrelated local hotels were substituted.",
+                ) from error
+            ranked_places = _rank_visual_place_candidates(
+                raw_places,
+                evidence,
+                location,
             )
-        except PlaceSearchError as error:
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Hotel lookup is temporarily unavailable. Please retry; no unrelated local hotels were substituted.",
-            ) from error
-        place_candidates = _rank_visual_place_candidates(
-            place_candidates,
-            evidence,
-            location,
-        )
-        place_candidates = [
-            candidate
-            for candidate in place_candidates
-            if candidate.query_relevance >= VISUAL_MIN_PLACE_RELEVANCE
-        ]
-        persisted_count = catalog.save_place_search(
-            cache_query,
-            place_candidates,
-            source_name=places.source_name,
-        )
-        cached_matches = catalog.cached_search(cache_query, request.limit)
-        candidates = ranking.rank_cached_visual(cached_matches, request.limit)
+            accepted_places = [
+                candidate
+                for candidate in ranked_places
+                if candidate.query_relevance >= VISUAL_MIN_PLACE_RELEVANCE
+            ]
+            if accepted_places:
+                place_candidates = accepted_places
+                break
+        if place_candidates:
+            persisted_count = catalog.save_place_search(
+                cache_query,
+                place_candidates,
+                source_name=places.source_name,
+            )
+            cached_matches = catalog.cached_search(cache_query, request.limit)
+            candidates = ranking.rank_cached_visual(cached_matches, request.limit)
 
     if not candidates:
         raise HTTPException(
@@ -376,13 +641,26 @@ async def hotel_photo(
             detail="A Google Places photo is not available in mock mode.",
         )
 
+    use_cache = isinstance(places, GooglePlacesAdapter)
+    if use_cache:
+        cached_entry = _photo_url_cache.get(hotel_id)
+        if cached_entry is not None and cached_entry[0] > time.monotonic():
+            return cached_entry[1]
+
     photo_location = detect_image_location(
         VisionEvidence(web_clues=(hotel.name, hotel.address))
     )
     try:
         place_id = catalog.place_id_for(hotel_id)
+        photos_to_try = []
         if place_id:
-            photo = await places.get_photo(place_id)
+            get_photos_fn = getattr(places, "get_photos", None)
+            if callable(get_photos_fn):
+                photos_to_try = await get_photos_fn(place_id, limit=4)
+            else:
+                single = await places.get_photo(place_id)
+                if single is not None:
+                    photos_to_try = [single]
         else:
             coordinates = catalog.coordinates_for(hotel_id)
             place_candidates = await places.search_text(
@@ -397,20 +675,40 @@ async def hotel_photo(
             photo_candidate = _best_photo_candidate(
                 hotel, place_candidates, coordinates=coordinates
             )
-            photo = photo_candidate.photo if photo_candidate else None
             if photo_candidate:
                 catalog.remember_place_id(hotel_id, photo_candidate.place_id)
-                if photo is None:
-                    photo = await places.get_photo(photo_candidate.place_id)
-        if photo is None:
+                if photo_candidate.photo is not None:
+                    photos_to_try.append(photo_candidate.photo)
+                else:
+                    get_photos_fn = getattr(places, "get_photos", None)
+                    if callable(get_photos_fn):
+                        photos_to_try = await get_photos_fn(
+                            photo_candidate.place_id, limit=4
+                        )
+                    else:
+                        single = await places.get_photo(photo_candidate.place_id)
+                        if single is not None:
+                            photos_to_try = [single]
+        if not photos_to_try:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Google Places has no verified photo for this hotel.",
             )
-        resolved_photo = await places.resolve_photo(
-            photo,
-            max_width=720,
-        )
+        resolved_photo = None
+        last_error: PlaceSearchError | None = None
+        for photo in photos_to_try:
+            try:
+                resolved_photo = await places.resolve_photo(
+                    photo,
+                    max_width=720,
+                )
+            except PlaceSearchError as error:
+                last_error = error
+                continue
+            if resolved_photo is not None:
+                break
+        if resolved_photo is None and last_error is not None:
+            raise last_error
     except HTTPException:
         raise
     except PlaceSearchError as error:
@@ -424,7 +722,7 @@ async def hotel_photo(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Google Places has no usable photo for this hotel.",
         )
-    return HotelPhotoResponse(
+    photo_response = HotelPhotoResponse(
         image_url=resolved_photo.photo_uri,
         attributions=[
             PhotoAttribution(
@@ -438,6 +736,12 @@ async def hotel_photo(
             for attribution in resolved_photo.author_attributions
         ],
     )
+    if use_cache:
+        _photo_url_cache[hotel_id] = (
+            time.monotonic() + _PHOTO_URL_CACHE_TTL_SECONDS,
+            photo_response,
+        )
+    return photo_response
 
 
 def _best_photo_candidate(
@@ -491,6 +795,22 @@ def _best_photo_candidate(
     return best_candidate if identity_score(best_candidate) >= 80 else None
 
 
+def _primary_visual_affinity(candidate_name: str, evidence: VisionEvidence) -> float:
+    """Break near-ties among verified local candidates using primary signboard & best-guess clues."""
+    name_norm = candidate_name.casefold()
+    score = 0.0
+    if evidence.web_clues:
+        score += 1.2 * fuzz.token_set_ratio(evidence.web_clues[0].casefold(), name_norm)
+    if evidence.text_clues:
+        joined_ocr = " ".join(evidence.text_clues[:4]).casefold()
+        score += 1.0 * fuzz.token_set_ratio(joined_ocr, name_norm)
+    if evidence.matching_page_titles:
+        score += 0.6 * fuzz.token_set_ratio(
+            evidence.matching_page_titles[0].casefold(), name_norm
+        )
+    return round(score, 2)
+
+
 def _is_reliable_visual_result(
     candidates: list[HotelCandidate],
     evidence: VisionEvidence,
@@ -521,11 +841,125 @@ def _is_reliable_visual_result(
     return matched_tokens / len(candidate_tokens) >= 0.75
 
 
-def _build_place_query(
+_GENERIC_VISUAL_TOKENS = {
+    "accommodation",
+    "agoda",
+    "amusement",
+    "apartment",
+    "architecture",
+    "bedroom",
+    "booking",
+    "boutique",
+    "building",
+    "buildings",
+    "city",
+    "commerce",
+    "commercial",
+    "condominium",
+    "construction",
+    "country",
+    "create",
+    "design",
+    "estate",
+    "expedia",
+    "exterior",
+    "facade",
+    "facebook",
+    "five",
+    "guest",
+    "high",
+    "house",
+    "instagram",
+    "interior",
+    "investing",
+    "klook",
+    "landmark",
+    "lobby",
+    "lodging",
+    "luxury",
+    "messaging",
+    "meter",
+    "mixed",
+    "night",
+    "office",
+    "park",
+    "photo",
+    "photos",
+    "picture",
+    "pinterest",
+    "pool",
+    "price",
+    "prices",
+    "property",
+    "real",
+    "retail",
+    "reviews",
+    "rise",
+    "room",
+    "rooms",
+    "sales",
+    "screenshot",
+    "sky",
+    "skyline",
+    "skyscraper",
+    "star",
+    "stars",
+    "swimming",
+    "tea",
+    "text",
+    "theme",
+    "tourism",
+    "travel",
+    "trip",
+    "tripadvisor",
+    "urban",
+    "use",
+    "vacation",
+    "website",
+    "youtube",
+}
+
+_LISTICLE_TITLE_PATTERN = re.compile(
+    r"(?:\b(?:top|best)\s+\d+\b|\b\d+\s+best\b|\bthe\s+best\s+hotels?\b|"
+    r"\bhow\s+to\b|\bideas\s*[-|]\s*pinterest\b|\bwill\s+leave\s+you\b|"
+    r"\bshocked\s+by\b|\bwhat\s+\$\d+\s+gets\b|\b5[\s-]?star\b|"
+    r"\bfive[\s-]?star\b|\btypes,\s*classifications\b|\bpre-engineered\b)",
+    re.IGNORECASE,
+)
+
+_LODGING_TOKENS = {
+    "hostel",
+    "hotel",
+    "hotels",
+    "inn",
+    "lakehouse",
+    "lodge",
+    "motel",
+    "resort",
+    "resorts",
+    "suite",
+    "suites",
+    "villa",
+    "villas",
+}
+
+
+def _distinctive_name_tokens(value: str, location_tokens: set[str] | None = None) -> list[str]:
+    extra_ignored = location_tokens or set()
+    return [
+        token
+        for token in _identity_tokens(value)
+        if token not in _GENERIC_VISUAL_TOKENS
+        and token not in extra_ignored
+        and not token.isdigit()
+    ]
+
+
+def _build_place_queries(
     evidence: VisionEvidence,
     location: ImageLocationContext,
-) -> str:
-    """Select hotel-like Vision clues instead of blindly using OCR order."""
+) -> list[str]:
+    """Select ranked, hotel-specific search queries without generic category noise."""
     generic_ui_tokens = {
         "app",
         "button",
@@ -550,33 +984,30 @@ def _build_place_query(
         "tap",
         "vision",
     }
-    lodging_tokens = {
-        "hostel",
-        "hotel",
-        "inn",
-        "lodge",
-        "motel",
-        "resort",
-        "suite",
-        "suites",
-    }
-    scored_clues: list[tuple[int, int, str, str]] = []
-    sources = (
-        (evidence.web_clues, 180, "web"),
-        (evidence.matching_page_titles, 155, "web_page"),
-        (evidence.logo_clues, 135, "logo"),
-        (evidence.text_clues, 100, "ocr"),
-        (evidence.landmark_clues, 40, "landmark"),
-    )
     location_label = re.sub(
         r"[^a-z0-9]+",
         " ",
         (location.label or "").casefold(),
     ).strip()
+    location_tokens = set(location_label.split())
+    anchor_tokens = {
+        token
+        for clue in (*evidence.logo_clues, *evidence.text_clues)
+        for token in _distinctive_name_tokens(clue, location_tokens)
+    }
+
+    scored_clues: list[tuple[int, int, str, str]] = []
+    sources = (
+        (evidence.web_clues, 180, "web"),
+        (evidence.matching_page_titles, 145, "web_page"),
+        (evidence.logo_clues, 140, "logo"),
+        (evidence.text_clues, 130, "ocr"),
+        (evidence.landmark_clues, 45, "landmark"),
+    )
     sequence = 0
     for values, source_score, source_name in sources:
         for value in values:
-            clue = re.sub(r"\s+", " ", value).strip(" .,-")
+            clue = re.sub(r"\s+", " ", value).strip(" .,-|")
             normalized = re.sub(r"[^a-z0-9]+", " ", clue.casefold()).strip()
             tokens = normalized.split()
             if not tokens or not any(character.isalpha() for character in clue):
@@ -586,20 +1017,39 @@ def _build_place_query(
             if source_name == "landmark" and "conflict" in location.source:
                 continue
 
+            distinctive = _distinctive_name_tokens(clue, location_tokens)
+            # Never pick bare category words like "Hotel", "Resort", or "commercial building".
+            if not distinctive:
+                continue
+            if _LISTICLE_TITLE_PATTERN.search(clue):
+                continue
+
+            clue_region = address_region(clue)
+            if (
+                location.region_code
+                and clue_region
+                and clue_region != location.region_code
+            ):
+                # Skip unrelated regional web entities (e.g. MGM Macau when photo is Shanghai).
+                continue
+
             score = source_score
-            if lodging_tokens.intersection(tokens):
-                score += 20
+            if _LODGING_TOKENS.intersection(tokens):
+                score += 22
             if 1 <= len(tokens) <= 6:
                 score += 20
-            if location_label:
-                if normalized == location_label:
-                    score -= 80
-                elif location_label in normalized:
-                    score += 80
+            if len(distinctive) >= 2:
+                score += 18
+            if source_name in ("web", "web_page") and anchor_tokens:
+                if anchor_tokens.intersection(distinctive):
+                    score += 45
+            if location_label and location_label in normalized and normalized != location_label:
+                score += 35
             if any(
                 phrase in normalized
                 for phrase in (
                     "hotels and resorts",
+                    "resorts international",
                     "hotel group",
                     "official website",
                 )
@@ -607,18 +1057,37 @@ def _build_place_query(
                 score -= 45
             if any(character.isalpha() for character in clue) and clue.upper() == clue:
                 score += 12
-            if len(clue) > 100:
-                score -= 20
+            if len(clue) > 85:
+                score -= 28
+            if "youtube" in normalized or "tripadvisor" in normalized:
+                score -= 22
             if tokens[0].isdigit():
                 score -= 10
+            # Slightly favour clean entity names without long title separators (" | ", " - ").
+            if source_name == "web_page" and (" - " in clue or " | " in clue):
+                score -= 12
             scored_clues.append((score, -sequence, source_name, clue))
             sequence += 1
 
+    ordered = sorted(scored_clues, reverse=True)
+    if not ordered:
+        return []
+
+    def _finalize(parts: list[str]) -> str:
+        query = " ".join(parts).strip()
+        if location.label and location.label.casefold() not in query.casefold():
+            query = f"{query} {location.label}".strip()
+        if query and not _LODGING_TOKENS.intersection(
+            re.sub(r"[^a-z0-9]+", " ", query.casefold()).split()
+        ):
+            query = f"{query} hotel"
+        return query[:240]
+
     selected: list[str] = []
     seen: set[str] = set()
-    best_score = max((item[0] for item in scored_clues), default=0)
+    best_score = ordered[0][0]
     selected_source = ""
-    for score, _, source_name, clue in sorted(scored_clues, reverse=True):
+    for score, _, source_name, clue in ordered:
         normalized = clue.casefold()
         if normalized in seen or any(
             normalized in existing.casefold() or existing.casefold() in normalized
@@ -639,14 +1108,35 @@ def _build_place_query(
         selected_source = source_name
         if len(selected) == 2:
             break
-    query = " ".join(selected)
-    if location.label and location.label.casefold() not in query.casefold():
-        query = f"{query} {location.label}".strip()
-    if query and not lodging_tokens.intersection(
-        re.sub(r"[^a-z0-9]+", " ", query.casefold()).split()
-    ):
-        query = f"{query} hotel"
-    return query[:240]
+
+    queries: list[str] = []
+    primary = _finalize(selected)
+    if primary:
+        queries.append(primary)
+
+    # Secondary fallback query: cleanest OCR signboard or distinct runner-up web hotel entity.
+    primary_tokens = set(_distinctive_name_tokens(primary, location_tokens))
+    for _, _, source_name, clue in ordered:
+        if source_name not in ("ocr", "web", "logo"):
+            continue
+        clue_tokens = set(_distinctive_name_tokens(clue, location_tokens))
+        if not clue_tokens or clue_tokens == primary_tokens:
+            continue
+        secondary = _finalize([clue])
+        if secondary.casefold() not in {q.casefold() for q in queries}:
+            queries.append(secondary)
+            break
+
+    return queries
+
+
+def _build_place_query(
+    evidence: VisionEvidence,
+    location: ImageLocationContext,
+) -> str:
+    """Return primary Places query selected from hotel-specific Vision clues."""
+    queries = _build_place_queries(evidence, location)
+    return queries[0] if queries else ""
 
 
 def _identity_tokens(value: str) -> list[str]:
@@ -719,12 +1209,13 @@ def _rank_visual_place_candidates(
             (fuzz.WRatio(clue.casefold(), candidate_name) for clue in identity_clues),
             default=0,
         )
-        token_support = _candidate_identity_support(
+        token_support, is_brand_branch_match = _candidate_identity_support(
             candidate.name,
             identity_clues,
+            address=candidate.formatted_address,
         )
         # A nearby hotel or a shared word such as "hotel" is not an identity.
-        if token_support < 75:
+        if token_support < 75 and not is_brand_branch_match:
             continue
         if token_support == 0:
             identity_score = min(identity_score, 45)
@@ -741,6 +1232,10 @@ def _rank_visual_place_candidates(
             + (0.10 * location_score)
             + (0.05 * provider_score)
         )
+        if is_brand_branch_match and token_support < 75:
+            # Multi-word brand signboard without city text (e.g. "GRAND HYATT"):
+            # surface honest candidate branches for manual confirmation, never claim 99%.
+            confidence = min(confidence, 78)
         if token_support == 0 and identity_score < 60:
             confidence = min(confidence, 54)
         ranked.append(
@@ -759,6 +1254,8 @@ def _visual_location_matches(
     coordinates: tuple[float, float] | None = None,
 ) -> bool:
     candidate_region = address_region(address)
+    if candidate_region is None and coordinates is not None:
+        candidate_region = coordinates_region(*coordinates)
     if (
         location.region_code
         and candidate_region
@@ -778,11 +1275,16 @@ def _visual_location_matches(
 def _candidate_identity_support(
     candidate_name: str,
     identity_clues: tuple[str, ...],
-) -> float:
+    *,
+    address: str = "",
+) -> tuple[float, bool]:
     candidate_tokens = set(_identity_tokens(candidate_name))
     if not candidate_tokens:
-        return 0
+        return 0.0, False
+    address_tokens = set(_identity_tokens(address)) if address else set()
+    core_name_tokens = candidate_tokens - address_tokens
     best_support = 0.0
+    brand_branch_match = False
     for clue in identity_clues:
         clue_tokens = set(_identity_tokens(clue))
         if not clue_tokens:
@@ -795,7 +1297,21 @@ def _candidate_identity_support(
             best_support,
             (matched / len(candidate_tokens)) * 100,
         )
-    return best_support
+        # Allow multi-word specific brand signboards (e.g. "GRAND HYATT", >=2 distinctive tokens)
+        # when all non-address tokens of the hotel name are matched and the unmatched tokens are
+        # city/branch words from the address. A single brand token like "Hilton" stays rejected.
+        if core_name_tokens and len(core_name_tokens) >= 2:
+            distinctive_core = [
+                t for t in core_name_tokens if t not in _GENERIC_VISUAL_TOKENS
+            ]
+            if len(distinctive_core) >= 2:
+                core_matched = sum(
+                    any(fuzz.ratio(token, clue_token) >= 86 for clue_token in clue_tokens)
+                    for token in distinctive_core
+                )
+                if core_matched == len(distinctive_core):
+                    brand_branch_match = True
+    return best_support, brand_branch_match
 
 
 def _place_location_score(

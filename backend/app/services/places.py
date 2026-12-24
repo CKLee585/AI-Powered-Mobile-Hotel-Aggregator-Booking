@@ -212,6 +212,11 @@ class GooglePlacesAdapter:
 
     async def get_photo(self, place_id: str) -> PlacePhoto | None:
         """Fetch fresh photo metadata for the exact property, without a name search."""
+        photos = await self.get_photos(place_id, limit=1)
+        return photos[0] if photos else None
+
+    async def get_photos(self, place_id: str, *, limit: int = 4) -> list[PlacePhoto]:
+        """Fetch up to `limit` verified photo references from a single Place Details call."""
         if not re.fullmatch(r"[A-Za-z0-9_-]{1,255}", place_id):
             raise PlaceSearchError("Invalid Google place ID.")
         try:
@@ -226,14 +231,15 @@ class GooglePlacesAdapter:
                 async with httpx.AsyncClient(timeout=self._timeout_seconds) as client:
                     response = await client.get(url, headers=headers)
             if response.status_code == 404:
-                return None
+                return []
             payload = response.raise_for_status().json()
             if payload.get("id") != place_id:
                 raise ValueError("Place identity mismatch")
-            photo = _read_first_photo(payload.get("photos"))
-            if photo and not photo.name.startswith(f"places/{place_id}/photos/"):
-                raise ValueError("Photo identity mismatch")
-            return photo
+            photos = _read_photos(payload.get("photos"), limit=limit)
+            for photo in photos:
+                if not photo.name.startswith(f"places/{place_id}/photos/"):
+                    raise ValueError("Photo identity mismatch")
+            return photos
         except (httpx.HTTPError, ValueError, AttributeError) as error:
             raise PlaceSearchError(
                 "Google Places could not load this hotel's photo metadata."
@@ -512,9 +518,15 @@ class GooglePlacesAdapter:
 
 
 def _read_first_photo(raw_photos: object) -> PlacePhoto | None:
-    if not isinstance(raw_photos, list):
-        return None
+    photos = _read_photos(raw_photos, limit=1)
+    return photos[0] if photos else None
 
+
+def _read_photos(raw_photos: object, *, limit: int = 4) -> list[PlacePhoto]:
+    if not isinstance(raw_photos, list):
+        return []
+
+    results: list[PlacePhoto] = []
     for raw_photo in raw_photos:
         if not isinstance(raw_photo, dict):
             continue
@@ -538,11 +550,15 @@ def _read_first_photo(raw_photos: object) -> PlacePhoto | None:
                         uri=uri if isinstance(uri, str) else None,
                     )
                 )
-        return PlacePhoto(
-            name=photo_name,
-            author_attributions=tuple(attributions),
+        results.append(
+            PlacePhoto(
+                name=photo_name,
+                author_attributions=tuple(attributions),
+            )
         )
-    return None
+        if len(results) >= max(1, limit):
+            break
+    return results
 
 
 def _normalize(value: str) -> str:
